@@ -1,0 +1,133 @@
+<!doctype html>
+<html
+  lang="en"
+  data-resolution="landscape"
+  data-composition-variables='[
+    { "id": "badge", "type": "string", "label": "Badge", "default": "New", "maxLength": 12 },
+    { "id": "titleTop", "type": "string", "label": "Title line 1", "default": "Lambo", "maxLength": 12 },
+    { "id": "titleBottom", "type": "string", "label": "Title line 2 (accent)", "default": "Addon", "maxLength": 12 },
+    { "id": "subline", "type": "string", "label": "Small line", "default": "FiveM Ready", "maxLength": 24 }
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <!-- Brand tokens: replaced by scripts/new-video.ps1 from brands/<id>/brand.css. Kept inline so the renderer detects the fonts. -->
+    <style id="brand-tokens">
+/* Pyro.v2 brand tokens, taken from the BM logo greens. */
+:root {
+  --bg: #08100a;
+  --fg: #f3f8f0;
+  --muted: #9fae98;
+  --brand: #72f722;
+  --accent: #b6ff7a;
+  --accent-2: #3ba910;
+  --panel: rgba(8, 16, 10, 0.78);
+  --font-display: "Oswald", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+    </style>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      #shot {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: cover;
+      }
+      #shade {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.5) 42%, rgba(0, 0, 0, 0) 66%);
+      }
+      #logo {
+        position: absolute;
+        left: 110px;
+        top: 90px;
+        width: auto;
+        max-width: 420px;
+        height: 130px;
+      }
+      #copy {
+        position: absolute;
+        left: 110px;
+        bottom: 120px;
+        width: 1100px;
+      }
+      #badge {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 56px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--bg);
+        background: var(--accent);
+        padding: 8px 28px;
+      }
+      .tn-title {
+        font-family: var(--font-display);
+        font-size: 230px;
+        font-weight: 700;
+        line-height: 0.88;
+        text-transform: uppercase;
+        color: var(--fg);
+      }
+      #title-top {
+        margin-top: 26px;
+      }
+      #title-bottom {
+        color: var(--brand);
+      }
+      #subline {
+        font-family: var(--font-body);
+        font-size: 52px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--fg);
+        margin-top: 22px;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      Thumbnail (still). Swap assets/footage/shot.jpg for an in-game screenshot,
+      edit the variables above, then run scripts/render.ps1 -Thumbnail.
+      Keep the bottom-right corner clear: YouTube puts the video length there.
+    -->
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="3"
+      data-width="1920"
+      data-height="1080"
+      data-no-timeline
+    >
+      <img id="shot" src="assets/footage/shot.jpg" alt="" />
+      <div id="shade"></div>
+      <img id="logo" src="assets/brand/logo.png" alt="" />
+      <div id="copy">
+        <div id="badge" data-var-text="badge">New</div>
+        <div id="title-top" class="tn-title" data-var-text="titleTop">Lambo</div>
+        <div id="title-bottom" class="tn-title" data-var-text="titleBottom">Addon</div>
+        <div id="subline" data-var-text="subline">FiveM Ready</div>
+      </div>
+    </div>
+  </body>
+</html>

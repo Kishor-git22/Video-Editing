@@ -1,0 +1,81 @@
+<html
+  data-composition-variables='[
+    { "id": "headline", "type": "string", "label": "Headline", "default": "Full showcase on the channel", "maxLength": 40 },
+    { "id": "handle", "type": "string", "label": "Channel handle", "default": "@channel", "maxLength": 24 },
+    { "id": "storeUrl", "type": "string", "label": "Store URL", "default": "store.example.com", "maxLength": 40 }
+  ]'
+>
+  <body>
+    <template>
+      <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+        <style>
+          #root {
+            position: absolute;
+            inset: 0;
+          }
+          .ct-scrim {
+            position: absolute;
+            inset: 0;
+            background: var(--bg);
+          }
+          .ct-stack {
+            position: absolute;
+            left: 80px;
+            right: 160px;
+            top: 560px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+          }
+          .ct-logo {
+            width: auto;
+            max-width: 520px;
+            height: 140px;
+          }
+          .ct-headline {
+            font-family: var(--font-display);
+            font-size: 104px;
+            font-weight: 700;
+            line-height: 1;
+            text-transform: uppercase;
+            color: var(--fg);
+            margin-top: 44px;
+          }
+          .ct-handle {
+            font-family: var(--font-mono);
+            font-size: 44px;
+            font-weight: 700;
+            color: var(--brand);
+            margin-top: 40px;
+          }
+          .ct-url {
+            font-family: var(--font-mono);
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--fg);
+            border: 3px solid var(--brand);
+            padding: 12px 26px;
+            margin-top: 28px;
+          }
+        </style>
+
+        <div id="ct-scrim" class="ct-scrim clip" data-start="0" data-duration="4.5" data-track-index="0"></div>
+        <div id="ct-stack" class="ct-stack clip" data-start="0" data-duration="4.5" data-track-index="1">
+          <img id="ct-logo" class="ct-logo" src="assets/brand/logo.png" alt="" />
+          <div id="ct-headline" class="ct-headline" data-var-text="headline">Full showcase on the channel</div>
+          <div id="ct-handle" class="ct-handle" data-var-text="handle">@channel</div>
+          <div id="ct-url" class="ct-url" data-var-text="storeUrl">store.example.com</div>
+        </div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#ct-scrim", { opacity: 0 }, { opacity: 0.88, duration: 0.4, ease: "power2.out" }, 0);
+        tl.fromTo("#ct-logo", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, 0.2);
+        tl.fromTo("#ct-headline", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.4);
+        tl.fromTo("#ct-handle", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.7);
+        tl.fromTo("#ct-url", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.85);
+        window.__timelines["cta"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

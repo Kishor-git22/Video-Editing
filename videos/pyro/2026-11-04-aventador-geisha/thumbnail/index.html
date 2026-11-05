@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-resolution="landscape" data-composition-variables="[
+    { &quot;id&quot;: &quot;badge&quot;, &quot;type&quot;: &quot;string&quot;, &quot;label&quot;: &quot;Badge&quot;, &quot;default&quot;: &quot;New&quot;, &quot;maxLength&quot;: 12 },
+    { &quot;id&quot;: &quot;titleTop&quot;, &quot;type&quot;: &quot;string&quot;, &quot;label&quot;: &quot;Title line 1&quot;, &quot;default&quot;: &quot;Aventador&quot;, &quot;maxLength&quot;: 12 },
+    { &quot;id&quot;: &quot;titleBottom&quot;, &quot;type&quot;: &quot;string&quot;, &quot;label&quot;: &quot;Title line 2 (accent)&quot;, &quot;default&quot;: &quot;Geisha&quot;, &quot;maxLength&quot;: 12 },
+    { &quot;id&quot;: &quot;subline&quot;, &quot;type&quot;: &quot;string&quot;, &quot;label&quot;: &quot;Small line&quot;, &quot;default&quot;: &quot;Animated &middot; Debadged&quot;, &quot;maxLength&quot;: 24 }
+  ]">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <!-- Brand tokens: replaced by scripts/new-video.ps1 from brands/<id>/brand.css. Kept inline so the renderer detects the fonts. -->
+    <style id="brand-tokens">
+/* Pyro.v2 brand tokens, taken from the BM logo greens. */
+:root {
+  --bg: #08100a;
+  --fg: #f3f8f0;
+  --muted: #9fae98;
+  --brand: #72f722;
+  --accent: #b6ff7a;
+  --accent-2: #3ba910;
+  --panel: rgba(8, 16, 10, 0.78);
+  --font-display: "Oswald", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+    </style>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      #shot {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: cover;
+      }
+      #shade {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.5) 42%, rgba(0, 0, 0, 0) 66%);
+      }
+      #logo {
+        position: absolute;
+        left: 110px;
+        top: 90px;
+        width: auto;
+        max-width: 420px;
+        height: 130px;
+      }
+      #copy {
+        position: absolute;
+        left: 110px;
+        bottom: 120px;
+        width: 1100px;
+      }
+      #badge {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 56px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--bg);
+        background: var(--accent);
+        padding: 8px 28px;
+      }
+      .tn-title {
+        font-family: var(--font-display);
+        font-size: 230px;
+        font-weight: 700;
+        line-height: 0.88;
+        text-transform: uppercase;
+        color: var(--fg);
+      }
+      #title-top {
+        margin-top: 26px;
+      }
+      #title-bottom {
+        color: var(--brand);
+      }
+      #subline {
+        font-family: var(--font-body);
+        font-size: 52px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--fg);
+        margin-top: 22px;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      Thumbnail (still). Swap assets/footage/night-geisha.jpg for an in-game screenshot,
+      edit the variables above, then run scripts/render.ps1 -Thumbnail.
+      Keep the bottom-right corner clear: YouTube puts the video length there.
+    -->
+    <div data-hf-id="hf-o0hw" id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1920" data-height="1080" data-no-timeline="">
+      <img data-color-grading="{&quot;preset&quot;:&quot;deep-contrast&quot;,&quot;intensity&quot;:0.5,&quot;adjust&quot;:{&quot;exposure&quot;:-0.03,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.06,&quot;shadows&quot;:-0.08,&quot;whites&quot;:0,&quot;blacks&quot;:-0.12,&quot;temperature&quot;:-0.04,&quot;tint&quot;:0,&quot;vibrance&quot;:0.18,&quot;saturation&quot;:0.04},&quot;details&quot;:{&quot;vignette&quot;:0.2,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-amgp" id="shot" src="assets/footage/night-geisha.jpg" alt="">
+      <div data-hf-id="hf-pwjg" id="shade"></div>
+      <img data-hf-id="hf-o3xj" id="logo" src="assets/brand/logo.png" alt="">
+      <div data-hf-id="hf-5l42" id="copy">
+        <div data-hf-id="hf-uwzi" id="badge" data-var-text="badge">New</div>
+        <div data-hf-id="hf-yboc" id="title-top" class="tn-title" data-var-text="titleTop">Aventador</div>
+        <div data-hf-id="hf-2cu7" id="title-bottom" class="tn-title" data-var-text="titleBottom">Geisha</div>
+        <div data-hf-id="hf-8ph2" id="subline" data-var-text="subline">Animated &middot; Debadged</div>
+      </div>
+    </div>
+  </body>
+</html>

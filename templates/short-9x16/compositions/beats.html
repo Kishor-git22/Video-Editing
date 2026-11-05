@@ -1,0 +1,78 @@
+<html
+  data-composition-variables='[
+    { "id": "b1", "type": "string", "label": "Beat 1", "default": "Beat one", "maxLength": 24 },
+    { "id": "b2", "type": "string", "label": "Beat 2", "default": "Beat two", "maxLength": 24 },
+    { "id": "b3", "type": "string", "label": "Beat 3", "default": "Beat three", "maxLength": 24 }
+  ]'
+>
+  <body>
+    <template>
+      <div id="root" data-composition-id="beats" data-width="1080" data-height="1920">
+        <style>
+          #root {
+            position: absolute;
+            inset: 0;
+          }
+          .bt-beat {
+            position: absolute;
+            left: 80px;
+            right: 160px;
+            top: 1080px;
+          }
+          .bt-card {
+            display: inline-block;
+            background: var(--panel);
+            border-left: 12px solid var(--brand);
+            padding: 22px 34px 26px 30px;
+          }
+          .bt-num {
+            font-family: var(--font-mono);
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            color: var(--brand);
+          }
+          .bt-text {
+            font-family: var(--font-display);
+            font-size: 92px;
+            font-weight: 700;
+            line-height: 1;
+            text-transform: uppercase;
+            color: var(--fg);
+            margin-top: 8px;
+          }
+        </style>
+
+        <div id="bt-1" class="bt-beat clip" data-start="0" data-duration="4" data-track-index="0">
+          <div id="bt-1-card" class="bt-card">
+            <div id="bt-1-num" class="bt-num">01</div>
+            <div id="bt-1-text" class="bt-text" data-var-text="b1">Beat one</div>
+          </div>
+        </div>
+        <div id="bt-2" class="bt-beat clip" data-start="4" data-duration="4" data-track-index="0">
+          <div id="bt-2-card" class="bt-card">
+            <div id="bt-2-num" class="bt-num">02</div>
+            <div id="bt-2-text" class="bt-text" data-var-text="b2">Beat two</div>
+          </div>
+        </div>
+        <div id="bt-3" class="bt-beat clip" data-start="8" data-duration="4" data-track-index="0">
+          <div id="bt-3-card" class="bt-card">
+            <div id="bt-3-num" class="bt-num">03</div>
+            <div id="bt-3-text" class="bt-text" data-var-text="b3">Beat three</div>
+          </div>
+        </div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        [1, 2, 3].forEach(function (n, i) {
+          const at = i * 4;
+          const card = "#bt-" + n + "-card";
+          tl.fromTo(card, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, at + 0.05);
+          tl.fromTo("#bt-" + n + "-text", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, at + 0.18);
+          tl.to(card, { opacity: 0, x: 60, duration: 0.3, ease: "power2.in" }, at + 3.6);
+        });
+        window.__timelines["beats"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

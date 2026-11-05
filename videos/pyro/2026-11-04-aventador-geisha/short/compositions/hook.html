@@ -1,0 +1,73 @@
+<html
+  data-composition-variables='[
+    { "id": "kicker", "type": "string", "label": "Kicker", "default": "New FiveM Drop", "maxLength": 22 },
+    { "id": "line1", "type": "string", "label": "Hook line 1", "default": "This car", "maxLength": 14 },
+    { "id": "line2", "type": "string", "label": "Hook line 2 (accent)", "default": "is insane", "maxLength": 14 }
+  ]'
+>
+  <body>
+    <template>
+      <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+        <style>
+          #root {
+            position: absolute;
+            inset: 0;
+          }
+          .hk-scrim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.65) 58%, rgba(0, 0, 0, 0.65) 76%, rgba(0, 0, 0, 0) 88%);
+          }
+          .hk-block {
+            position: absolute;
+            left: 80px;
+            right: 160px;
+            top: 1080px;
+          }
+          .hk-kicker {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--bg);
+            background: var(--brand);
+            padding: 10px 18px;
+          }
+          .hk-line {
+            font-family: var(--font-display);
+            font-size: 150px;
+            font-weight: 700;
+            line-height: 0.95;
+            text-transform: uppercase;
+            color: var(--fg);
+          }
+          .hk-line-1 {
+            margin-top: 30px;
+          }
+          .hk-line-2 {
+            color: var(--brand);
+          }
+        </style>
+
+        <div id="hk-scrim" class="hk-scrim clip" data-start="0" data-duration="3.5" data-track-index="0"></div>
+        <div id="hk-block" class="hk-block clip" data-start="0" data-duration="3.5" data-track-index="1">
+          <div id="hk-kicker" class="hk-kicker" data-var-text="kicker">New FiveM Drop</div>
+          <div id="hk-line-1" class="hk-line hk-line-1" data-var-text="line1">This car</div>
+          <div id="hk-line-2" class="hk-line hk-line-2" data-var-text="line2">is insane</div>
+        </div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#hk-scrim", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0);
+        tl.fromTo("#hk-kicker", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.05);
+        tl.fromTo("#hk-line-1", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 0.15);
+        tl.fromTo("#hk-line-2", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 0.4);
+        tl.to(["#hk-kicker", "#hk-line-1", "#hk-line-2"], { opacity: 0, y: -40, duration: 0.3, stagger: 0.04, ease: "power2.in" }, 3.05);
+        tl.to("#hk-scrim", { opacity: 0, duration: 0.3, ease: "power2.in" }, 3.15);
+        window.__timelines["hook"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

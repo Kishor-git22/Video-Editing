@@ -1,0 +1,99 @@
+<html
+  data-composition-variables='[
+    { "id": "heading", "type": "string", "label": "Heading", "default": "Watch next", "maxLength": 20 },
+    { "id": "handle", "type": "string", "label": "Channel handle", "default": "@channel", "maxLength": 24 },
+    { "id": "storeUrl", "type": "string", "label": "Store URL", "default": "store.example.com", "maxLength": 40 }
+  ]'
+>
+  <body>
+    <template>
+      <div id="root" data-composition-id="endscreen" data-width="1920" data-height="1080">
+        <style>
+          #root {
+            position: absolute;
+            inset: 0;
+            background: var(--bg);
+          }
+          .es-band {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 22px;
+            height: 1080px;
+            background: var(--brand);
+          }
+          .es-left {
+            position: absolute;
+            left: 192px;
+            top: 250px;
+            width: 640px;
+          }
+          .es-logo {
+            width: auto;
+            max-width: 600px;
+            height: 210px;
+          }
+          .es-handle {
+            font-family: var(--font-display);
+            font-size: 72px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--fg);
+            margin-top: 40px;
+          }
+          .es-url {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--fg);
+            border: 3px solid var(--brand);
+            padding: 12px 26px;
+            margin-top: 24px;
+          }
+          .es-right {
+            position: absolute;
+            right: 160px;
+            top: 170px;
+            width: 800px;
+          }
+          .es-heading {
+            font-family: var(--font-mono);
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--brand);
+          }
+          .es-slot {
+            width: 800px;
+            height: 330px;
+            border: 3px dashed rgba(255, 255, 255, 0.28);
+            margin-top: 24px;
+          }
+        </style>
+
+        <div id="es-band" class="es-band clip" data-start="0" data-duration="10" data-track-index="0"></div>
+        <div id="es-left" class="es-left clip" data-hold data-start="0" data-duration="10" data-track-index="1">
+          <img id="es-logo" class="es-logo" src="assets/brand/logo.png" alt="" />
+          <div id="es-handle" class="es-handle" data-var-text="handle">@channel</div>
+          <div id="es-url" class="es-url" data-var-text="storeUrl">store.example.com</div>
+        </div>
+        <div id="es-right" class="es-right clip" data-hold data-start="0" data-duration="10" data-track-index="1">
+          <div id="es-heading" class="es-heading" data-var-text="heading">Watch next</div>
+          <div id="es-slot-1" class="es-slot"></div>
+          <div id="es-slot-2" class="es-slot"></div>
+        </div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#es-logo", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.1);
+        tl.fromTo("#es-handle", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.35);
+        tl.fromTo("#es-url", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.5);
+        tl.fromTo("#es-heading", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.3);
+        tl.fromTo(["#es-slot-1", "#es-slot-2"], { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.45, stagger: 0.12, ease: "expo.out" }, 0.45);
+        window.__timelines["endscreen"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

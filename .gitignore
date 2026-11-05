@@ -1,0 +1,25 @@
+# Rendered output and tool caches
+renders/
+node_modules/
+.hyperframes/
+graphify-out/
+.screenshots/
+
+# Raw footage is too large for git; keep it on disk only
+videos/**/raw/
+videos/**/media/
+videos/**/assets/footage/
+videos/**/assets/audio/
+*.mkv
+*.mov
+
+# Generated LUTs and grade candidates from media-use
+.media/
+
+# Secrets
+.env
+.env.*
+
+# OS clutter
+Thumbs.db
+desktop.ini

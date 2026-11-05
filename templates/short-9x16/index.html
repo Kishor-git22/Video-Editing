@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- Brand tokens: replaced by scripts/new-video.ps1 from brands/<id>/brand.css. Kept inline so the renderer detects the fonts. -->
+    <style id="brand-tokens">
+/* Pyro.v2 brand tokens, taken from the BM logo greens. */
+:root {
+  --bg: #08100a;
+  --fg: #f3f8f0;
+  --muted: #9fae98;
+  --brand: #72f722;
+  --accent: #b6ff7a;
+  --accent-2: #3ba910;
+  --panel: rgba(8, 16, 10, 0.78);
+  --font-display: "Oswald", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+    </style>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      #footage {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+        z-index: 1;
+      }
+      #hook,
+      #beats,
+      #cta {
+        z-index: 3;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      Edit the Short here:
+        - Footage: replace assets/footage/main.mp4 (vertical 1080x1920 works best).
+        - Copy: edit each scene host's data-variable-values.
+      Text stays out of the Shorts UI zones (bottom title bar, right-side buttons).
+    -->
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="20"
+      data-width="1080"
+      data-height="1920"
+    >
+      <video
+        id="footage"
+        class="clip"
+        src="assets/footage/main.mp4"
+        muted
+        playsinline
+        data-start="0"
+        data-duration="20"
+        data-track-index="0"
+      ></video>
+
+      <div
+        id="hook"
+        data-composition-id="hook"
+        data-composition-src="compositions/hook.html"
+        data-variable-values='{"kicker":"New FiveM Drop","line1":"This car","line2":"is insane"}'
+        data-start="0"
+        data-duration="3.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="beats"
+        data-composition-id="beats"
+        data-composition-src="compositions/beats.html"
+        data-variable-values='{"b1":"Custom handling","b2":"12 liveries","b3":"Optimized for servers"}'
+        data-start="3.5"
+        data-duration="12"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="cta"
+        data-composition-id="cta"
+        data-composition-src="compositions/cta.html"
+        data-variable-values='{"headline":"Full showcase on the channel","handle":"@Pyro.v2","storeUrl":"PYRO-STORE-URL"}'
+        data-start="15.5"
+        data-duration="4.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+/* Pyro.v2 brand tokens, taken from the BM logo greens. */
+:root {
+  --bg: #08100a;
+  --fg: #f3f8f0;
+  --muted: #9fae98;
+  --brand: #72f722;
+  --accent: #b6ff7a;
+  --accent-2: #3ba910;
+  --panel: rgba(8, 16, 10, 0.78);
+  --font-display: "Oswald", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}

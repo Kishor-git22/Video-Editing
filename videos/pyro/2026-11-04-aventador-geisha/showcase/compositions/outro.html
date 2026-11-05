@@ -1,0 +1,98 @@
+<html
+  data-composition-variables='[
+    { "id": "ctaKicker", "type": "string", "label": "Kicker", "default": "Available Now", "maxLength": 24 },
+    { "id": "productName", "type": "string", "label": "Product name", "default": "Product Name", "maxLength": 22 },
+    { "id": "storeUrl", "type": "string", "label": "Store URL", "default": "store.example.com", "maxLength": 40 },
+    { "id": "handle", "type": "string", "label": "Channel handle", "default": "@channel", "maxLength": 24 }
+  ]'
+>
+  <body>
+    <template>
+      <div id="root" data-composition-id="outro" data-width="1920" data-height="1080">
+        <style>
+          #root {
+            position: absolute;
+            inset: 0;
+          }
+          .ou-scrim {
+            position: absolute;
+            inset: 0;
+            background: var(--bg);
+          }
+          .ou-stack {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+          }
+          .ou-logo {
+            width: auto;
+            max-width: 420px;
+            height: 120px;
+          }
+          .ou-kicker {
+            font-family: var(--font-mono);
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--bg);
+            background: var(--brand);
+            padding: 10px 20px;
+            margin-top: 40px;
+          }
+          .ou-name {
+            font-family: var(--font-display);
+            font-size: 128px;
+            font-weight: 700;
+            line-height: 1;
+            text-transform: uppercase;
+            color: var(--fg);
+            margin-top: 28px;
+          }
+          .ou-url {
+            font-family: var(--font-mono);
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--fg);
+            border: 3px solid var(--brand);
+            padding: 14px 34px;
+            margin-top: 40px;
+          }
+          .ou-sub {
+            font-family: var(--font-body);
+            font-size: 30px;
+            color: var(--fg);
+            opacity: 0.8;
+            margin-top: 34px;
+          }
+          .ou-sub b {
+            color: var(--brand);
+          }
+        </style>
+
+        <div id="ou-scrim" class="ou-scrim clip" data-start="0" data-duration="6" data-track-index="0"></div>
+        <div id="ou-stack" class="ou-stack clip" data-start="0" data-duration="6" data-track-index="1">
+          <img id="ou-logo" class="ou-logo" src="assets/brand/logo.png" alt="" />
+          <div id="ou-kicker" class="ou-kicker" data-var-text="ctaKicker">Available Now</div>
+          <div id="ou-name" class="ou-name" data-var-text="productName">Product Name</div>
+          <div id="ou-url" class="ou-url" data-var-text="storeUrl">store.example.com</div>
+          <div id="ou-sub" class="ou-sub">Subscribe <b data-var-text="handle">@channel</b> for more FiveM drops</div>
+        </div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#ou-scrim", { opacity: 0 }, { opacity: 0.88, duration: 0.6, ease: "power2.out" }, 0);
+        tl.fromTo("#ou-logo", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.3);
+        tl.fromTo("#ou-kicker", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.5);
+        tl.fromTo("#ou-name", { clipPath: "inset(0 50% 0 50%)" }, { clipPath: "inset(0 0% 0 0%)", duration: 0.7, ease: "expo.out" }, 0.65);
+        tl.fromTo("#ou-url", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.0);
+        tl.fromTo("#ou-sub", { opacity: 0 }, { opacity: 0.8, duration: 0.5, ease: "power2.out" }, 1.25);
+        window.__timelines["outro"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

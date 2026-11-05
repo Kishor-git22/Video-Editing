@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- Brand tokens: replaced by scripts/new-video.ps1 from brands/<id>/brand.css. Kept inline so the renderer detects the fonts. -->
+    <style id="brand-tokens">
+/* Pyro.v2 brand tokens, taken from the BM logo greens. */
+:root {
+  --bg: #08100a;
+  --fg: #f3f8f0;
+  --muted: #9fae98;
+  --brand: #72f722;
+  --accent: #b6ff7a;
+  --accent-2: #3ba910;
+  --panel: rgba(8, 16, 10, 0.78);
+  --font-display: "Oswald", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+    </style>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="3"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="logo-sting"
+        data-composition-id="logo-sting"
+        data-composition-src="compositions/components/logo-sting.html"
+        data-variable-values='{"wordmark":"BM","accent":"green"}'
+        data-start="0"
+        data-duration="3"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

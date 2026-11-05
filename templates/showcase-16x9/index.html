@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- Brand tokens: replaced by scripts/new-video.ps1 from brands/<id>/brand.css. Kept inline so the renderer detects the fonts. -->
+    <style id="brand-tokens">
+/* Pyro.v2 brand tokens, taken from the BM logo greens. */
+:root {
+  --bg: #08100a;
+  --fg: #f3f8f0;
+  --muted: #9fae98;
+  --brand: #72f722;
+  --accent: #b6ff7a;
+  --accent-2: #3ba910;
+  --panel: rgba(8, 16, 10, 0.78);
+  --font-display: "Oswald", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+    </style>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      #footage {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: cover;
+        z-index: 1;
+      }
+      #hero,
+      #features,
+      #specs,
+      #outro {
+        z-index: 3;
+      }
+      #logo-bug {
+        position: absolute;
+        right: 120px;
+        top: 80px;
+        width: auto;
+        max-width: 240px;
+        height: 64px;
+        opacity: 0.9;
+        z-index: 2;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      Edit the video here:
+        - Footage: replace assets/footage/main.mp4 (or change the src below).
+        - Copy: edit each scene host's data-variable-values.
+        - Timing: each host's data-start / data-duration; raise the root data-duration to match.
+    -->
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="30"
+      data-width="1920"
+      data-height="1080"
+    >
+      <video
+        id="footage"
+        class="clip"
+        src="assets/footage/main.mp4"
+        muted
+        playsinline
+        data-start="0"
+        data-duration="30"
+        data-track-index="0"
+      ></video>
+
+      <img
+        id="logo-bug"
+        class="clip"
+        src="assets/brand/logo.png"
+        alt=""
+        data-start="0"
+        data-duration="24"
+        data-track-index="1"
+      />
+
+      <div
+        id="hero"
+        data-composition-id="hero"
+        data-composition-src="compositions/hero.html"
+        data-variable-values='{"category":"Addon Vehicle","productName":"Product Name","tagline":"One line that sells it: lore-friendly, fully tuned, FiveM ready."}'
+        data-start="0"
+        data-duration="6"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="features"
+        data-composition-id="features"
+        data-composition-src="compositions/features.html"
+        data-variable-values='{"f1Title":"Custom Handling","f1Text":"Tuned for FiveM servers out of the box","f2Title":"12 Liveries","f2Text":"Every livery included, template ready","f3Title":"Optimized","f3Text":"Low poly LODs, streams fast in game"}'
+        data-start="6"
+        data-duration="12"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="specs"
+        data-composition-id="specs"
+        data-composition-src="compositions/specs.html"
+        data-variable-values='{"specTitle":"Specs","s1Label":"Top Speed","s1Value":"320 KM/H","s2Label":"Type","s2Value":"Addon","s3Label":"Liveries","s3Value":"12","s4Label":"Framework","s4Value":"ESX / QB"}'
+        data-start="18"
+        data-duration="6"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="outro"
+        data-composition-id="outro"
+        data-composition-src="compositions/outro.html"
+        data-variable-values='{"ctaKicker":"Available Now","productName":"Product Name","storeUrl":"PYRO-STORE-URL","handle":"@Pyro.v2"}'
+        data-start="24"
+        data-duration="6"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

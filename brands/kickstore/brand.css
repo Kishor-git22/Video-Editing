@@ -1,0 +1,14 @@
+/* KICK_STORE brand tokens, from the logo's helmet red and glove yellow.
+   Yellow is the main accent because dark text on it stays readable; red is the secondary. */
+:root {
+  --bg: #0b0a0a;
+  --fg: #ffffff;
+  --muted: #b3aca4;
+  --brand: #f5c518;
+  --accent: #ffffff;
+  --accent-2: #d0102a;
+  --panel: rgba(11, 10, 10, 0.78);
+  --font-display: "Archivo Black", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}

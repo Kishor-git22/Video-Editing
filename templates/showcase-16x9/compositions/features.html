@@ -1,0 +1,122 @@
+<html
+  data-composition-variables='[
+    { "id": "f1Title", "type": "string", "label": "Feature 1 title", "default": "Feature One", "maxLength": 24 },
+    { "id": "f1Text", "type": "string", "label": "Feature 1 detail", "default": "Short supporting line", "maxLength": 48 },
+    { "id": "f2Title", "type": "string", "label": "Feature 2 title", "default": "Feature Two", "maxLength": 24 },
+    { "id": "f2Text", "type": "string", "label": "Feature 2 detail", "default": "Short supporting line", "maxLength": 48 },
+    { "id": "f3Title", "type": "string", "label": "Feature 3 title", "default": "Feature Three", "maxLength": 24 },
+    { "id": "f3Text", "type": "string", "label": "Feature 3 detail", "default": "Short supporting line", "maxLength": 48 }
+  ]'
+>
+  <body>
+    <template>
+      <div id="root" data-composition-id="features" data-width="1920" data-height="1080">
+        <style>
+          #root {
+            position: absolute;
+            inset: 0;
+          }
+          .fx-scrim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.25) 38%, rgba(0, 0, 0, 0) 60%);
+          }
+          .fx-callout {
+            position: absolute;
+            left: 192px;
+            bottom: 150px;
+            width: 1000px;
+          }
+          .fx-card {
+            display: flex;
+            align-items: stretch;
+            background: var(--panel);
+          }
+          .fx-strip {
+            width: 10px;
+            background: var(--brand);
+          }
+          .fx-body {
+            padding: 26px 40px 30px 32px;
+          }
+          .fx-num {
+            font-family: var(--font-mono);
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: var(--brand);
+          }
+          .fx-title {
+            font-family: var(--font-display);
+            font-size: 76px;
+            font-weight: 700;
+            line-height: 1;
+            text-transform: uppercase;
+            color: var(--fg);
+            margin-top: 10px;
+          }
+          .fx-text {
+            font-family: var(--font-body);
+            font-size: 32px;
+            line-height: 1.3;
+            color: var(--fg);
+            opacity: 0.85;
+            margin-top: 12px;
+          }
+        </style>
+
+        <div id="fx-scrim" class="fx-scrim clip" data-start="0" data-duration="12" data-track-index="0"></div>
+
+        <div id="fx-1" class="fx-callout clip" data-start="0" data-duration="4" data-track-index="1">
+          <div id="fx-1-card" class="fx-card">
+            <div class="fx-strip"></div>
+            <div class="fx-body">
+              <div id="fx-1-num" class="fx-num">01 / 03</div>
+              <div id="fx-1-title" class="fx-title" data-var-text="f1Title">Feature One</div>
+              <div id="fx-1-text" class="fx-text" data-var-text="f1Text">Short supporting line</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="fx-2" class="fx-callout clip" data-start="4" data-duration="4" data-track-index="1">
+          <div id="fx-2-card" class="fx-card">
+            <div class="fx-strip"></div>
+            <div class="fx-body">
+              <div id="fx-2-num" class="fx-num">02 / 03</div>
+              <div id="fx-2-title" class="fx-title" data-var-text="f2Title">Feature Two</div>
+              <div id="fx-2-text" class="fx-text" data-var-text="f2Text">Short supporting line</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="fx-3" class="fx-callout clip" data-start="8" data-duration="4" data-track-index="1">
+          <div id="fx-3-card" class="fx-card">
+            <div class="fx-strip"></div>
+            <div class="fx-body">
+              <div id="fx-3-num" class="fx-num">03 / 03</div>
+              <div id="fx-3-title" class="fx-title" data-var-text="f3Title">Feature Three</div>
+              <div id="fx-3-text" class="fx-text" data-var-text="f3Text">Short supporting line</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#fx-scrim", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0);
+
+        [1, 2, 3].forEach(function (n, i) {
+          const at = i * 4;
+          const card = "#fx-" + n + "-card";
+          tl.fromTo(card, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.55, ease: "expo.out" }, at + 0.1);
+          tl.fromTo("#fx-" + n + "-num", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, at + 0.3);
+          tl.fromTo("#fx-" + n + "-title", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, at + 0.38);
+          tl.fromTo("#fx-" + n + "-text", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, at + 0.5);
+          tl.to(card, { clipPath: "inset(0 0% 0 100%)", duration: 0.4, ease: "power3.in" }, at + 3.45);
+        });
+
+        tl.to("#fx-scrim", { opacity: 0, duration: 0.4, ease: "power2.in" }, 11.5);
+        window.__timelines["features"] = tl;
+      </script>
+    </template>
+  </body>
+</html>
