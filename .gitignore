@@ -7,6 +7,8 @@ graphify-out/
 
 # Raw footage is too large for git; keep it on disk only
 videos/**/raw/
+videos/**/refs/
+videos/**/sfx/
 videos/**/media/
 videos/**/assets/footage/
 videos/**/assets/audio/

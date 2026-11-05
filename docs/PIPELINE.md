@@ -29,7 +29,11 @@ The videos are built in code, not in an editing timeline. You capture the produc
 ## How a video gets made
 
 1. **Start the drop.** `.\scripts\new-video.ps1 -Brand pyro -Slug lambo-sto` creates `videos\pyro\<date>-lambo-sto\` with `showcase\`, `short\`, `thumbnail\`, an empty `raw\` and `brief.md`. The brand's colours, logo and colour grade are already applied.
-2. **Capture and hand over.** Put clips and screenshots in `raw\`, music in `raw\music\`, and fill in `brief.md`. See the capture guide below.
+2. **Capture and hand over.** Put clips and screenshots in `raw\`, music in `raw\music\`, and fill in `brief.md`. See the capture guide below. Also add:
+   - `refs\`: two to four videos (or screenshots) whose editing you want this video to feel like, with a line each in `brief.md` on what you like about them. These matter more than any written instruction. They are studied only, never shown in the video.
+   - `sfx\` (optional): your licensed sound-effect packs (whooshes, risers, impacts). A bigger library gives less repetitive sound.
+
+   Keep `refs\` and `sfx\` beside `raw\`, not inside it: ingest treats everything in `raw\` as product footage.
 3. **Ingest.** `.\scripts\ingest.ps1 -Path videos\pyro\<drop>` does the following:
    - Converts every clip to a constant 60 fps (`-Fps 30` for 30), with a keyframe every half second and at most 1440p. Edits are frame-accurate and previews stay smooth.
    - Finds the shots inside each clip and makes a timestamped contact sheet per clip, plus one for the screenshots, in `media\sheets\`.
@@ -37,11 +41,50 @@ The videos are built in code, not in an editing timeline. You capture the produc
    - Links the media into each format's `assets\footage\` and `assets\audio\`. These are hard links, so there are no extra copies on disk.
 
    Run it again after adding files: only new or changed files are processed. `-Force` redoes everything.
-4. **Shot list.** Claude reads the contact sheets and the brief and writes `EDIT.md`: which shot plays when, at what speed, with which transition and graphic. You approve or change it.
-5. **Build.** Claude builds each format from `EDIT.md` (see the editing toolbox below). Preview with `cd <format>` then `npm run dev`. You can change any text or timing there.
-6. **Render.** `.\scripts\render.ps1 -Path videos\pyro\<drop> -WithBumpers` writes `renders\pyro\<drop>\`. Run `.\scripts\render.ps1 -Bumpers -Brand pyro` once per brand first.
-7. **Check.** `.\scripts\qc.ps1 -Path renders\pyro\<drop>`. Errors (wrong size or codec, a Short over 3 minutes, a thumbnail over 2 MB) must be fixed. Warnings (black, frozen or silent stretches, loudness off target) are reviewed, since some are intentional. Then watch the video: automated checks miss most visual problems.
-8. **Upload.** `showcase-full.mp4` goes to YouTube, `short.mp4` to Shorts, TikTok and Reels, and `thumbnail.png` is the YouTube thumbnail.
+4. **Study the references.** Claude measures the `refs\` videos and writes the style sheet at the top of `EDIT.md` (see [Deciding what a video needs](#deciding-what-a-video-needs)). This decides which tools this video uses; nothing is on by default.
+5. **Beat table.** Claude reads the contact sheets, the brief and the style sheet, and writes the beat table in `EDIT.md`: every row is locked to a beat or bar of the music, with one hero moment, the shot, speed, camera move, transition and sound. Claude then asks you its open questions (for example which shot should carry the drop). Most problems are cheapest to fix here, before anything is built. You approve or change it.
+6. **Build.** Claude builds each format from `EDIT.md` (see the editing toolbox below). Preview with `cd <format>` then `npm run dev`. You can change any text or timing there.
+7. **Self-check.** Before you see anything, Claude snapshots one still per beat, puts them next to matching reference stills, and fixes what fails the [self-check list](#self-check-list). Stills can't show how motion feels, so easing, speed and flow are judged by you in the preview.
+8. **Render.** `.\scripts\render.ps1 -Path videos\pyro\<drop> -WithBumpers` writes `renders\pyro\<drop>\`. Run `.\scripts\render.ps1 -Bumpers -Brand pyro` once per brand first.
+9. **Check.** `.\scripts\qc.ps1 -Path renders\pyro\<drop>`. Errors (wrong size or codec, a Short over 3 minutes, a thumbnail over 2 MB) must be fixed. Warnings (black, frozen or silent stretches, loudness off target) are reviewed, since some are intentional. Then watch the video: automated checks miss most visual problems.
+10. **Your notes.** Watch it and give a score plus notes in plain words with the time: "0:12 too fast, can't see the wheels", "0:20-0:25 looks like a slideshow". Claude logs each round in `docs\ITERATIONS.md` and changes only what the notes name. Each version keeps its own project folder and render, so any earlier one can be restored.
+11. **Upload.** `showcase-full.mp4` goes to YouTube, `short.mp4` to Shorts, TikTok and Reels, and `thumbnail.png` is the YouTube thumbnail.
+
+Use a fresh Claude chat for each drop: long chats cost far more, because the whole conversation is re-read on every step. `EDIT.md`, `docs\ITERATIONS.md` and Claude's memory carry what was learned.
+
+## Deciding what a video needs
+
+There is no fixed recipe. Each drop's style comes from three things, in this order:
+
+1. **The references** in `refs\`. Claude measures them and writes the numbers down before choosing any effect:
+   - Pacing: average shot length, and how it changes through the song (build, drop, outro); cuts per bar.
+   - Motion: how much slow motion and speed ramps, how often the camera moves, punches, whips or shakes.
+   - Picture: black level, contrast, saturation, white balance, sharpness, grain, bloom. Measured with ffmpeg (`signalstats`) on matching stills, not guessed.
+   - Transitions and effects: which ones appear and how often (hard cuts, flashes, dips, light leaks).
+   - Text: how much, how big, when.
+   - Sound: hits, whooshes and risers, and on what they land.
+2. **The footage.** What the capture allows: resolution and frame rate (30 fps footage can't go below 0.8x without stutter; 720p can't take big punch-ins), day or night, and which features the product has.
+3. **Your past notes** in `docs\ITERATIONS.md`. A note overrides the references when they conflict.
+
+Rules for using them:
+
+- **Every effect needs a reason** from the style sheet. If no reference does it, leave it out. Adding more is not adding quality: over-strong grades and busy effects have scored lowest so far.
+- **Describe the behaviour, not the layers.** Beats are written as what the viewer feels and sees ("the car slams through frame, a white hit on the drop"), and Claude chooses the layers.
+- **One hero per beat.** One thing to look at; everything else is darker, softer or still. Any text shows once, big enough to read on a phone in a second.
+- **Everything lands on a timing signal.** Cuts, hits and text land on beats from `npx hyperframes beats` (or on spoken words when there is a voiceover).
+- **Filmed, not animated** only when the references look that way: slight handheld drift, motion blur on fast moves, grain, a soft glow.
+- **When the references don't settle a choice**, Claude makes two short versions of that moment (for example calm and loud) and you pick one.
+
+## Self-check list
+
+For each beat's still, before you see the video:
+
+- Is there one clear hero, and is the product fully in frame and sharp?
+- Is any text readable in a second, inside the safe areas, and shown only once?
+- Does the picture match the reference stills (blacks, whites, colour), without glaring whites or crushed shadows?
+- Are there edges, black corners, clipped glows or watermarks showing after a punch, shake or move?
+- Does any beat repeat a shot or treatment already used, so it starts to feel like a slideshow?
+- Does every hit, flash and cut sit on its beat in the timeline?
 
 ## EDIT.md
 
@@ -52,11 +95,21 @@ One file per drop, written before the build:
 
 Music: media/music/<id>.mp3 (licence: ...) · Frame rate: 60 · Engine sound: under music
 
+## Style sheet
+| What | References measure | This video |
+| ---- | ------------------ | ---------- |
+| Average shot length | build 1.9 s, drop 0.5 s | same |
+| Picture | true-to-life colour, neutral white, light contrast | clean grade, no grain |
+| Effects | white flash on drops only, no glitch | flash on bar 10 only |
+| Text | title only | title + end credit |
+
+Open questions: which shot carries the drop?
+
 ## Showcase (16:9)
-| # | Time | Clip | In-Out | Speed | Transition in | Graphic | Notes |
-| - | ---- | ---- | ------ | ----- | ------------- | ------- | ----- |
-| 1 | 0:00-0:03 | front-34-day | 2.0-5.0 | 1x | cut on beat | hero title | hook shot |
-| 2 | 0:03-0:05 | rolling-pass | 0.5-3.5 | 0.6x | push left | - | slow-mo pass |
+| # | Bar / time | Hero (what the viewer sees and feels) | Clip | In-Out | Speed | Move | Transition in | Sound | Text |
+| - | ---------- | ------------------------------------- | ---- | ------ | ----- | ---- | ------------- | ----- | ---- |
+| 1 | bar 0, 0:00-0:03 | the car's face, glowing in the dark | front-34-day | 2.0-5.0 | 1x | slow push | cut on beat | riser | title |
+| 2 | bar 2, 0:03-0:05 | the car rolls past, slow and heavy | rolling-pass | 0.5-3.5 | 0.6x | pan left | push left | whoosh | - |
 
 ## Short (9:16)
 ...
@@ -78,8 +131,9 @@ Still: hero-shot · Cutout: yes · Title: LAMBO / ADDON
 | Colour | The brand look (`brands\<id>\look.json`) goes on every clip; individual shots are fixed with `media-treatment --analyze`, such as dark interiors or night shots |
 | Effects | `media-treatment` adds bloom (headlights, neons), chromatic aberration, glitch and film artifacts; registry overlays add light leaks, flashes and HUD frames |
 | Graphics | Template scenes (hero title, feature callouts, specs panel, outro CTA) plus registry blocks such as `mk-progress-stat` (count-up stats) and `lt-*` lower thirds |
+| Text behind the car | Cut the car out of the frame (`remove-background`) and layer the text between the background and the cutout. The car itself is not changed, so rule 1 holds |
 | Thumbnail | The best screenshot, or a frame grabbed from a clip, with the car cut out (`remove-background`), the brand title and the logo |
-| Sound | Music as `<audio id="music">`. Engine sound comes from unmuting the clip (`data-has-audio="true"`) under the music. Whooshes go on the transitions. The mix is normalised to -14 LUFS |
+| Sound | Music as `<audio id="music">`. Engine sound comes from unmuting the clip (`data-has-audio="true"`) under the music. Sound effects from the drop's `sfx\` packs go on whatever lands (cuts, hits, doors, flashes), each on its exact frame, varied so the same whoosh doesn't repeat. Sound is done last, once the picture is approved. The mix is normalised to -14 LUFS |
 
 ## Capture guide (Rockstar Editor)
 

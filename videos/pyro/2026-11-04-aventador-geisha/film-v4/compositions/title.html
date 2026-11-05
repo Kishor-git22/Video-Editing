@@ -1,0 +1,83 @@
+<html
+  data-composition-variables='[
+    { "id": "kicker", "type": "string", "label": "Kicker", "default": "Lamborghini Aventador", "maxLength": 32 },
+    { "id": "name", "type": "string", "label": "Name", "default": "Geisha", "maxLength": 10 }
+  ]'
+>
+  <body>
+    <template>
+      <div id="root" data-composition-id="title" data-width="1920" data-height="1080">
+        <style>
+          #root {
+            position: absolute;
+            inset: 0;
+          }
+          .title-shade {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            background: radial-gradient(ellipse 60% 55% at 30% 52%, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 70%);
+          }
+          .title-block {
+            position: absolute;
+            left: 192px;
+            top: 360px;
+            width: 1100px;
+          }
+          .title-kicker {
+            font-family: var(--font-body);
+            font-size: 30px;
+            font-weight: 500;
+            letter-spacing: 0.62em;
+            text-transform: uppercase;
+            color: var(--fg);
+            opacity: 0.85;
+            padding-left: 10px;
+          }
+          .title-name {
+            font-family: var(--font-display);
+            font-size: 250px;
+            font-weight: 300;
+            line-height: 1;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-top: 18px;
+            text-shadow: 0 0 40px rgba(255, 70, 40, 0.35);
+          }
+          .title-name span {
+            display: inline-block;
+          }
+        </style>
+
+        <div id="title-shade" class="title-shade clip" data-start="0" data-duration="5.6" data-track-index="0"></div>
+        <div id="title-block" class="title-block clip" data-start="0" data-duration="5.6" data-track-index="1">
+          <div id="title-kicker" class="title-kicker" data-var-text="kicker">Lamborghini Aventador</div>
+          <div id="title-name" class="title-name" data-var-text="name">Geisha</div>
+        </div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        // Split the name into letters at build time so each letter can land on its own frame.
+        const nameEl = document.querySelector('[data-composition-id="title"] #title-name');
+        const letters = nameEl.textContent.trim().split("");
+        nameEl.textContent = "";
+        letters.forEach(function (ch) {
+          const span = document.createElement("span");
+          span.textContent = ch;
+          nameEl.appendChild(span);
+        });
+        const spans = nameEl.querySelectorAll("span");
+
+        tl.fromTo("#title-shade", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.inOut" }, 0.3);
+        // Letters resolve out of a blur, one every 0.12 s, all landed before the bar-3 crash (local 1.8667).
+        tl.fromTo(spans, { opacity: 0, filter: "blur(14px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, stagger: 0.12, ease: "power2.out" }, 0.6);
+        tl.fromTo("#title-kicker", { opacity: 0, filter: "blur(8px)" }, { opacity: 0.85, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 1.8667);
+        // Exit at local 3.2, before the camera push brings the geisha under the title.
+        tl.to(["#title-kicker", spans], { opacity: 0, filter: "blur(10px)", duration: 0.22, stagger: 0.03, ease: "power2.in" }, 3.2);
+        tl.to("#title-shade", { opacity: 0, duration: 0.4, ease: "power2.in" }, 3.3);
+        window.__timelines["title"] = tl;
+      </script>
+    </template>
+  </body>
+</html>
