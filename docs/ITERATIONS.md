@@ -13,7 +13,8 @@ One entry per version shown to you: what changed, your score and notes, and what
 | pyro/2026-11-04-aventador-geisha | v5 | `film-v5/` | `iteration-5/` | 30% | Likes the cuts: holding the moving shots and cutting the still ones works. Next: transitions and sound effects, like the reference Short. |
 | pyro/2026-11-04-aventador-geisha | v6 | `film-v6/` | `iteration-6/` | -100 | "This transition is very very bad." The brightness-key windows made the car look like an X-ray negative. Next: research how pros build transitions, rebuild them by hand in EffectCraft, and score them in a test reel first. |
 | pyro/2026-11-04-aventador-geisha | v7 | `film-v7/effectcraft/film7.jsx` | `iteration-7/film-v7.mp4` | no score | "Only a few transitions, why no new ones?" and "when there is a beat the clip should be edited according to it, like my reference videos." (It had no sound in VS Code's player, which cannot play AAC; the file was fine.) |
-| pyro/2026-11-04-aventador-geisha | v8 | `film-v8/effectcraft/film8.jsx` | `iteration-8/film-v8.mp4` | (waiting) | Re-cut to the music with the 12 transitions the user picked from a menu. |
+| pyro/2026-11-04-aventador-geisha | v8 | `film-v8/effectcraft/film8.jsx` | `iteration-8/film-v8.mp4` | all good but one | "World swap on every beat" is "very worse"; every other transition "very good, I'm happy about it". Keep the source's BM and FiveM logos (top corners). Add an end screen like iteration 1's, designed better. 1 minute max. No intro bumper in this iteration. |
+| pyro/2026-11-04-aventador-geisha | v9 | `film-v9/effectcraft/film9.jsx` | `iteration-9/film-v9.mp4` | (waiting) | v8 inside 60 s: world swap replaced by clean beat cuts, the source's logos on screen, an 8 s end screen. |
 
 ```mermaid
 xychart-beta
@@ -46,6 +47,12 @@ v1 had no number, v3 was "under 10" (plotted as 10) and v6 was -100.
   speed ramp, wheel portal, katana, world swap and plate loop from v7, plus world swaps on the beat like the BMW M3
   Short, slide-ins, a dark pass-through into the roof, a rotation match from the orbit into the wheel, speed ramps on
   the beat, the geisha breaking out of the letterbox (3D pop-out), and beat kicks. Beat table: `EDIT.md`, "v8".
+- **v9**: v8 in exactly 60 s with an end screen. The music starts 2 bars later (intro 12 s instead of 17 s, same four
+  transitions) and one build bar is cut (bars 9-11 are 99% alike), so drop 2 hits at 0:52 and opens an 8 s end screen
+  (iteration 1's layout redrawn: BM logo in a gold ring, @PYRO.V2, the Discord link, "WATCH NEXT" with two frames for
+  YouTube's video elements, petals, the glowing car slowed and blurred behind). The world swap on the beat became clean
+  cuts with beat kicks. The source's BM and FiveM logos now stay on screen, lifted cleanly from the footage and placed
+  on the top bar where they sit in the original. Beat table: `EDIT.md`, "v9".
 
 ## Learnings
 
@@ -63,6 +70,11 @@ v1 had no number, v3 was "under 10" (plotted as 10) and v6 was -100.
 - **Cut density follows the music, not a fixed pace.** v7 put its cuts on beats but held slow glides and slow motion
   over Samurai's build, where the snare roll speeds up to sixteenths; it felt off the music. Map the track first
   (sections, swells, gaps, where the drums double), then let each section set how often the picture changes.
+- **A two-car trick needs two cars.** The BMW M3 Short's "next shot behind the car first" works because its two shots
+  hold different cars; with one car the swap showed two copies of it and read as a glitch ("very worse"). Check that
+  a reference technique's premise holds for our footage before building it.
+- **The corner logos are branding, not watermarks.** The BM and FiveM logos in the source's top corners are the
+  user's channel marks: keep them visible. Only the bottom debug text stays hidden by the bars.
 - **Let the user pick transitions from real examples.** After several reels of my own picks, a menu of 20 transitions
   with clips from the user's reference videos (and links for online ones) let them choose 12 in one go.
 - **Check every source range against the baked-in edits.** The source has an opening letterbox (to 2.1 s), a white flash
@@ -78,5 +90,8 @@ v1 had no number, v3 was "under 10" (plotted as 10) and v6 was -100.
 - Reel 4 notes: the light surge is "like a fresher or a kid skill" (exposure + glow to white is a stock flash transition);
   dropped from v7. Wheel portal, katana and the plate glint removal were not commented on.
 - v7 notes: too few transitions and none new; the picture did not follow the music's beats. v8 answers both.
-- v8 (`iteration-8/film-v8.mp4`) waits for a score, per transition if possible.
+- v8 notes: only the world swap on the beat failed; everything else approved. v9 fixes it, keeps the logos, adds the
+  end screen and fits 60 s.
+- v9 (`iteration-9/film-v9.mp4`) waits for a score. For YouTube Studio: the end screen runs 0:52-1:00; its two video
+  frames are 640 x 360 centred at (1460, 400) and (1460, 800) in the 1920 x 1080 frame.
 - Not done yet: the 9:16 Short and the thumbnail, after the 16:9 film is approved.

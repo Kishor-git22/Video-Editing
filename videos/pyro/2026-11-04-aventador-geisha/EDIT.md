@@ -233,6 +233,56 @@ Status (update as each step finishes; a new session continues from the first unc
   the other 3 are movement inside the world-swap shots). Loudness -13.9 LUFS, true peak -1.4 dBTP. 1860 frames, 62.0 s.
 - [x] ITERATIONS.md v8 row, memory, report
 
+## v9: 60 seconds with an end screen (project `film-v9/effectcraft/film9.jsx`, render `renders/.../iteration-9/film-v9.mp4`)
+
+v8 notes: "world swap on every beat" is "very worse"; all other transitions approved. Keep the source's BM (top-left)
+and FiveM (top-right) logos. Add the iteration-1 end screen (logo, @PYRO.V2, Discord, "watch next"), designed better.
+1 minute max. The intro bumper (`renders/pyro/bumpers/intro.mp4`) stays out of this iteration.
+
+- Music (`mix9.sh`): Samurai from 10.713 s (2 bars later than v8) and track bar 10 (49.379-52.045 s) cut with a 20 ms
+  crossfade on the bar line (bars 9, 10 and 11 correlate at 0.99). Drop 1 = 360, gap 986-999, build = 1000 (bars 8, 9,
+  11, 12, 13, 14), pause = 1480 (hit 1540, silence 1543-1555, pickup 1556), drop-2 hit = 1560 (52.0 s); drop 2 plays
+  under the end screen and fades out by 60.0 s.
+- Logos: lifted from the source with `logo-extract.js` (session scratchpad, `v9plan/`): over 363 frames the logo
+  pixels stay put while the scene changes, so colour = per-pixel median and alpha = small spread.
+  `film-v9/assets/brand/bm-corner.png` and `fivem-corner.png` (330 x 150, placed at (0, 0) and (1590, 0)).
+- End screen (frames 1560-1800, full 16:9, no bars): the glowing car (RIFE 4x) at a quarter speed, blurred and dark;
+  the BM logo (`_bumpers/outro/assets/brand/logo.png`) inside a gold ring at (560, 420); @PYRO.V2 (Bebas Neue) and
+  the Discord pill below; "WATCH NEXT" and two 640 x 360 frames centred at (1460, 400) and (1460, 800) for YouTube's
+  end-screen video elements; petals burst on the hit and fall. A katana streak opens it on the pickup and the hit.
+
+| Frames | Music | Shot | Transition |
+| ------ | ----- | ---- | ---------- |
+| 0-60 | intro | G night geisha rear, title GEISHA | cut |
+| 60-120 | intro | H roof fly-over past the oni mask | 10 dark pass-through on the swell (120) |
+| 120-260 | intro | D wet pass out of the dark, RIFE 0.55x ramping to 8x | 1 speed-ramp match cut |
+| 260-360 | pre-drop | F wheel; iris opens 324 | 2 wheel portal onto the drop |
+| 360-440 | DROP 1 | I glowing livery, drop shake, kick on beat 3 | cut on the bar |
+| 440-520 | drop | A day geisha: 13 she and the car's nose break out of the bars on beat 2 (460); kick on beat 4 | cut |
+| 520-600 | drop | B overhead orbit, G night geisha (cuts on beats 1/3, kicks on 2/4) | cut |
+| 600-680 | drop | E night geisha front, kicks 620/640/660 growing | 3 katana slash (680) |
+| 680-760 | drop | H roof under the halves; world swaps 700/720/740; the car drops out at 752 | 9 slide-in |
+| 760-840 | drop | D wet pass, 12 speed ramps on the beat; kick 800 | 9 slide-in from the left |
+| 840-920 | drop | C doors, 12 speed ramps on the beat; kick 880 | cut on the bar |
+| 920-1000 | drop + gap | B orbit, kick 940; spins up 960-999 through the gap | 11 rotation match into the wheel |
+| 1000-1160 | build | F wheel landing, then a feature shot every beat | cuts on the beats |
+| 1160-1400 | build | feature shots every half beat, slow push and growing shake | cuts on the eighths |
+| 1400-1480 | build | every quarter beat, strobing with the glow slow motion | cut into the plate |
+| 1480-1560 | pause | 6 plate loop: zoom out of the BM CARS plate, plate clears on 1540 | katana streak on the pickup |
+| 1560-1800 | drop 2 | end screen | fade with the music |
+
+Status (update as each step finishes; a new session continues from the first unchecked step):
+
+- [x] Plan approved; logos extracted; fonts checked (Bebas Neue, Inter Bold and Noto Serif render; Oswald does not)
+- [x] `film9.jsx`, `mattes9.txt` (4 cut-outs), `plate-track9.jsx`, `mix9.sh`; build + mattes + plate track; spot QC of
+  the intro, the drop, the build edit point, the plate and the end screen at full size
+- [x] Music edit checked alone: 60.000 s, drop 1 on 360, the bar cut lands on a snare downbeat at 1160, drop 2 on 1560
+- [x] Full render (frames in `F:/claude-render/film9-frames`, 700 s), every frame verified (worst 46.2 dB);
+  `bash mix9.sh <video> renders/.../iteration-9/film-v9.mp4` (final trim 1.07: drop 2 under the end screen is loud)
+- [x] Beat check: all 56 hard cuts on the sixteenth grid. Loudness -13.9 LUFS, true peak -1.8 dBTP. 1800 frames,
+  60.000 s. Final QC sheets of the whole film, the end screen and the logos at full size passed.
+- [x] Report
+
 ## Not in v2
 
 - The 9:16 Short (soft from 720p): after the 16:9 film is approved.
