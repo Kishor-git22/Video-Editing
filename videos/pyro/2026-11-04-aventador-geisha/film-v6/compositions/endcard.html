@@ -1,0 +1,74 @@
+<html
+  data-composition-variables='[
+    { "id": "productName", "type": "string", "label": "Product name", "default": "Product Name", "maxLength": 28 },
+    { "id": "storeUrl", "type": "string", "label": "Store link", "default": "store.link", "maxLength": 40 }
+  ]'
+>
+  <body>
+    <template>
+      <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
+        <style>
+          #root {
+            position: absolute;
+            inset: 0;
+          }
+          /* Credit line sits in the bottom 2.39 bar (942-1080 px) so it never covers the car. */
+          .end-line {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 962px;
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            gap: 44px;
+          }
+          .end-name {
+            font-family: var(--font-display);
+            font-size: 40px;
+            font-weight: 300;
+            letter-spacing: 0.42em;
+            text-transform: uppercase;
+            color: #ffffff;
+          }
+          .end-sep {
+            width: 2px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.4);
+          }
+          .end-store {
+            font-family: var(--font-mono);
+            font-size: 30px;
+            letter-spacing: 0.12em;
+            color: var(--brand);
+          }
+          .end-logo {
+            position: absolute;
+            right: 150px;
+            top: 170px;
+            height: 72px;
+            width: auto;
+          }
+        </style>
+
+        <div id="end-line" class="end-line clip" data-start="0" data-duration="5.6" data-track-index="0">
+          <div id="end-name" class="end-name" data-var-text="productName">Product Name</div>
+          <div id="end-sep" class="end-sep"></div>
+          <div id="end-store" class="end-store" data-var-text="storeUrl">store.link</div>
+        </div>
+        <img id="end-logo" class="end-logo clip" src="assets/brand/logo.png" alt="" data-start="0" data-duration="5.6" data-track-index="1">
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#end-name", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, 0);
+        // Store link, divider and logo on the next bar (local 1.8667).
+        tl.fromTo("#end-sep", { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.3, ease: "power3.out" }, 1.8667);
+        tl.fromTo("#end-store", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 1.8667);
+        tl.fromTo("#end-logo", { opacity: 0, filter: "blur(8px)" }, { opacity: 0.95, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 1.9667);
+        // Fades with the picture (fx fade-out starts at 39.9 s = local 4.2333); the endcard sits above fx.
+        tl.to(["#end-line", "#end-logo"], { opacity: 0, duration: 1.0, ease: "power1.in" }, 4.2333);
+        window.__timelines["endcard"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

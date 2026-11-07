@@ -1,0 +1,4428 @@
+{
+  "savedBy": "0.21.1",
+  "activeComp": 2,
+  "openComps": [
+    2
+  ],
+  "schema": 2,
+  "settings": {
+    "bit_depth": "Bpc8",
+    "linearize": false,
+    "working_space": null,
+    "blend_linear": false,
+    "time_display": "Timecode",
+    "frame_start": 0,
+    "audio_sample_rate": 48000,
+    "gpu_acceleration": true,
+    "color_engine": "Adobe",
+    "hdr": "Clip",
+    "output_space": null,
+    "working_gamma": 2.2
+  },
+  "items": {
+    "1": {
+      "id": 1,
+      "name": "rife120-wet.mp4",
+      "label": "Aqua",
+      "comment": "",
+      "parent": null,
+      "kind": {
+        "type": "Footage",
+        "path": "C:/Users/kisho/Documents/GitHub/Video-Editing/videos/pyro/2026-11-04-aventador-geisha/film-v7/assets/footage/rife120-wet.mp4",
+        "kind": "Video",
+        "width": 1920,
+        "height": 804,
+        "pixel_aspect": 1.0,
+        "frame_rate": {
+          "num": 120,
+          "den": 1
+        },
+        "native_rate": null,
+        "duration": 1219276800000,
+        "has_video": true,
+        "has_audio": false,
+        "alpha": "Ignore",
+        "premul_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "loop_count": 1,
+        "codec": "H.264 (High)",
+        "missing": false
+      }
+    },
+    "2": {
+      "id": 2,
+      "name": "Ramp S1 wet 140",
+      "label": "Sandstone",
+      "comment": "",
+      "parent": null,
+      "kind": {
+        "type": "Comp",
+        "width": 1920,
+        "height": 804,
+        "pixel_aspect": 1.0,
+        "frame_rate": {
+          "num": 30,
+          "den": 1
+        },
+        "duration": 1185408000000,
+        "display_start": 0,
+        "background": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "work_area": [
+          0,
+          1185408000000
+        ],
+        "layers": [
+          {
+            "id": 3,
+            "name": "rife120-wet.mp4",
+            "source": {
+              "type": "Footage",
+              "item": 1
+            },
+            "label": "Aqua",
+            "comment": "",
+            "start_time": 0,
+            "in_point": 0,
+            "out_point": 1185408000000,
+            "stretch": 100.0,
+            "switches": {
+              "video": true,
+              "audio": true,
+              "solo": false,
+              "locked": false,
+              "shy": false,
+              "collapse": false,
+              "quality": "Best",
+              "sampling": "Bilinear",
+              "effects": true,
+              "frame_blend": "Off",
+              "motion_blur": false,
+              "adjustment": false,
+              "three_d": false,
+              "guide": false
+            },
+            "blend_mode": "Normal",
+            "preserve_transparency": false,
+            "track_matte": null,
+            "parent": null,
+            "markers": [],
+            "auto_orient": "Off",
+            "props": {
+              "uid": 4,
+              "match": "layer",
+              "name": "rife120-wet.mp4",
+              "kind": {
+                "kind": "Plain"
+              },
+              "enabled": true,
+              "children": [
+                {
+                  "node": "Prop",
+                  "uid": 26,
+                  "match": "timeRemap",
+                  "name": "Time Remap",
+                  "value": {
+                    "t": "Scalar",
+                    "v": 4.8
+                  },
+                  "keys": [
+                    {
+                      "time": 0,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.0
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 8467200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.018333333333333333
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 16934400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.03666666666666667
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 25401600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.055
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 33868800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.07333333333333333
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 42336000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.09166666666666667
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 50803200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.11000000000000001
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 59270400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.12833333333333335
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 67737600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.1466666666666667
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 76204800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.16500000000000004
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 84672000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.18333333333333338
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 93139200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.20166666666666672
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 101606400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.22000000000000006
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 110073600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.2383333333333334
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 118540800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.2566666666666667
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 127008000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.275
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 135475200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.29333333333333333
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 143942400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.31166666666666665
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 152409600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.32999999999999996
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 160876800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.3483333333333333
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 169344000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.3666666666666666
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 177811200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.3849999999999999
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 186278400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.4033333333333332
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 194745600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.4216666666666665
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 203212800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.43999999999999984
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 211680000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.45833333333333315
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 220147200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.47666666666666646
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 228614400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.4949999999999998
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 237081600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.5133333333333331
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 245548800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.5316666666666664
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 254016000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.5499999999999997
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 262483200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.568333333333333
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 270950400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.5866666666666663
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 279417600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.6049999999999996
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 287884800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.623333333333333
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 296352000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.6416666666666663
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 304819200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.6599999999999996
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 313286400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.6783333333333329
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 321753600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.6966666666666662
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 330220800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.7149999999999995
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 338688000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.7333333333333328
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 347155200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.7516666666666662
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 355622400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.7699999999999995
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 364089600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.7883333333333328
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 372556800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.8066666666666661
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 381024000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.8249999999999994
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 389491200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.8433333333333327
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 397958400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.861666666666666
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 406425600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.8799999999999993
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 414892800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.8983333333333327
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 423360000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.916666666666666
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 431827200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.9349999999999993
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 440294400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.9533333333333326
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 448761600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.9716666666666659
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 457228800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.9899999999999992
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 465696000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.0083333333333326
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 474163200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.026666666666666
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 482630400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.0449999999999993
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 491097600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.0633333333333326
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 499564800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.0816666666666659
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 508032000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.0999999999999992
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 516499200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.1183333333333325
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 524966400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.1366666666666658
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 533433600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.1549999999999991
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 541900800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.1733333333333325
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 550368000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.1916666666666658
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 558835200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.209999999999999
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 567302400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.2283333333333324
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 575769600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.2466666666666657
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 584236800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.264999999999999
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 592704000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.2833333333333323
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 601171200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.3016666666666656
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 609638400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.319999999999999
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 618105600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.3383333333333323
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 626572800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.3566666666666656
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 635040000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.374999999999999
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 643507200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.3933333333333322
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 651974400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.4116666666666655
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 660441600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.4299999999999988
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 668908800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.4483333333333321
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 677376000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.4666666666666655
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 685843200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.4849999999999988
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 694310400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.503333333333332
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 702777600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.5216666666666654
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 711244800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.5399999999999987
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 719712000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.558333333333332
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 728179200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.5766666666666653
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 736646400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.5949999999999986
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 745113600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.613333333333332
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 753580800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.6316666666666653
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 762048000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.6499999999999986
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 770515200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.668333333333332
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 778982400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.6866666666666652
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 787449600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.7049999999999985
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 795916800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.7233333333333318
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 804384000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.7416666666666651
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 812851200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.7599999999999985
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 821318400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.7783333333333318
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 829785600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.796666666666665
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 838252800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.8149999999999984
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 846720000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.8333333333333317
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 855187200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.851666666666665
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 863654400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.8699999999999983
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 872121600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.8883333333333316
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 880588800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.906666666666665
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 889056000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.9249999999999983
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 897523200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.9433333333333316
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 905990400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.961666666666665
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 914457600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.9799999999999982
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 922924800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 1.9983333333333315
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 931392000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 2.016666666666665
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 939859200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 2.0349999999999984
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 948326400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 2.053333333333332
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 956793600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 2.0716666666666654
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 965260800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 2.089999999999999
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 973728000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 2.1083333333333325
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 982195200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 2.126666666666666
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 990662400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 2.1454311342592587
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 999129600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 2.165489004629629
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1007596800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 2.187702546296296
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1016064000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 2.2129340277777776
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1024531200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 2.2420457175925925
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1032998400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 2.275899884259259
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1041465600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 2.3153587962962963
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1049932800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 2.361284722222222
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1058400000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 2.4145399305555553
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1066867200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 2.4759866898148144
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1075334400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 2.546487268518518
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1083801600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 2.626903935185185
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1092268800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 2.718098958333333
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1100736000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 2.8209346064814813
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1109203200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 2.936273148148148
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1117670400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 3.0649768518518514
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1126137600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 3.2079079861111106
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1134604800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 3.365928819444444
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1143072000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 3.53990162037037
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1151539200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 3.7306886574074074
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1160006400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 3.939152199074074
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1168473600000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 4.166154513888889
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1176940800000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 4.412557870370371
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1185408000000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 4.679224537037038
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1193875200000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 4.945891203703704
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    },
+                    {
+                      "time": 1202342400000,
+                      "value": {
+                        "t": "Scalar",
+                        "v": 5.212557870370371
+                      },
+                      "in_interp": "Linear",
+                      "out_interp": "Linear",
+                      "in_ease": [],
+                      "out_ease": [],
+                      "continuous": false,
+                      "auto_bezier": false,
+                      "spatial_in": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_out": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "spatial_auto": true,
+                      "spatial_continuous": false,
+                      "roving": false
+                    }
+                  ],
+                  "ui": {
+                    "kind": "Number"
+                  },
+                  "spatial": false,
+                  "hold_only": false,
+                  "three_d_only": false,
+                  "two_d_only": false,
+                  "shown_dims": 0,
+                  "static_only": false
+                },
+                {
+                  "node": "Group",
+                  "uid": 5,
+                  "match": "masks",
+                  "name": "Masks",
+                  "kind": {
+                    "kind": "Plain"
+                  },
+                  "enabled": true,
+                  "children": []
+                },
+                {
+                  "node": "Group",
+                  "uid": 6,
+                  "match": "effects",
+                  "name": "Effects",
+                  "kind": {
+                    "kind": "Plain"
+                  },
+                  "enabled": true,
+                  "children": [
+                    {
+                      "node": "Group",
+                      "uid": 27,
+                      "match": "ec.time.ccforcemotionblur",
+                      "name": "CC Force Motion Blur",
+                      "kind": {
+                        "kind": "Effect",
+                        "effect": "ec.time.ccforcemotionblur"
+                      },
+                      "enabled": true,
+                      "children": [
+                        {
+                          "node": "Prop",
+                          "uid": 28,
+                          "match": "motionBlurLevels",
+                          "name": "Motion Blur Levels",
+                          "value": {
+                            "t": "Scalar",
+                            "v": 16.0
+                          },
+                          "ui": {
+                            "kind": "Slider",
+                            "min": 2.0,
+                            "max": 64.0,
+                            "slider_min": 2.0,
+                            "slider_max": 32.0,
+                            "decimals": 0
+                          },
+                          "spatial": false,
+                          "hold_only": false,
+                          "three_d_only": false,
+                          "two_d_only": false,
+                          "shown_dims": 0,
+                          "static_only": false
+                        },
+                        {
+                          "node": "Prop",
+                          "uid": 29,
+                          "match": "overrideShutterAngle",
+                          "name": "Override Shutter Angle",
+                          "value": {
+                            "t": "Bool",
+                            "v": true
+                          },
+                          "ui": {
+                            "kind": "Checkbox"
+                          },
+                          "spatial": false,
+                          "hold_only": true,
+                          "three_d_only": false,
+                          "two_d_only": false,
+                          "shown_dims": 0,
+                          "static_only": false
+                        },
+                        {
+                          "node": "Prop",
+                          "uid": 30,
+                          "match": "shutterAngle",
+                          "name": "Shutter Angle",
+                          "value": {
+                            "t": "Scalar",
+                            "v": 270.0
+                          },
+                          "ui": {
+                            "kind": "Slider",
+                            "min": 0.0,
+                            "max": 3600.0,
+                            "slider_min": 0.0,
+                            "slider_max": 360.0,
+                            "decimals": 1
+                          },
+                          "spatial": false,
+                          "hold_only": false,
+                          "three_d_only": false,
+                          "two_d_only": false,
+                          "shown_dims": 0,
+                          "static_only": false
+                        },
+                        {
+                          "node": "Prop",
+                          "uid": 31,
+                          "match": "nativeMotionBlur",
+                          "name": "Native Motion Blur",
+                          "value": {
+                            "t": "Enum",
+                            "v": 0
+                          },
+                          "ui": {
+                            "kind": "Popup",
+                            "options": [
+                              "Off",
+                              "On"
+                            ]
+                          },
+                          "spatial": false,
+                          "hold_only": true,
+                          "three_d_only": false,
+                          "two_d_only": false,
+                          "shown_dims": 0,
+                          "static_only": false
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "node": "Group",
+                  "uid": 15,
+                  "match": "transform",
+                  "name": "Transform",
+                  "kind": {
+                    "kind": "Plain"
+                  },
+                  "enabled": true,
+                  "children": [
+                    {
+                      "node": "Prop",
+                      "uid": 7,
+                      "match": "anchor",
+                      "name": "Anchor Point",
+                      "value": {
+                        "t": "Vec3",
+                        "v": [
+                          960.0,
+                          402.0,
+                          0.0
+                        ]
+                      },
+                      "ui": {
+                        "kind": "Point"
+                      },
+                      "spatial": true,
+                      "hold_only": false,
+                      "three_d_only": false,
+                      "two_d_only": false,
+                      "shown_dims": 2,
+                      "static_only": false
+                    },
+                    {
+                      "node": "Prop",
+                      "uid": 8,
+                      "match": "position",
+                      "name": "Position",
+                      "value": {
+                        "t": "Vec3",
+                        "v": [
+                          960.0,
+                          402.0,
+                          0.0
+                        ]
+                      },
+                      "ui": {
+                        "kind": "Point"
+                      },
+                      "spatial": true,
+                      "hold_only": false,
+                      "three_d_only": false,
+                      "two_d_only": false,
+                      "shown_dims": 2,
+                      "static_only": false
+                    },
+                    {
+                      "node": "Prop",
+                      "uid": 9,
+                      "match": "scale",
+                      "name": "Scale",
+                      "value": {
+                        "t": "Vec3",
+                        "v": [
+                          100.0,
+                          100.0,
+                          100.0
+                        ]
+                      },
+                      "ui": {
+                        "kind": "Percent"
+                      },
+                      "spatial": false,
+                      "hold_only": false,
+                      "three_d_only": false,
+                      "two_d_only": false,
+                      "shown_dims": 2,
+                      "static_only": false
+                    },
+                    {
+                      "node": "Prop",
+                      "uid": 10,
+                      "match": "orientation",
+                      "name": "Orientation",
+                      "value": {
+                        "t": "Vec3",
+                        "v": [
+                          0.0,
+                          0.0,
+                          0.0
+                        ]
+                      },
+                      "ui": {
+                        "kind": "Angle"
+                      },
+                      "spatial": false,
+                      "hold_only": false,
+                      "three_d_only": true,
+                      "two_d_only": false,
+                      "shown_dims": 0,
+                      "static_only": false
+                    },
+                    {
+                      "node": "Prop",
+                      "uid": 11,
+                      "match": "rotationX",
+                      "name": "X Rotation",
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.0
+                      },
+                      "ui": {
+                        "kind": "Angle"
+                      },
+                      "spatial": false,
+                      "hold_only": false,
+                      "three_d_only": true,
+                      "two_d_only": false,
+                      "shown_dims": 0,
+                      "static_only": false
+                    },
+                    {
+                      "node": "Prop",
+                      "uid": 12,
+                      "match": "rotationY",
+                      "name": "Y Rotation",
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.0
+                      },
+                      "ui": {
+                        "kind": "Angle"
+                      },
+                      "spatial": false,
+                      "hold_only": false,
+                      "three_d_only": true,
+                      "two_d_only": false,
+                      "shown_dims": 0,
+                      "static_only": false
+                    },
+                    {
+                      "node": "Prop",
+                      "uid": 13,
+                      "match": "rotation",
+                      "name": "Rotation",
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.0
+                      },
+                      "ui": {
+                        "kind": "Angle"
+                      },
+                      "spatial": false,
+                      "hold_only": false,
+                      "three_d_only": false,
+                      "two_d_only": false,
+                      "shown_dims": 0,
+                      "static_only": false
+                    },
+                    {
+                      "node": "Prop",
+                      "uid": 14,
+                      "match": "opacity",
+                      "name": "Opacity",
+                      "value": {
+                        "t": "Scalar",
+                        "v": 100.0
+                      },
+                      "ui": {
+                        "kind": "Slider",
+                        "min": 0.0,
+                        "max": 100.0,
+                        "slider_min": 0.0,
+                        "slider_max": 100.0,
+                        "decimals": 0
+                      },
+                      "spatial": false,
+                      "hold_only": false,
+                      "three_d_only": false,
+                      "two_d_only": false,
+                      "shown_dims": 0,
+                      "static_only": false
+                    }
+                  ]
+                },
+                {
+                  "node": "Group",
+                  "uid": 16,
+                  "match": "materialOptions",
+                  "name": "Material Options",
+                  "kind": {
+                    "kind": "Plain"
+                  },
+                  "enabled": true,
+                  "children": [
+                    {
+                      "node": "Prop",
+                      "uid": 17,
+                      "match": "castsShadows",
+                      "name": "Casts Shadows",
+                      "value": {
+                        "t": "Enum",
+                        "v": 0
+                      },
+                      "ui": {
+                        "kind": "Popup",
+                        "options": [
+                          "Off",
+                          "On",
+                          "Only"
+                        ]
+                      },
+                      "spatial": false,
+                      "hold_only": true,
+                      "three_d_only": false,
+                      "two_d_only": false,
+                      "shown_dims": 0,
+                      "static_only": false
+                    },
+                    {
+                      "node": "Prop",
+                      "uid": 18,
+                      "match": "lightTransmission",
+                      "name": "Light Transmission",
+                      "value": {
+                        "t": "Scalar",
+                        "v": 0.0
+                      },
+                      "ui": {
+                        "kind": "Percent"
+                      },
+                      "spatial": false,
+                      "hold_only": false,
+                      "three_d_only": false,
+                      "two_d_only": false,
+                      "shown_dims": 0,
+                      "static_only": false
+                    },
+                    {
+                      "node": "Prop",
+                      "uid": 19,
+                      "match": "acceptsShadows",
+                      "name": "Accepts Shadows",
+                      "value": {
+                        "t": "Enum",
+                        "v": 1
+                      },
+                      "ui": {
+                        "kind": "Popup",
+                        "options": [
+                          "Off",
+                          "On",
+                          "Only"
+                        ]
+                      },
+                      "spatial": false,
+                      "hold_only": true,
+                      "three_d_only": false,
+                      "two_d_only": false,
+                      "shown_dims": 0,
+                      "static_only": false
+                    },
+                    {
+                      "node": "Prop",
+                      "uid": 20,
+                      "match": "acceptsLights",
+                      "name": "Accepts Lights",
+                      "value": {
+                        "t": "Bool",
+                        "v": true
+                      },
+                      "ui": {
+                        "kind": "Checkbox"
+                      },
+                      "spatial": false,
+                      "hold_only": true,
+                      "three_d_only": false,
+                      "two_d_only": false,
+                      "shown_dims": 0,
+                      "static_only": false
+                    },
+                    {
+                      "node": "Prop",
+                      "uid": 21,
+                      "match": "ambient",
+                      "name": "Ambient",
+                      "value": {
+                        "t": "Scalar",
+                        "v": 100.0
+                      },
+                      "ui": {
+                        "kind": "Percent"
+                      },
+                      "spatial": false,
+                      "hold_only": false,
+                      "three_d_only": false,
+                      "two_d_only": false,
+                      "shown_dims": 0,
+                      "static_only": false
+                    },
+                    {
+                      "node": "Prop",
+                      "uid": 22,
+                      "match": "diffuse",
+                      "name": "Diffuse",
+                      "value": {
+                        "t": "Scalar",
+                        "v": 50.0
+                      },
+                      "ui": {
+                        "kind": "Percent"
+                      },
+                      "spatial": false,
+                      "hold_only": false,
+                      "three_d_only": false,
+                      "two_d_only": false,
+                      "shown_dims": 0,
+                      "static_only": false
+                    },
+                    {
+                      "node": "Prop",
+                      "uid": 23,
+                      "match": "specularIntensity",
+                      "name": "Specular Intensity",
+                      "value": {
+                        "t": "Scalar",
+                        "v": 50.0
+                      },
+                      "ui": {
+                        "kind": "Percent"
+                      },
+                      "spatial": false,
+                      "hold_only": false,
+                      "three_d_only": false,
+                      "two_d_only": false,
+                      "shown_dims": 0,
+                      "static_only": false
+                    },
+                    {
+                      "node": "Prop",
+                      "uid": 24,
+                      "match": "specularShininess",
+                      "name": "Specular Shininess",
+                      "value": {
+                        "t": "Scalar",
+                        "v": 5.0
+                      },
+                      "ui": {
+                        "kind": "Percent"
+                      },
+                      "spatial": false,
+                      "hold_only": false,
+                      "three_d_only": false,
+                      "two_d_only": false,
+                      "shown_dims": 0,
+                      "static_only": false
+                    },
+                    {
+                      "node": "Prop",
+                      "uid": 25,
+                      "match": "metal",
+                      "name": "Metal",
+                      "value": {
+                        "t": "Scalar",
+                        "v": 100.0
+                      },
+                      "ui": {
+                        "kind": "Percent"
+                      },
+                      "spatial": false,
+                      "hold_only": false,
+                      "three_d_only": false,
+                      "two_d_only": false,
+                      "shown_dims": 0,
+                      "static_only": false
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "markers": [],
+        "shutter_angle": 180.0,
+        "shutter_phase": -90.0,
+        "motion_blur_samples": 16,
+        "motion_blur_adaptive_limit": 128,
+        "renderer": "Classic3D",
+        "hide_shy": false,
+        "enable_motion_blur": true,
+        "enable_frame_blending": true,
+        "draft_3d": false,
+        "preserve_frame_rate": false,
+        "preserve_resolution": false,
+        "poster_time": 0,
+        "global_light": {
+          "angle": {
+            "uid": 0,
+            "match": "globalLightAngle",
+            "name": "Global Light Angle",
+            "value": {
+              "t": "Scalar",
+              "v": 120.0
+            },
+            "ui": {
+              "kind": "Angle"
+            },
+            "spatial": false,
+            "hold_only": false,
+            "three_d_only": false,
+            "two_d_only": false,
+            "shown_dims": 0,
+            "static_only": false
+          },
+          "altitude": {
+            "uid": 0,
+            "match": "globalLightAltitude",
+            "name": "Global Light Altitude",
+            "value": {
+              "t": "Scalar",
+              "v": 30.0
+            },
+            "ui": {
+              "kind": "Angle"
+            },
+            "spatial": false,
+            "hold_only": false,
+            "three_d_only": false,
+            "two_d_only": false,
+            "shown_dims": 0,
+            "static_only": false
+          }
+        }
+      }
+    }
+  },
+  "next_id": 32
+}

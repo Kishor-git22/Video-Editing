@@ -1,0 +1,74 @@
+<html>
+  <body>
+    <template>
+      <div id="root" data-composition-id="fx" data-width="1920" data-height="1080" data-layout-allow-overlap>
+        <style>
+          #root {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+          }
+          .fx-layer {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+          }
+          #fx-flash {
+            background: #ffffff;
+          }
+          #fx-dip,
+          #fx-fadeout {
+            background: #000000;
+          }
+          #fx-leak {
+            mix-blend-mode: screen;
+            background:
+              radial-gradient(ellipse 45% 70% at 20% 40%, rgba(255, 120, 40, 0.9) 0%, rgba(255, 60, 20, 0.35) 45%, rgba(0, 0, 0, 0) 75%),
+              radial-gradient(ellipse 30% 50% at 70% 60%, rgba(255, 200, 120, 0.6) 0%, rgba(0, 0, 0, 0) 70%);
+          }
+          /* 2.39:1 letterbox: 138 px top and bottom on 1080. */
+          .fx-bar {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 138px;
+            background: #000000;
+          }
+          #fx-bar-top {
+            top: 0;
+          }
+          #fx-bar-bottom {
+            bottom: 0;
+          }
+        </style>
+
+        <div id="fx-leak" class="fx-layer clip" data-start="0" data-duration="41.2667" data-track-index="0"></div>
+        <div id="fx-flash" class="fx-layer clip" data-start="0" data-duration="41.2667" data-track-index="1"></div>
+        <div id="fx-dip" class="fx-layer clip" data-start="0" data-duration="41.2667" data-track-index="2"></div>
+        <div id="fx-fadeout" class="fx-layer clip" data-start="0" data-duration="41.2667" data-track-index="3"></div>
+        <div id="fx-bar-top" class="fx-bar clip" data-start="0" data-duration="41.2667" data-track-index="4"></div>
+        <div id="fx-bar-bottom" class="fx-bar clip" data-start="0" data-duration="41.2667" data-track-index="4"></div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        // White flashes on the hits: [time, peak opacity, decay seconds].
+        // 22.5333 has no flash: the white-paint window transition carries that seam.
+        [[5.6333, 0.7, 0.3], [18.7667, 1, 0.4], [24.4, 0.35, 0.15], [29.1, 0.4, 0.15]].forEach(function (f) {
+          tl.fromTo("#fx-flash", { opacity: f[1] }, { opacity: 0, duration: f[2], ease: "power2.out", immediateRender: false }, f[0]);
+        });
+        // Dip cuts in the build: the outgoing shot darkens for 3 frames before the bar cut.
+        // 11.2667 and 15 are white-paint window transitions now, so only the title-to-roof seam dips.
+        [7.5].forEach(function (cut) {
+          tl.fromTo("#fx-dip", { opacity: 0 }, { opacity: 0.45, duration: 0.1, ease: "power1.in", immediateRender: false }, cut - 0.1);
+          tl.set("#fx-dip", { opacity: 0 }, cut);
+        });
+        // Light leak sweeping over the whip into d10.
+        tl.fromTo("#fx-leak", { opacity: 0, x: -300 }, { opacity: 0.85, x: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 29.95);
+        tl.to("#fx-leak", { opacity: 0, x: 300, duration: 0.7, ease: "power2.in" }, 30.25);
+        // Fade to black under the music fade-out.
+        tl.fromTo("#fx-fadeout", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power1.in", immediateRender: false }, 39.9);
+        window.__timelines["fx"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

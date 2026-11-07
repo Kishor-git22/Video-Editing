@@ -9,17 +9,21 @@ One entry per version shown to you: what changed, your score and notes, and what
 | pyro/2026-11-04-aventador-geisha | v1 | `showcase/` | `iteration-1/` | rejected | Corporate template: feature boxes, "01/03" counters, small sentences, empty end-screen cards. "Done by a 2 year old." |
 | pyro/2026-11-04-aventador-geisha | v2 | `film/` | `iteration-2/` | ~20% | Right direction (preferred base). Wanted a "glassy, vibrant, contrast, sharp" picture. |
 | pyro/2026-11-04-aventador-geisha | v3 | `film-v3/` | `iteration-3/` | under 10% | Colours too strong, too blue, whites glaring, over-sharpened. |
-| pyro/2026-11-04-aventador-geisha | v4 | `film-v4/` | `iteration-4/` | 25% | Best so far: the clean, natural picture is the right direction. |
+| pyro/2026-11-04-aventador-geisha | v4 | `film-v4/` | `iteration-4/` | 25% | Best so far: the clean, natural picture is the right direction. Pacing/cuts and shot choice/camera still off; feel = all four references. |
+| pyro/2026-11-04-aventador-geisha | v5 | `film-v5/` | `iteration-5/` | 30% | Likes the cuts: holding the moving shots and cutting the still ones works. Next: transitions and sound effects, like the reference Short. |
+| pyro/2026-11-04-aventador-geisha | v6 | `film-v6/` | `iteration-6/` | -100 | "This transition is very very bad." The brightness-key windows made the car look like an X-ray negative. Next: research how pros build transitions, rebuild them by hand in EffectCraft, and score them in a test reel first. |
+| pyro/2026-11-04-aventador-geisha | v7 | `film-v7/effectcraft/film7.jsx` | `iteration-7/film-v7.mp4` | no score | "Only a few transitions, why no new ones?" and "when there is a beat the clip should be edited according to it, like my reference videos." (It had no sound in VS Code's player, which cannot play AAC; the file was fine.) |
+| pyro/2026-11-04-aventador-geisha | v8 | `film-v8/effectcraft/film8.jsx` | `iteration-8/film-v8.mp4` | (waiting) | Re-cut to the music with the 12 transitions the user picked from a menu. |
 
 ```mermaid
 xychart-beta
   title "Aventador Geisha: score per version (%)"
-  x-axis [v2, v3, v4]
-  y-axis "Score" 0 --> 100
-  bar [20, 10, 25]
+  x-axis [v2, v3, v4, v5, v6]
+  y-axis "Score" -100 --> 100
+  bar [20, 10, 25, 30, -100]
 ```
 
-v1 had no number and v3 was "under 10" (plotted as 10).
+v1 had no number, v3 was "under 10" (plotted as 10) and v6 was -100.
 
 ## What each version changed
 
@@ -27,15 +31,52 @@ v1 had no number and v3 was "under 10" (plotted as 10).
 - **v2**: rebuilt from the four references (Logic Films "Slideways 6" and "Car Meets", Birdman "Solve City" teaser, Jpmediaaa "Just Keep Watching"). 2.39:1 letterbox, cut to the NCS track "Nekozilla", minimal text, flashes, whips, punches, shake, grain and bloom.
 - **v3**: same edit as v2. Upscaled and sharpened footage, a strong "glassy" grade with deep blacks, teal and warm colour wheels, HSL boosts and more bloom.
 - **v4**: same edit as v2. Cleaner upscale (denoise, deband, light sharpen) and a neutral "clean" grade: true-to-life colour, calmed whites, no grain, almost no bloom.
+- **v5**: v4's picture, re-paced from a beat table. Moving footage (roof fly-over, wet side pass, wheel tracking) now holds for one or two bars; still footage (night geisha, glow) only appears under the title, on the drop hit and in quick cuts. Moving shots go from about 30% to about 60% of the runtime.
+- **v6**: v5's cuts and picture with new transitions from a reference Short: an EffectCraft logo reveal, a match cut to the real BM CARS plate, the next shot shown inside the car's white paint at four seams, and a badge punch-in in the outro. First sound effects: riser and impact on the drop, whooshes on transitions, sparkle on the logo.
+
+- **v7**: the 1-minute film (62 s with the end card), built entirely in EffectCraft on the GPU. Jim Yosef - Samurai (NCS) at
+  exactly 90 BPM (beat = 20 frames): intro with the GEISHA title, the RIFE speed ramp, the wheel portal flying through onto
+  drop 1, a burst of beat cuts into the katana slash, the world swap, a new sumi-ink spread into the B section, a RIFE
+  slow motion of the glowing livery that keeps playing inside the BM CARS plate (plate loop zoom-out), the plate clearing
+  on the music's breath, and a cut to black on drop 2's first hit with a small end card. v4's clean grade, 2.39 bars,
+  themed SFX. Beat table and shot sources: `EDIT.md`, "v7".
+- **v8**: v7 re-cut to the music. The cuts follow Samurai's sections: one every 2 beats in drop 1, then speeding up with
+  the build's snare roll (every beat, every half beat, every quarter beat), about 70 cuts in all, every one on the
+  90 BPM grid. The user picked 12 transitions from a menu of 20 (examples from their reference videos and online):
+  speed ramp, wheel portal, katana, world swap and plate loop from v7, plus world swaps on the beat like the BMW M3
+  Short, slide-ins, a dark pass-through into the roof, a rotation match from the orbit into the wheel, speed ramps on
+  the beat, the geisha breaking out of the letterbox (3D pop-out), and beat kicks. Beat table: `EDIT.md`, "v8".
 
 ## Learnings
 
 - **Start from the references, not a template.** v1 failed because it was a generic product layout; v2 improved once the edit followed the reference films.
 - **"Glassy" means clean, crisp, true-to-life HD, not heavy contrast and colour.** v3 measured the references' blacks and pushed colour, and scored lowest. Ask what a look word means, and show a still, before grading a whole video.
 - **More treatment is not more quality.** The lowest scores came from adding (template graphics in v1, grade and sharpening in v3). Every effect now needs a reason from the references (PIPELINE.md, "Deciding what a video needs").
+- **Hold the moving shots, cut the still ones.** Measure where the footage moves (per-second frame difference) before pacing. v4 did the opposite of the references: long holds on still shots, 0.5 s chops of the moving ones.
+- **A brightness key is not a car mask.** v6 keyed the white livery to make "next shot inside the car" windows; at full size the car looked like an X-ray negative and scored -100. Car masks need real tracing (EffectCraft's Roto Brush with SAM 2.1). Judge any matte or transition at full size, never from thumbnails.
+- **Pro transitions use the car, not the frame.** Transition reel 1 (zoom, whip, spin, lens warp, drop hit, car window, mask swap) was "very entry level". The user's eight references all build transitions from the subject and the real camera motion: speed ramps that hide the cut inside a camera move, the wheel as a portal, a neon outline traced around the car, the previous shot living inside an object of the next one. Whole-frame moves are the beginner version.
+- **Matte-driven outlines and silhouettes look like bugs.** SAM mattes jitter and step from frame to frame; any effect drawn along their edge (neon trace, white car blob) reads as a glitch. Use mattes only where the edge is hidden by motion or held still (a car exiting, a plate), and build light effects from the shot itself.
+- **A portal has to show the next scene, framed on its brightest subject.** Reel 3's portal showed dark background (a black tyre) and the first reel-4 pass showed plain light; once the iris showed the glow car's geisha door it read at a glance. Watch the source before adding light: the glow shot pulses its own orange aura, and rays on top of it looked like fire.
+- **Stock "flash" moves read as beginner work.** An exposure/glow burn to white (the reel-4 light surge) was called
+  "kid skill" even though it was clean; transitions need a motivated idea (the car's wheel as a portal, a katana on the
+  drop, ink for a geisha livery), not just intensity.
+- **Cut density follows the music, not a fixed pace.** v7 put its cuts on beats but held slow glides and slow motion
+  over Samurai's build, where the snare roll speeds up to sixteenths; it felt off the music. Map the track first
+  (sections, swells, gaps, where the drums double), then let each section set how often the picture changes.
+- **Let the user pick transitions from real examples.** After several reels of my own picks, a menu of 20 transitions
+  with clips from the user's reference videos (and links for online ones) let them choose 12 in one go.
+- **Check every source range against the baked-in edits.** The source has an opening letterbox (to 2.1 s), a white flash
+  (8.3 s), an ink splash (21.0-21.4 s), a picture-in-picture border (29.0-30.1 s), a light streak (42 s), a wipe
+  (50.6-51.1 s), an ink wipe (65.5 s) and an end card (72.7 s); v7's first pass touched three of them.
+- **Keep the footage at 100% or larger.** The Geisha source has watermarks (green BM, orange X marks, bottom text) that only the 2.39 letterbox hides. Shrinking or rotating a clip shows them, so transitions zoom in, slide sideways, or tile a clean, cropped copy of the clip.
 - **Change one thing per version.** v3 and v4 kept v2's edit and changed only the picture, which made the score change easy to read.
 
 ## Open for the next round
 
-- v4 scored 25%, so the clean, natural picture stays. The next round is the edit itself, re-planned as a beat table from measured reference pacing (step 4 and step 5 of PIPELINE.md), guided by your notes on what still feels off.
+- Reel 2 notes: speed ramp and world swap liked; plate loop zoom loved but "not that perfect"; wheel portal "not perfect"; neon trace + car window "not good"; impact frames disliked. Reel 3 (`iteration-7/transition-reel-3.mp4`) fixes the wheel portal (round hole and rim, sparks, shockwave), replaces the window with a comet light trace that bursts white, replaces impact frames with a katana slash on the drop, makes the plate zoom seamless, and adds the NCS track "Samurai" (Jim Yosef) plus themed CC0 sound effects. Score each one; v7 = v5's cuts and v4's picture plus the winners.
+- Reel 3 notes: wheel portal "not perfect" again; light trace + burst "seems like a bug". Seen at full size: the portal opened onto the dark night shot, so the hole read as a black tyre under clutter (flash, sparks, two rings); the trace followed the SAM matte, whose jagged steps, orange cast and white blob looked like glitches. Reel 4 (`iteration-7/transition-reel-4.mp4`): an iris opens in the hub with the next shot already playing inside the wheel, framed on the glowing car's geisha door, and the camera flies through it (no ring, sparks, flying rim or flash). The light surge uses no matte, rays or flares: the car's own light (its headlights switch on there) blooms into anamorphic streaks and burns to white on the music hit, and the next shot comes out of the overexposure. A first pass (portal light, god rays, light sweep) failed full-size QC and was not shown: the source's own orange glow aura plus the rays read as fire, and the sweep drew a grey bar across the background. Also fixed in the plate loop: its full-frame reveal sweep left a thin white line in the bottom-left corner for the whole shot (in reel 3 too) and then crossed car and ground like a scratch; it is removed (a glint matted to the plate ended in a hard edge on the plate holder), so the reveal is just BM CARS emerging from the previous shot, on the gong. Rendered on the GPU: EffectCraft effects with `--gpu`, H.264 by the GPU's video encoder through Vulkan (`film-v7/effectcraft/render-gpu.sh`).
+- Reel 4 notes: the light surge is "like a fresher or a kid skill" (exposure + glow to white is a stock flash transition);
+  dropped from v7. Wheel portal, katana and the plate glint removal were not commented on.
+- v7 notes: too few transitions and none new; the picture did not follow the music's beats. v8 answers both.
+- v8 (`iteration-8/film-v8.mp4`) waits for a score, per transition if possible.
 - Not done yet: the 9:16 Short and the thumbnail, after the 16:9 film is approved.

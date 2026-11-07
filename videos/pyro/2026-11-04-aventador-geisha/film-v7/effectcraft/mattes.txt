@@ -1,0 +1,18 @@
+roto.model.select
+{"id":"sam2.1-hiera-tiny","wait":true}
+comp.open
+{"comp":"S6r glow car"}
+objectMatte.apply
+{"layer":"#1","point":[962,514],"box":[150,225,1775,760],"frame":1850,"before":7,"after":8}
+objectMatte.propagate
+{"layer":"#1","wait":true}
+objectMatte.freeze
+{"layer":"#1","wait":true}
+comp.open
+{"comp":"S7r roof end car"}
+objectMatte.apply
+{"layer":"#1","point":[964,900],"box":[430,590,1680,1080],"frame":1773,"before":1,"after":10}
+objectMatte.propagate
+{"layer":"#1","wait":true}
+objectMatte.freeze
+{"layer":"#1","wait":true}

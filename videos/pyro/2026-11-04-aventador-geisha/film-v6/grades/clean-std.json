@@ -1,0 +1,1 @@
+{ "preset": "neutral", "intensity": 1, "adjust": { "exposure": 0, "contrast": 0.08, "highlights": -0.18, "shadows": 0.02, "whites": -0.06, "blacks": -0.08, "temperature": 0, "tint": 0, "vibrance": 0.06, "saturation": 0 }, "details": { "vignette": 0.12, "vignetteFeather": 0.8, "grain": 0 }, "effects": { "bloom": 0 } }
