@@ -116,6 +116,9 @@ v1 had no number, v3 was "under 10" (plotted as 10) and v6 was -100.
 - v11 notes: the lighting world swap at 0:16-0:19 "is like a bug, very bad"; the Geisha iteration is closed. v9
   (`iteration-9/film-v9.mp4`) is the version without that swap. For YouTube Studio: the end screen runs 0:52-1:00; its two video
   frames are 640 x 360 centred at (1460, 400) and (1460, 800) in the 1920 x 1080 frame.
+- Disk cleanup, 2026-11-08: all renders stay. Deleted (git-ignored, rebuildable from `raw/`): the sharpened master used
+  only by v3, and the v7-only clips `ramp-s1-wet*.mp4` and `rife120-wheel.mp4`. So v3 and v7 cannot re-render without
+  remaking those; v8 to v11 still build.
 - Next videos: the user provides raw clips; the work is the full edit plus the thumbnail and everything else.
   Transition references the user picked (2026-11-08), to study before the next edit:
   - 3D mask transition, no plugins: youtube.com/watch?v=aX3F59F4dyg (GTR Auto, After Effects)
