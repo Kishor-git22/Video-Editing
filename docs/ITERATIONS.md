@@ -15,7 +15,8 @@ One entry per version shown to you: what changed, your score and notes, and what
 | pyro/2026-11-04-aventador-geisha | v7 | `film-v7/effectcraft/film7.jsx` | `iteration-7/film-v7.mp4` | no score | "Only a few transitions, why no new ones?" and "when there is a beat the clip should be edited according to it, like my reference videos." (It had no sound in VS Code's player, which cannot play AAC; the file was fine.) |
 | pyro/2026-11-04-aventador-geisha | v8 | `film-v8/effectcraft/film8.jsx` | `iteration-8/film-v8.mp4` | all good but one | "World swap on every beat" is "very worse"; every other transition "very good, I'm happy about it". Keep the source's BM and FiveM logos (top corners). Add an end screen like iteration 1's, designed better. 1 minute max. No intro bumper in this iteration. |
 | pyro/2026-11-04-aventador-geisha | v9 | `film-v9/effectcraft/film9.jsx` | `iteration-9/film-v9.mp4` | world swap wanted back | v8 inside 60 s: world swap replaced by clean beat cuts, the source's logos on screen, an 8 s end screen. |
-| pyro/2026-11-04-aventador-geisha | v10 | `film-v10/effectcraft/film10.jsx` | `iteration-10/film-v10.mp4` | (waiting) | v9 with the world swap on the beat restored "pixel perfect": clean plates (the next shot's street with its car removed), SAM 2.1 Large + Roto Brush cut-outs. |
+| pyro/2026-11-04-aventador-geisha | v10 | `film-v10/effectcraft/film10.jsx` | `iteration-10/film-v10.mp4` | swap has bugs | The world swap "is not perfect, it seems to have bugs, rectify it from each and every frame". End screen must be generic (any video can use it, no theme); no @Pyro.v2 on it; Apple fonts in every Pyro BM and Kick Store video. |
+| pyro/2026-11-04-aventador-geisha | v11 | `film-v11/effectcraft/film11.jsx` | `iteration-11/film-v11.mp4` | (waiting) | Lighting world swap (user's pick: the world turns to night, then deep red, around the untouched car and geisha), generic end-screen template, Inter type. |
 
 ```mermaid
 xychart-beta
@@ -54,6 +55,11 @@ v1 had no number, v3 was "under 10" (plotted as 10) and v6 was -100.
   YouTube's video elements, petals, the glowing car slowed and blurred behind). The world swap on the beat became clean
   cuts with beat kicks. The source's BM and FiveM logos now stay on screen, lifted cleanly from the footage and placed
   on the top bar where they sit in the original. Beat table: `EDIT.md`, "v9".
+- **v10**: v9 with the world swap on the beat back at 500 and 580: SAM 2.1 Large + Roto Brush cut-outs of the car and
+  geisha over the next shot's street with its car removed (blur-filled plate, and a car-free half at 183%).
+- **v11**: the two world swaps became lighting world swaps (day to night, then night to deep red, around the untouched
+  cut-outs); the end screen became a generic template (`videos/pyro/_bumpers/endscreen/`, rendered to
+  `renders/pyro/bumpers/endscreen.mp4`); all type is Inter. Details: `EDIT.md`, "v11".
 
 ## Learnings
 
@@ -76,6 +82,15 @@ v1 had no number, v3 was "under 10" (plotted as 10) and v6 was -100.
   a reference technique's premise holds for our footage before building it.
 - **The corner logos are branding, not watermarks.** The BM and FiveM logos in the source's top corners are the
   user's channel marks: keep them visible. Only the bottom debug text stays hidden by the bars.
+- **A world swap needs footage without the car.** Every frame of this source holds the car, so a swap to another
+  street needs a reconstructed plate, and every reconstruction (blur-fill, mirroring, stitching other moments) left
+  seams the user saw at once. Check for car-free footage first; without it, change the world's light around the
+  cut-out (pixel-perfect, nothing reconstructed), or ask for empty-street plates to be recorded.
+- **A change of background exposes every matte gap.** While the cut-out sits over its own shot, gaps are invisible;
+  the moment the world under it changes, a dark wing or trim the matte missed shows as a hole. Check mattes on every
+  frame where the background differs, and prompt thin dark parts on every frame instead of trusting propagation.
+- **Brand type must be licensed for video.** Apple's SF fonts are licensed only for Apple-platform UI mockups; Inter
+  is the open-licence stand-in in the same style.
 - **Let the user pick transitions from real examples.** After several reels of my own picks, a menu of 20 transitions
   with clips from the user's reference videos (and links for online ones) let them choose 12 in one go.
 - **Check every source range against the baked-in edits.** The source has an opening letterbox (to 2.1 s), a white flash
@@ -93,6 +108,8 @@ v1 had no number, v3 was "under 10" (plotted as 10) and v6 was -100.
 - v7 notes: too few transitions and none new; the picture did not follow the music's beats. v8 answers both.
 - v8 notes: only the world swap on the beat failed; everything else approved. v9 fixes it, keeps the logos, adds the
   end screen and fits 60 s.
-- v9 (`iteration-9/film-v9.mp4`) waits for a score. For YouTube Studio: the end screen runs 0:52-1:00; its two video
+- v9 notes: the world swap must come back, pixel perfect (v10). v10 notes: the swap still had bugs; generic end screen;
+  Apple-style type everywhere (v11).
+- v11 (`iteration-11/film-v11.mp4`) waits for a score. For YouTube Studio: the end screen runs 0:52-1:00; its two video
   frames are 640 x 360 centred at (1460, 400) and (1460, 800) in the 1920 x 1080 frame.
 - Not done yet: the 9:16 Short and the thumbnail, after the 16:9 film is approved.

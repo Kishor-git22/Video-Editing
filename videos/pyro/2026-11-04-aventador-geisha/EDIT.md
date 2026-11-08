@@ -283,6 +283,50 @@ Status (update as each step finishes; a new session continues from the first unc
   60.000 s. Final QC sheets of the whole film, the end screen and the logos at full size passed.
 - [x] Report
 
+## v10: the world swap back (project `film-v10/effectcraft/film10.jsx`, render `renders/.../iteration-10/film-v10.mp4`)
+
+v9 notes: the world swap must stay, done "pixel perfect". v10 put it back on beat 4 of drop bars 1 and 2 (frames 500
+and 580): the car and geisha (SAM 2.1 Large + Roto Brush cut-outs) held still while the street behind them became the
+next shot's street with its own car removed, so the one car never showed twice. Plate 1 (the G street) was filled by
+normalized convolution; plate 2 was E's car-free left half blown up to 183%. Both settled with a zoom blur.
+
+v10 notes (screenshots at 0:17 and 0:19): the world swap "seems to have bugs". At full size: a grey smear column where
+plate 1 was filled, the zoom-blur smear, and the 183% plate making the car look small and floating. Also: a generic
+end screen any video can use (no theme, no @Pyro.v2), and Apple-style type in every video.
+
+## v11: lighting world swap, generic end screen, Inter (project `film-v11/effectcraft/film11.jsx`, render `renders/.../iteration-11/film-v11.mp4`)
+
+- World swaps (500 and 580) are lighting world swaps: the cut-out car and geisha keep their own light while, on the
+  beat, the world around them (their own shot, underneath the cut-out) turns from day to moonlit night (swap 1,
+  Lumetri: exposure -1.35, temperature -45, saturation 75) and from night to a deep red (swap 2, Tint to
+  black (0.05, 0, 0.01) / white (1, 0.32, 0.22) at 88%). The next shot cuts in on the next beat 1, as before. The user
+  chose this over the alternatives after the frame-by-frame check showed why a swap to another street cannot be clean
+  with this footage: no frame of the source is without the car, so that plate has to be reconstructed, and every
+  reconstruction tried left seams (v10's blur-fill; mirroring the empty side, which left a seam and doubled signs;
+  stitching real pixels from other moments of the shot, which left patches and a dark hole where the parasol's glow
+  had lit the sky). Placing the next shot so its own car and geisha hide behind the foreground ones was also searched
+  numerically (flip, scale, anchor, start time; every frame) and no placement hides the parasol.
+- Swap cut-outs use Matte Choker choke 2 (10 elsewhere), so their edges cover their own shot underneath. The rear wing
+  is dark carbon in shadow and SAM's propagation lost it between prompts; `mattes11.txt` prompts it with fg/bg
+  strokes on every source frame 136-158, each moved by the wing's measured per-frame shift.
+- End screen: the generic card in `videos/pyro/_bumpers/endscreen/endscreen.jsx` (logo, a hairline, "JOIN THE DISCORD",
+  the Discord pill, "WATCH NEXT" with two 640 x 360 frames at (1460, 400) and (1460, 800); dark neutral background
+  with two slow, soft light pools). Rendered once to `renders/pyro/bumpers/endscreen.mp4` and placed at 1560-1800 with
+  the katana streak and hit shake. No handle, no theme. To use it for another channel, change `LOGO`, `LOGO_SCALE` and
+  `LINK` at the top of the script and render again.
+- Type: Inter everywhere (title GEISHA in Inter Bold, subtitle in Inter). Apple's SF Pro licence only covers mockups of
+  Apple-platform software, not published videos, so Inter (open licence, drawn in the same style) stands in.
+- Music, cuts and every other transition: unchanged from v9/v10 (`mix11.sh` = `mix10.sh`, zaps on both swaps).
+
+Status (update as each step finishes; a new session continues from the first unchecked step):
+
+- [x] Plan approved; end screen template built, stills checked, rendered (240 frames, worst 48.2 dB)
+- [x] Lighting swap prototyped on a copy (grades tuned on stills); `film11.jsx` rewritten; wing prompts tested alone
+- [ ] Build + mattes + plate track; every frame of both swaps (498-521, 578-601) checked at full size
+- [ ] Full render, every frame verified; `bash mix11.sh <video> renders/.../iteration-11/film-v11.mp4`
+- [ ] Beat check, loudness, length; final QC sheets
+- [ ] Report
+
 ## Not in v2
 
 - The 9:16 Short (soft from 720p): after the 16:9 film is approved.
