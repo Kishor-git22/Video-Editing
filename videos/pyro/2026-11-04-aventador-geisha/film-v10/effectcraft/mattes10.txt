@@ -1,0 +1,82 @@
+roto.model.select
+{"id":"sam2.1-hiera-large","wait":true}
+comp.open
+{"comp":"A pop car"}
+objectMatte.apply
+{"layer":"#1","point":[1000,720],"box":[540,360,1540,1080],"frame":128,"before":30,"after":31}
+objectMatte.propagate
+{"layer":"#1","wait":true}
+objectMatte.freeze
+{"layer":"#1","wait":true}
+comp.open
+{"comp":"A pop geisha"}
+roto.stroke
+{"layer":"#1","kind":"fg","points":[[930,300]],"frame":144}
+roto.stroke
+{"layer":"#1","kind":"fg","points":[[800,280]],"frame":144}
+roto.stroke
+{"layer":"#1","kind":"fg","points":[[1030,260]],"frame":144}
+roto.stroke
+{"layer":"#1","kind":"bg","points":[[845,360]],"frame":144}
+roto.stroke
+{"layer":"#1","kind":"bg","points":[[995,380]],"frame":144}
+roto.span
+{"layer":"#1","start":96,"end":162}
+roto.propagate
+{"layer":"#1","direction":"both","wait":true}
+roto.freeze
+{"layer":"#1","wait":true}
+comp.open
+{"comp":"A pop wing"}
+roto.stroke
+{"layer":"#1","kind":"fg","points":[[700,426]],"frame":138}
+roto.stroke
+{"layer":"#1","kind":"fg","points":[[1100,410]],"frame":138}
+roto.stroke
+{"layer":"#1","kind":"fg","points":[[700,464]],"frame":138}
+roto.stroke
+{"layer":"#1","kind":"bg","points":[[1100,380]],"frame":138}
+roto.stroke
+{"layer":"#1","kind":"bg","points":[[700,446]],"frame":138}
+roto.stroke
+{"layer":"#1","kind":"bg","points":[[1250,430]],"frame":138}
+roto.span
+{"layer":"#1","start":96,"end":162}
+roto.propagate
+{"layer":"#1","direction":"both","wait":true}
+roto.freeze
+{"layer":"#1","wait":true}
+comp.open
+{"comp":"G car"}
+objectMatte.apply
+{"layer":"#1","point":[850,820],"box":[440,640,1280,1000],"frame":1495,"before":12,"after":12}
+objectMatte.propagate
+{"layer":"#1","wait":true}
+objectMatte.freeze
+{"layer":"#1","wait":true}
+comp.open
+{"comp":"G geisha"}
+objectMatte.apply
+{"layer":"#1","point":[740,560],"box":[520,90,1000,790],"frame":1495,"before":12,"after":12}
+objectMatte.propagate
+{"layer":"#1","wait":true}
+objectMatte.freeze
+{"layer":"#1","wait":true}
+roto.model.select
+{"id":"sam2.1-hiera-tiny","wait":true}
+comp.open
+{"comp":"S5r roof car"}
+objectMatte.apply
+{"layer":"#1","point":[1000,820],"box":[380,340,1620,1080],"frame":1748,"before":32,"after":32}
+objectMatte.propagate
+{"layer":"#1","wait":true}
+objectMatte.freeze
+{"layer":"#1","wait":true}
+comp.open
+{"comp":"S6r plate"}
+objectMatte.apply
+{"layer":"#1","point":[920,344],"box":[785,290,1055,410],"frame":1980,"before":0,"after":85}
+objectMatte.propagate
+{"layer":"#1","wait":true}
+objectMatte.freeze
+{"layer":"#1","wait":true}

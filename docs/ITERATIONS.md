@@ -14,7 +14,8 @@ One entry per version shown to you: what changed, your score and notes, and what
 | pyro/2026-11-04-aventador-geisha | v6 | `film-v6/` | `iteration-6/` | -100 | "This transition is very very bad." The brightness-key windows made the car look like an X-ray negative. Next: research how pros build transitions, rebuild them by hand in EffectCraft, and score them in a test reel first. |
 | pyro/2026-11-04-aventador-geisha | v7 | `film-v7/effectcraft/film7.jsx` | `iteration-7/film-v7.mp4` | no score | "Only a few transitions, why no new ones?" and "when there is a beat the clip should be edited according to it, like my reference videos." (It had no sound in VS Code's player, which cannot play AAC; the file was fine.) |
 | pyro/2026-11-04-aventador-geisha | v8 | `film-v8/effectcraft/film8.jsx` | `iteration-8/film-v8.mp4` | all good but one | "World swap on every beat" is "very worse"; every other transition "very good, I'm happy about it". Keep the source's BM and FiveM logos (top corners). Add an end screen like iteration 1's, designed better. 1 minute max. No intro bumper in this iteration. |
-| pyro/2026-11-04-aventador-geisha | v9 | `film-v9/effectcraft/film9.jsx` | `iteration-9/film-v9.mp4` | (waiting) | v8 inside 60 s: world swap replaced by clean beat cuts, the source's logos on screen, an 8 s end screen. |
+| pyro/2026-11-04-aventador-geisha | v9 | `film-v9/effectcraft/film9.jsx` | `iteration-9/film-v9.mp4` | world swap wanted back | v8 inside 60 s: world swap replaced by clean beat cuts, the source's logos on screen, an 8 s end screen. |
+| pyro/2026-11-04-aventador-geisha | v10 | `film-v10/effectcraft/film10.jsx` | `iteration-10/film-v10.mp4` | (waiting) | v9 with the world swap on the beat restored "pixel perfect": clean plates (the next shot's street with its car removed), SAM 2.1 Large + Roto Brush cut-outs. |
 
 ```mermaid
 xychart-beta
