@@ -102,7 +102,9 @@ if (Test-Path $showcase) {
   Invoke-Render $showcase $main
   if ($WithBumpers) {
     $intro = Join-Path $rendersRoot "$brandId\bumpers\intro.mp4"
-    $outro = Join-Path $rendersRoot "$brandId\bumpers\outro.mp4"
+    # The generic end screen replaces the old outro, which names a handle. Brands without one yet keep their outro.
+    $outro = Join-Path $rendersRoot "$brandId\bumpers\endscreen.mp4"
+    if (-not (Test-Path $outro)) { $outro = Join-Path $rendersRoot "$brandId\bumpers\outro.mp4" }
     if (-not ((Test-Path $intro) -and (Test-Path $outro))) {
       throw "Bumpers for '$brandId' are missing. Run: .\scripts\render.ps1 -Bumpers -Brand $brandId"
     }

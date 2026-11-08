@@ -17,6 +17,9 @@ One entry per version shown to you: what changed, your score and notes, and what
 | pyro/2026-11-04-aventador-geisha | v9 | `film-v9/effectcraft/film9.jsx` | `iteration-9/film-v9.mp4` | world swap wanted back | v8 inside 60 s: world swap replaced by clean beat cuts, the source's logos on screen, an 8 s end screen. |
 | pyro/2026-11-04-aventador-geisha | v10 | `film-v10/effectcraft/film10.jsx` | `iteration-10/film-v10.mp4` | swap has bugs | The world swap "is not perfect, it seems to have bugs, rectify it from each and every frame". End screen must be generic (any video can use it, no theme); no @Pyro.v2 on it; Apple fonts in every Pyro BM and Kick Store video. |
 | pyro/2026-11-04-aventador-geisha | v11 | `film-v11/effectcraft/film11.jsx` | `iteration-11/film-v11.mp4` | swap rejected, iteration closed | The 0:16-0:19 lighting world swap "is like a bug, it's very bad"; the rest of the edit is fine. The Geisha film stops here. Next videos start from raw clips the user provides (edit, thumbnail and everything), using the transition tutorials under "Open for the next round". |
+| wheydoctor/2026-11-08-no-regrets | v1 | `reel/effectcraft/reel.jsx` | `iteration-1/whey-doctor-reel.mp4` | rework asked | New brand, Instagram Reel: a shot-for-shot match of the user's reference (cuts, text, colour, audio) with their own footage, no logo. Notes: colour must follow our footage, not copy the reference; clarity was lost; try all the clips; 4+ versions; 2 of Claude's own ideas. |
+| wheydoctor/2026-11-08-no-regrets | v2 | `reel/effectcraft/versions.js` | `iteration-2/V1-true-store.mp4` | zoom off the beat | First render of the redo, at 2K. "The zoom should be aligned with the sound beat" at 0:05-0:10, a little shorter, and show more in-store shots. |
+| wheydoctor/2026-11-08-no-regrets | v3 | `reel/effectcraft/versions.js` | `iteration-3/` (V1-V4, X1, X2, `grades/`) | (waiting) | Beat-locked zoom and seven in-store shots in every reference-based version, four edits, two of Claude's own, eight more grades on the V1 edit. |
 
 ```mermaid
 xychart-beta
@@ -61,6 +64,9 @@ v1 had no number, v3 was "under 10" (plotted as 10) and v6 was -100.
   cut-outs); the end screen became a generic template (`videos/pyro/_bumpers/endscreen/`, rendered to
   `renders/pyro/bumpers/endscreen.mp4`); all type is Inter. Details: `EDIT.md`, "v11".
 
+- **Whey Doctor v2**: 2K (1440 x 2560), 30 fps, new grades from the store's own palette, no zoom or tilt. Details: `videos/wheydoctor/2026-11-08-no-regrets/EDIT.md`.
+- **Whey Doctor v3**: the 0:05-0:10 pull-back surges on each kick and ends on a kick at 8.63 s (1.7 s shorter); seven in-store shots on the beat follow. Four edits with different footage and grades, X1 Beat Montage, X2 One-Take Ramp, and a grade pack of eight looks on the V1 edit.
+
 ## Learnings
 
 - **Start from the references, not a template.** v1 failed because it was a generic product layout; v2 improved once the edit followed the reference films.
@@ -94,6 +100,11 @@ v1 had no number, v3 was "under 10" (plotted as 10) and v6 was -100.
 - **Stop reworking a rejected idea.** The world swap failed as a two-car swap (v8), with reconstructed plates (v10)
   and as a lighting swap (v11): with footage that never shows the scene without the car, it read as a bug every way.
   Drop a technique after two failures unless the footage changes (for example raw clips that include empty plates).
+- **Match a reference by measuring it.** For a shot-for-shot copy, cut frames (scdet), text pixels, per-shot brightness and colour and frame rate can all be read off the file. A raw histogram match of bright footage onto a dark reference hits the numbers but bleaches highlights and can drain the colour, so limit the curve's slope and keep a saturation floor, then judge it by eye. Check for doubled frames per shot: slowing a clip needs enough interpolated frames for the speed.
+- **A soft render is usually my own edit.** Measuring sharpness at each step of Whey Doctor v1 showed the grade was fine and my 132% zoom and tilt cut it by more than half. Measure along the chain before blaming the camera. Upscale once, no zoom, real frames unless a shot is slowed; a 2K test on the same shot came out 3.9x sharper.
+- **Grade from the footage's own colours.** A grade matched to someone else's reel read as wrong even when the numbers matched. Start from what is in the room (here amber walls, blue shirt, charcoal wall), and balance takes first: the iPhone's auto white balance differed between clips.
+- **A camera move needs the beat too.** Cuts on the beat are not enough: a steady pull-back drifts against the music, and the user called it out at once. Lock the move's surges to the kicks.
+- **Judge a hue shift at full size.** A -22 degree blue shift looked fine in a small preview and turned the shirt green at full size. Small preview sheets also show false colour rings: confirm banding on a full frame.
 - **Let the user pick transitions from real examples.** After several reels of my own picks, a menu of 20 transitions
   with clips from the user's reference videos (and links for online ones) let them choose 12 in one go.
 - **Check every source range against the baked-in edits.** The source has an opening letterbox (to 2.1 s), a white flash

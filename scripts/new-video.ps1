@@ -32,6 +32,11 @@ $brief = $brief.Replace("{{slug}}", $Slug).Replace("{{brand}}", $brandInfo.name)
 [IO.File]::WriteAllText((Join-Path $dropDir "brief.md"), $brief)
 
 Write-Host "Created $dropDir"
+if (Test-Path (Join-Path $RepoRoot "renders\$Brand\bumpers\endscreen.mp4") -PathType Leaf) {
+  Write-Host "End screen (generic, any video): renders\$Brand\bumpers\endscreen.mp4. Use it as the last shot; -WithBumpers still appends the older bumpers\outro.mp4."
+} else {
+  Write-Host "End screen: none rendered for $Brand yet (renders\$Brand\bumpers\endscreen.mp4 is missing)."
+}
 Write-Host "Next (see docs\PIPELINE.md):"
 Write-Host "  1. Put Rockstar Editor clips and screenshots in raw\, licensed music in raw\music\"
 Write-Host "  2. Fill in brief.md"

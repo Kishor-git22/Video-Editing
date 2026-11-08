@@ -8,7 +8,7 @@
   --accent: #ffffff;
   --accent-2: #d0102a;
   --panel: rgba(11, 10, 10, 0.78);
-  --font-display: "Archivo Black", sans-serif;
+  --font-display: "Inter", sans-serif;
   --font-body: "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-mono: "Inter", sans-serif;
 }

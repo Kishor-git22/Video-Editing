@@ -15,9 +15,9 @@
   --accent: #b6ff7a;
   --accent-2: #3ba910;
   --panel: rgba(8, 16, 10, 0.78);
-  --font-display: "Oswald", sans-serif;
+  --font-display: "Inter", sans-serif;
   --font-body: "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-mono: "Inter", sans-serif;
 }
     </style>
     <style>
@@ -38,9 +38,9 @@
   </head>
   <body>
     <!--
-      YouTube end screen (10 s). The outlined boxes mark where to place YouTube's
-      own end-screen elements in YouTube Studio: two videos (right) and the
-      subscribe button (over the logo, left).
+      Generic YouTube end screen (10 s): any video can end on it. No theme and no
+      channel handle. The two outlined frames mark where YouTube's video elements
+      go in YouTube Studio: 640 x 360 at centres (1460, 400) and (1460, 800).
     -->
     <div
       id="root"
@@ -54,7 +54,7 @@
         id="endscreen"
         data-composition-id="endscreen"
         data-composition-src="compositions/endscreen.html"
-        data-variable-values='{"heading":"Watch next","handle":"@Pyro.v2","storeUrl":"PYRO-STORE-URL"}'
+        data-variable-values='{"heading":"Watch next","storeUrl":"store.example.com"}'
         data-start="0"
         data-duration="10"
         data-track-index="1"

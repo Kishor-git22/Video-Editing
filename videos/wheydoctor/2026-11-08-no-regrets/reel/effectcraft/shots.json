@@ -1,0 +1,75 @@
+[
+  {
+    "name": "shot1",
+    "refFile": "../../refs/ref.mp4",
+    "ref": [
+      0.2,
+      4.7
+    ],
+    "clip": "../../media/clips/a0731.mp4",
+    "at": [
+      0.8,
+      3.7
+    ],
+    "yellow": 0.4,
+    "minSat": 0.85
+  },
+  {
+    "name": "wide-bright",
+    "refFile": "../../refs/ref.mp4",
+    "ref": [
+      5.55,
+      0.9
+    ],
+    "clip": "../../media/clips/b0708.mp4",
+    "at": [
+      0.7,
+      0.9
+    ],
+    "yellow": 0.2,
+    "minSat": 0.75
+  },
+  {
+    "name": "wide-dark",
+    "refFile": "../../refs/ref.mp4",
+    "ref": [
+      6.55,
+      3.7
+    ],
+    "clip": "../../media/clips/b0708.mp4",
+    "at": [
+      1.65,
+      6.35
+    ],
+    "yellow": 0.15,
+    "minSat": 0.6
+  },
+  {
+    "name": "shelf1",
+    "refFile": "../../refs/ref.mp4",
+    "ref": [
+      10.35,
+      1.85
+    ],
+    "clip": "../../media/clips/c0713.mp4",
+    "at": [
+      0,
+      1.2
+    ],
+    "yellow": 0.6
+  },
+  {
+    "name": "shelf2",
+    "refFile": "../../refs/ref.mp4",
+    "ref": [
+      12.3,
+      1.8
+    ],
+    "clip": "../../media/clips/d0719.mp4",
+    "at": [
+      0,
+      1.9
+    ],
+    "yellow": 0.6
+  }
+]

@@ -1,7 +1,6 @@
 <html
   data-composition-variables='[
     { "id": "heading", "type": "string", "label": "Heading", "default": "Watch next", "maxLength": 20 },
-    { "id": "handle", "type": "string", "label": "Channel handle", "default": "@channel", "maxLength": 24 },
     { "id": "storeUrl", "type": "string", "label": "Store URL", "default": "store.example.com", "maxLength": 40 }
   ]'
 >
@@ -9,74 +8,116 @@
     <template>
       <div id="root" data-composition-id="endscreen" data-width="1920" data-height="1080">
         <style>
+          /* Neutral on purpose: this card has no theme, so it does not use the brand colour variables. */
           #root {
+            --es-base: #090a0b;
+            --es-white: #f5f5f7;
+            --es-grey: #9ea1a8;
+            --es-line: #737582;
             position: absolute;
             inset: 0;
-            background: var(--bg);
+            overflow: hidden;
+            background: var(--es-base);
           }
-          .es-band {
+          .es-light {
             position: absolute;
-            left: 0;
-            top: 0;
-            width: 22px;
-            height: 1080px;
-            background: var(--brand);
+            inset: 0;
+          }
+          .es-pool {
+            position: absolute;
+            border-radius: 50%;
+          }
+          #es-pool-left {
+            left: -230px;
+            top: -90px;
+            width: 1300px;
+            height: 900px;
+            background: radial-gradient(closest-side, rgba(77, 82, 92, 0.42), rgba(77, 82, 92, 0));
+          }
+          #es-pool-right {
+            left: 1050px;
+            top: 420px;
+            width: 1100px;
+            height: 800px;
+            background: radial-gradient(closest-side, rgba(56, 61, 71, 0.32), rgba(56, 61, 71, 0));
           }
           .es-left {
             position: absolute;
-            left: 192px;
-            top: 250px;
-            width: 640px;
+            left: 160px;
+            top: 330px;
+            width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
           }
           .es-logo {
             width: auto;
-            max-width: 600px;
-            height: 210px;
+            max-width: 480px;
+            height: 200px;
+            object-fit: contain;
           }
-          .es-handle {
-            font-family: var(--font-display);
-            font-size: 72px;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: var(--fg);
-            margin-top: 40px;
+          .es-rule {
+            width: 420px;
+            height: 2px;
+            background: var(--es-grey);
+            opacity: 0.6;
+            margin-top: 48px;
           }
           .es-url {
-            display: inline-block;
-            font-family: var(--font-mono);
+            font-family: var(--font-body);
             font-size: 32px;
             font-weight: 700;
-            color: var(--fg);
-            border: 3px solid var(--brand);
-            padding: 12px 26px;
-            margin-top: 24px;
+            line-height: 40px;
+            color: var(--es-white);
+            text-align: center;
+            min-width: 540px;
+            border: 2px solid var(--es-line);
+            border-radius: 38px;
+            background: rgba(245, 245, 247, 0.07);
+            padding: 16px 40px;
+            margin-top: 44px;
           }
           .es-right {
             position: absolute;
-            right: 160px;
-            top: 170px;
-            width: 800px;
+            left: 1140px;
+            top: 160px;
+            width: 640px;
+            height: 820px;
           }
           .es-heading {
-            font-family: var(--font-mono);
-            font-size: 32px;
+            font-family: var(--font-body);
+            font-size: 28px;
             font-weight: 700;
-            letter-spacing: 0.24em;
+            line-height: 34px;
+            letter-spacing: 0.32em;
+            text-align: center;
             text-transform: uppercase;
-            color: var(--brand);
+            color: var(--es-grey);
           }
           .es-slot {
-            width: 800px;
-            height: 330px;
-            border: 3px dashed rgba(255, 255, 255, 0.28);
-            margin-top: 24px;
+            position: absolute;
+            left: 0;
+            width: 640px;
+            height: 360px;
+            border: 2px solid var(--es-line);
+            border-radius: 16px;
+            background: rgba(0, 0, 0, 0.3);
+          }
+          #es-slot-1 {
+            top: 60px;
+          }
+          #es-slot-2 {
+            top: 460px;
           }
         </style>
 
-        <div id="es-band" class="es-band clip" data-start="0" data-duration="10" data-track-index="0"></div>
+        <div id="es-light" class="es-light clip" data-start="0" data-duration="10" data-track-index="0">
+          <div id="es-pool-left" class="es-pool"></div>
+          <div id="es-pool-right" class="es-pool"></div>
+        </div>
         <div id="es-left" class="es-left clip" data-hold data-start="0" data-duration="10" data-track-index="1">
           <img id="es-logo" class="es-logo" src="assets/brand/logo.png" alt="" />
-          <div id="es-handle" class="es-handle" data-var-text="handle">@channel</div>
+          <div id="es-rule" class="es-rule"></div>
           <div id="es-url" class="es-url" data-var-text="storeUrl">store.example.com</div>
         </div>
         <div id="es-right" class="es-right clip" data-hold data-start="0" data-duration="10" data-track-index="1">
@@ -87,11 +128,14 @@
       </div>
       <script>
         const tl = gsap.timeline({ paused: true });
-        tl.fromTo("#es-logo", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.1);
-        tl.fromTo("#es-handle", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.35);
-        tl.fromTo("#es-url", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.5);
-        tl.fromTo("#es-heading", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.3);
-        tl.fromTo(["#es-slot-1", "#es-slot-2"], { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.45, stagger: 0.12, ease: "expo.out" }, 0.45);
+        // The light keeps drifting so the card is never a dead still.
+        tl.fromTo("#es-pool-left", { x: 0, y: 0 }, { x: 180, y: 80, duration: 10, ease: "none" }, 0);
+        tl.fromTo("#es-pool-right", { x: 0, y: 0 }, { x: -160, y: -120, duration: 10, ease: "none" }, 0);
+        tl.fromTo("#es-logo", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power4.out" }, 0);
+        tl.fromTo("#es-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power3.out" }, 0.27);
+        tl.fromTo("#es-url", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.5);
+        tl.fromTo("#es-heading", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.33);
+        tl.fromTo(["#es-slot-1", "#es-slot-2"], { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.2, ease: "power3.out" }, 0.47);
         window.__timelines["endscreen"] = tl;
       </script>
     </template>

@@ -1,0 +1,11 @@
+{
+  "name": "higgsfield-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env.local index.ts"
+  },
+  "dependencies": {
+    "@higgsfield/client": "0.2.6"
+  }
+}
