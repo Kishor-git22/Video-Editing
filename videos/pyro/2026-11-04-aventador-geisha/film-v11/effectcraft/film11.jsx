@@ -16,6 +16,10 @@
 // from the source stay on screen; the end screen leaves room for YouTube's end-screen video elements.
 // Build:  effectcraft-cli --gpu --empty script film11.jsx --save-as film11.ecproj
 // Mattes: EFFECTCRAFT_SAM2_DEVICE=gpu WGPU_BACKEND=vulkan effectcraft-cli --gpu --project film11.ecproj run --args-file mattes11.txt --save
+//   The Roto Brush blocks (A pop wing, G car, G geisha: fg/bg strokes on every frame) made the GPU driver drop the device
+//   during roto.propagate ("Parent device is lost") on this PC. v11 ran each of them in a small project holding only that
+//   comp (same clip, same start time), the G ones with EFFECTCRAFT_SAM2_DEVICE=cpu, then copied the frozen matte in:
+//   node transplant-matte.js <small.ecproj> film11.ecproj "<comp name>".
 // Track:  effectcraft-cli --gpu --project film11.ecproj script plate-track11.jsx --save
 // Render: bash render-gpu.sh film11.ecproj Film11 <frames dir> <video.mp4>; sound: bash mix11.sh <video.mp4> <out.mp4>
 var ROOT = "C:/Users/kisho/Documents/GitHub/Video-Editing/videos/pyro/2026-11-04-aventador-geisha/";

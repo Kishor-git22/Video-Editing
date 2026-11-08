@@ -16,7 +16,7 @@ One entry per version shown to you: what changed, your score and notes, and what
 | pyro/2026-11-04-aventador-geisha | v8 | `film-v8/effectcraft/film8.jsx` | `iteration-8/film-v8.mp4` | all good but one | "World swap on every beat" is "very worse"; every other transition "very good, I'm happy about it". Keep the source's BM and FiveM logos (top corners). Add an end screen like iteration 1's, designed better. 1 minute max. No intro bumper in this iteration. |
 | pyro/2026-11-04-aventador-geisha | v9 | `film-v9/effectcraft/film9.jsx` | `iteration-9/film-v9.mp4` | world swap wanted back | v8 inside 60 s: world swap replaced by clean beat cuts, the source's logos on screen, an 8 s end screen. |
 | pyro/2026-11-04-aventador-geisha | v10 | `film-v10/effectcraft/film10.jsx` | `iteration-10/film-v10.mp4` | swap has bugs | The world swap "is not perfect, it seems to have bugs, rectify it from each and every frame". End screen must be generic (any video can use it, no theme); no @Pyro.v2 on it; Apple fonts in every Pyro BM and Kick Store video. |
-| pyro/2026-11-04-aventador-geisha | v11 | `film-v11/effectcraft/film11.jsx` | `iteration-11/film-v11.mp4` | (waiting) | Lighting world swap (user's pick: the world turns to night, then deep red, around the untouched car and geisha), generic end-screen template, Inter type. |
+| pyro/2026-11-04-aventador-geisha | v11 | `film-v11/effectcraft/film11.jsx` | `iteration-11/film-v11.mp4` | swap rejected, iteration closed | The 0:16-0:19 lighting world swap "is like a bug, it's very bad"; the rest of the edit is fine. The Geisha film stops here. Next videos start from raw clips the user provides (edit, thumbnail and everything), using the transition tutorials under "Open for the next round". |
 
 ```mermaid
 xychart-beta
@@ -91,6 +91,9 @@ v1 had no number, v3 was "under 10" (plotted as 10) and v6 was -100.
   frame where the background differs, and prompt thin dark parts on every frame instead of trusting propagation.
 - **Brand type must be licensed for video.** Apple's SF fonts are licensed only for Apple-platform UI mockups; Inter
   is the open-licence stand-in in the same style.
+- **Stop reworking a rejected idea.** The world swap failed as a two-car swap (v8), with reconstructed plates (v10)
+  and as a lighting swap (v11): with footage that never shows the scene without the car, it read as a bug every way.
+  Drop a technique after two failures unless the footage changes (for example raw clips that include empty plates).
 - **Let the user pick transitions from real examples.** After several reels of my own picks, a menu of 20 transitions
   with clips from the user's reference videos (and links for online ones) let them choose 12 in one go.
 - **Check every source range against the baked-in edits.** The source has an opening letterbox (to 2.1 s), a white flash
@@ -110,6 +113,15 @@ v1 had no number, v3 was "under 10" (plotted as 10) and v6 was -100.
   end screen and fits 60 s.
 - v9 notes: the world swap must come back, pixel perfect (v10). v10 notes: the swap still had bugs; generic end screen;
   Apple-style type everywhere (v11).
-- v11 (`iteration-11/film-v11.mp4`) waits for a score. For YouTube Studio: the end screen runs 0:52-1:00; its two video
+- v11 notes: the lighting world swap at 0:16-0:19 "is like a bug, very bad"; the Geisha iteration is closed. v9
+  (`iteration-9/film-v9.mp4`) is the version without that swap. For YouTube Studio: the end screen runs 0:52-1:00; its two video
   frames are 640 x 360 centred at (1460, 400) and (1460, 800) in the 1920 x 1080 frame.
-- Not done yet: the 9:16 Short and the thumbnail, after the 16:9 film is approved.
+- Next videos: the user provides raw clips; the work is the full edit plus the thumbnail and everything else.
+  Transition references the user picked (2026-11-08), to study before the next edit:
+  - 3D mask transition, no plugins: youtube.com/watch?v=aX3F59F4dyg (GTR Auto, After Effects)
+  - Smooth mask transition: youtube.com/watch?v=PamULJ3nu0A (Kreatives, After Effects)
+  - VN transition: youtube.com/watch?v=TCK629waPiw (Priyanshu Chaudhari Editing)
+  - BMW M4 G82 edit, 12 s: youtube.com/watch?v=xyxBs_QDHV4 (Valour)
+  - Speed ramping: youtube.com/watch?v=JNmT-wlki4c (Keanu Visuals, After Effects)
+  - Rim-reveal mask transition with Mocha tracking: youtube.com/watch?v=raH_d5OBTc8 (Ramocrafts)
+  - Zoom through an object (sunglasses): youtube.com/watch?v=LCwlJjTRDxk (Justin Odisho, Premiere Pro)

@@ -306,9 +306,13 @@ end screen any video can use (no theme, no @Pyro.v2), and Apple-style type in ev
   stitching real pixels from other moments of the shot, which left patches and a dark hole where the parasol's glow
   had lit the sky). Placing the next shot so its own car and geisha hide behind the foreground ones was also searched
   numerically (flip, scale, anchor, start time; every frame) and no placement hides the parasol.
-- Swap cut-outs use Matte Choker choke 2 (10 elsewhere), so their edges cover their own shot underneath. The rear wing
-  is dark carbon in shadow and SAM's propagation lost it between prompts; `mattes11.txt` prompts it with fg/bg
-  strokes on every source frame 136-158, each moved by the wing's measured per-frame shift.
+- Swap cut-outs use Matte Choker choke 2 (10 elsewhere), so their edges cover their own shot underneath. A changed
+  world shows every matte error, so three mattes were redone as Roto Brush with fg/bg strokes on every frame, each
+  moved by the subject's measured per-frame shift: the rear wing (dark carbon in shadow, lost between prompts;
+  source frames 136-158), and the night car and geisha (Object Matte had taken in a trash bin behind her shoulder and
+  street above the car's right rear; source frames 1483-1506). Their propagation made the GPU drop the device in the
+  full project, so each was computed in a one-comp project (the G ones on the CPU) and copied in with
+  `transplant-matte.js` (alpha identical, checked).
 - End screen: the generic card in `videos/pyro/_bumpers/endscreen/endscreen.jsx` (logo, a hairline, "JOIN THE DISCORD",
   the Discord pill, "WATCH NEXT" with two 640 x 360 frames at (1460, 400) and (1460, 800); dark neutral background
   with two slow, soft light pools). Rendered once to `renders/pyro/bumpers/endscreen.mp4` and placed at 1560-1800 with
@@ -322,10 +326,13 @@ Status (update as each step finishes; a new session continues from the first unc
 
 - [x] Plan approved; end screen template built, stills checked, rendered (240 frames, worst 48.2 dB)
 - [x] Lighting swap prototyped on a copy (grades tuned on stills); `film11.jsx` rewritten; wing prompts tested alone
-- [ ] Build + mattes + plate track; every frame of both swaps (498-521, 578-601) checked at full size
-- [ ] Full render, every frame verified; `bash mix11.sh <video> renders/.../iteration-11/film-v11.mp4`
-- [ ] Beat check, loudness, length; final QC sheets
-- [ ] Report
+- [x] Build + mattes + plate track; every frame of both swaps (498-521, 578-601) checked at full size (wing and night
+  cut-outs redone, see above)
+- [x] Full render (frames in `F:/claude-render/film11-frames`: matte-free ranges rendered while the mattes ran, the
+  matte windows after), every frame verified (worst 46.1 dB); `bash mix11.sh <video> renders/.../iteration-11/film-v11.mp4`
+- [x] Beat check: all 56 hard cuts on the sixteenth grid. Loudness -13.9 LUFS, true peak -1.8 dBTP. 1800 frames,
+  60.000 s. Seam frames between the render passes and the end screen checked in the final file.
+- [x] Report
 
 ## Not in v2
 
