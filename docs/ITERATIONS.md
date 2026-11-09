@@ -20,6 +20,7 @@ One entry per version shown to you: what changed, your score and notes, and what
 | wheydoctor/2026-11-08-no-regrets | v1 | `reel/effectcraft/reel.jsx` | `iteration-1/whey-doctor-reel.mp4` | rework asked | New brand, Instagram Reel: a shot-for-shot match of the user's reference (cuts, text, colour, audio) with their own footage, no logo. Notes: colour must follow our footage, not copy the reference; clarity was lost; try all the clips; 4+ versions; 2 of Claude's own ideas. |
 | wheydoctor/2026-11-08-no-regrets | v2 | `reel/effectcraft/versions.js` | `iteration-2/V1-true-store.mp4` | zoom off the beat | First render of the redo, at 2K. "The zoom should be aligned with the sound beat" at 0:05-0:10, a little shorter, and show more in-store shots. |
 | wheydoctor/2026-11-08-no-regrets | v3 | `reel/effectcraft/versions.js` | `iteration-3/` (V1-V4, X1, X2, `grades/`) | (waiting) | Beat-locked zoom and seven in-store shots in every reference-based version, four edits, two of Claude's own, eight more grades on the V1 edit. |
+| kickstore/2026-11-09-throne | v1 | `film/effectcraft/film.jsx` | `iteration-1/throne-film.mp4` | (waiting) | First Kick Store film: overlays behind 2.39 bars, NVIDIA toast and panel trimmed, Max Brhon - Cyberpunk, light-mode and red-line comparisons with light scans. |
 
 ```mermaid
 xychart-beta
@@ -105,6 +106,7 @@ v1 had no number, v3 was "under 10" (plotted as 10) and v6 was -100.
 - **Grade from the footage's own colours.** A grade matched to someone else's reel read as wrong even when the numbers matched. Start from what is in the room (here amber walls, blue shirt, charcoal wall), and balance takes first: the iPhone's auto white balance differed between clips.
 - **A camera move needs the beat too.** Cuts on the beat are not enough: a steady pull-back drifts against the music, and the user called it out at once. Lock the move's surges to the kicks.
 - **Judge a hue shift at full size.** A -22 degree blue shift looked fine in a small preview and turned the shirt green at full size. Small preview sheets also show false colour rings: confirm banding on a full frame.
+- **Clips from a locked camera can swap without a matte.** The THRØNE light clips line up to within 8 px, so a light scan or divider between two real clips needs no cut-out and has no edge to fail. Measure the alignment first.
 - **Let the user pick transitions from real examples.** After several reels of my own picks, a menu of 20 transitions
   with clips from the user's reference videos (and links for online ones) let them choose 12 in one go.
 - **Check every source range against the baked-in edits.** The source has an opening letterbox (to 2.1 s), a white flash
