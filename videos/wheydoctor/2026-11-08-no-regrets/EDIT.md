@@ -99,6 +99,10 @@ Inside each beat the `beats` move covers its distance with `0.6 * (1 - (1 - u)^3
 
 Not used, too soft: `0716`, `0718`, `0720`.
 
+### Delivery
+
+Caption: white with a soft black shadow (opacity 90, softness 10), so it reads over white tubs. In `iteration-3/`: masters at 2K with the reference audio (about 65 Mbps), `covers/` (real frames), `no-audio/`, and `share/` at 1080 x 1920, Level 4.0, AAC-LC, about 23 MB. Share copies use x264 on the CPU: on V1 it made 21 MB at 43.4 dB against the master, while h264_vulkan needed 30 MB for 35.7 dB. Parallel runs corrupted some GPU encodes (about 7 dB); the frame check caught them and the retries came out clean.
+
 ### Build
 
-`node looks.js ../../media/lut`, then `node versions.js batch`: skips finished files, retries once, writes `iteration-3/batch-report.txt` and `compare-all-grades.png`. `F:/claude-render/wd2/run-batch.ps1` runs it detached and keeps Windows awake only while it runs.
+`node looks.js ../../media/lut`, then `node versions.js batch` (4 clip workers, 3 render workers), then `node versions.js extras`: skips finished files, retries once, writes `iteration-3/batch-report.txt` and `compare-all-grades.png`. `F:/claude-render/wd2/run-batch.ps1` runs it detached and keeps Windows awake only while it runs.
