@@ -23,6 +23,7 @@ One entry per version shown to you: what changed, your score and notes, and what
 | kickstore/2026-11-09-throne | v1 | `film/effectcraft/film.jsx` | `iteration-1/throne-film.mp4` | (waiting) | First Kick Store film: overlays behind 2.39 bars, NVIDIA toast and panel trimmed, Max Brhon - Cyberpunk, light-mode and red-line comparisons with light scans. |
 | kickstore/2026-11-09-throne | v2 | `film/effectcraft/film4k.jsx` | `iteration-2/throne-film-4k.mp4` | (waiting) | Full width, 4K, GPU only. New music (ANGELPLAYA - PSYCHOPATHIC). The user's 12 picked BM transitions. Frozen and stuck footage removed, comparison zoom reduced, light modes cut to 0:26-0:34, native 4K end screen. |
 | kickstore/2026-11-09-throne | v3 | `film/effectcraft/film-v3.jsx` | `iteration-3/throne-film-1080p.mp4` | (waiting) | The Geisha v11 world swap after the katana (0:21-0:23): the clip 11 car as a cut-out over 08, 02 and 09 on beats 52-54, then it drives off upward. 1080p. Everything else is v2. |
+| kickstore/2026-11-09-throne | v4 | `film/effectcraft/film-v4.jsx` | `iteration-4/throne-film-1080p.mp4` | (waiting) | The four fixes from the v3 notes: loading spinner cut (0:04), spoiler no longer broken on the pop-out bar (0:23), wheel portal rebuilt like Geisha on a big side-on wheel (0:26), logo rebuilt like Geisha's plate loop into the THRØNE plaque (0:45). 1080p. |
 
 ```mermaid
 xychart-beta
