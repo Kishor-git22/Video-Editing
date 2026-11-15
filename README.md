@@ -8,11 +8,7 @@
 
 <br>
 
-[![CI](https://github.com/Kishor-git22/Video-Editing/actions/workflows/ci.yml/badge.svg)](https://github.com/Kishor-git22/Video-Editing/actions/workflows/ci.yml)
-<img src=".github/assets/badge-hyperframes.svg" alt="HyperFrames 0.9.12">
-<img src=".github/assets/badge-ffmpeg.svg" alt="FFmpeg 9, GPU only">
-<img src=".github/assets/badge-effectcraft.svg" alt="EffectCraft 0.21">
-<img src=".github/assets/badge-claude.svg" alt="Claude Code: Opus and Fable">
+[![CI](https://github.com/Kishor-git22/Video-Editing/actions/workflows/ci.yml/badge.svg)](https://github.com/Kishor-git22/Video-Editing/actions/workflows/ci.yml) <img src=".github/assets/badge-hyperframes.svg" alt="HyperFrames 0.9.12"> <img src=".github/assets/badge-ffmpeg.svg" alt="FFmpeg 9, GPU only"> <img src=".github/assets/badge-effectcraft.svg" alt="EffectCraft 0.21"> <img src=".github/assets/badge-claude.svg" alt="Claude Code: Opus and Fable">
 
 **An AI video editor that turns raw clips into finished YouTube videos, Shorts and Instagram Reels.**<br>
 You bring the footage and the music. Claude plans the edit beat by beat, builds it, checks every frame and renders it on the GPU.
