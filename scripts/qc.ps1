@@ -34,9 +34,10 @@ $Invariant = [Globalization.CultureInfo]::InvariantCulture
 $rendersRoot = Join-Path $RepoRoot "renders"
 if (-not (Test-Path $Path)) { throw "'$Path' does not exist." }
 $target = Assert-UnderPath (Resolve-Path $Path).Path $rendersRoot
-$files = if (Test-Path $target -PathType Container) {
-  @(Get-ChildItem $target -File | Where-Object { $_.Extension -in ".mp4", ".png" } | Sort-Object Name)
-} else { @(Get-Item $target) }
+# @() around the whole if/else: assigning it unrolls a one-item array to a single object, which has no .Count under strict mode.
+$files = @(if (Test-Path $target -PathType Container) {
+  Get-ChildItem $target -File | Where-Object { $_.Extension -in ".mp4", ".png" } | Sort-Object Name
+} else { Get-Item $target })
 if (-not $files.Count) { throw "No .mp4 or .png files in $target." }
 
 $results = New-Object System.Collections.Generic.List[object]
