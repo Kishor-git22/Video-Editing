@@ -1,0 +1,30 @@
+name: Release
+
+# A video tag (<brand>/<slug>/v<N>) gets a draft release with notes from its PRs.
+# The render is attached from the editing PC (renders are not in git), then the release is published.
+on:
+  push:
+    tags: ["*/*/v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  draft:
+    name: Draft release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Create the draft unless a release already exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "Release $TAG already exists; nothing to do."
+            exit 0
+          fi
+          brand="${TAG%%/*}"; rest="${TAG#*/}"; slug="${rest%%/*}"; version="${TAG##*/}"
+          gh release create "$TAG" --verify-tag --draft --generate-notes --title "${brand}: ${slug} ${version}"
+          echo "Draft release $TAG created. Attach the 1080p render with: gh release upload $TAG <file>"

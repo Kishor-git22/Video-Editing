@@ -1,0 +1,10 @@
+changelog:
+  categories:
+    - title: Videos
+      labels: ["type:video"]
+    - title: Fixes
+      labels: ["type:fix"]
+    - title: Tooling and docs
+      labels: ["type:tooling"]
+    - title: Other changes
+      labels: ["*"]
