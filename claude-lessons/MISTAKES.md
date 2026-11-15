@@ -1,0 +1,157 @@
+# Mistakes that repeated
+
+Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Geisha" (11 versions), Whey Doctor "No Regrets" (3 versions) and Kick Store "THRØNE" (7 versions), 2026-11-04 to 2026-11-15. Each mistake has a check in [GATE.md](GATE.md) with the same id.
+
+| Id | Mistake | Videos |
+| --- | --- | --- |
+| M1 | Visible glitches in effects and mattes | Geisha, Whey Doctor, THRØNE |
+| M2 | A hero transition "not perfect" or "like a bug", round after round | Geisha, THRØNE |
+| M3 | Reusing an idea that already failed | Geisha → THRØNE |
+| M4 | Capture junk left in the video | Geisha, THRØNE |
+| M5 | Picture quality lost by my own processing | Geisha, Whey Doctor, THRØNE |
+| M6 | Edit not locked to the music | Geisha, Whey Doctor |
+| M7 | Over-graded, or copying someone else's colours | Geisha, Whey Doctor |
+| M8 | Stock-looking or too few transitions, picked for the user | Geisha, THRØNE |
+| M9 | Delivery format missed | Geisha, THRØNE |
+| M10 | Waiting, CPU instead of GPU, "no sound" | Geisha, Whey Doctor, THRØNE |
+
+---
+
+## M1. Visible glitches in effects and mattes
+
+**What the user saw:**
+- Geisha v6: "this transition is very very bad", scored -100. The brightness-key windows made the car look like an X-ray negative.
+- Geisha reels 2-3: "neon trace - car window is not good", "the light trace + burst seems like a bug".
+- Geisha v10-v11: the world swap "seems to have bugs, rectify it from each and every frame", then "is like a bug, it's very bad".
+- THRØNE v3: "0:23 need to correct the spoiler": the pop-out's matte caught only bits of the thin rear wing, which floated on the bar.
+- Whey Doctor: a -22° hue shift looked fine in a small preview and turned the shirt green at full size.
+
+**Root cause:** effects were judged on half-size previews, contact sheets or a few stills. EffectCraft's Fill effect does not even apply below full resolution, so the preview lies. Automatic mattes (SAM propagation, brightness keys) were trusted between prompted frames; their gaps and jagged edges only show at full size and only when the background behind the cut-out changes.
+
+**Fix:**
+- Every frame of every transition and every matte range is checked at full resolution (`effectcraft-cli render-frame`, not `--max-side`), as a contact strip of every frame across the range.
+- Thin and dark parts (wings, spoilers, trim, mirrors) are prompted on every frame where the background differs, not left to propagation.
+- No brightness keys as car masks; no effect drawn along a matte's edge.
+
+**Enforced in:** `GATE.md` G1; `docs/PIPELINE.md` self-check list.
+
+## M2. A hero transition "not perfect" or "like a bug", round after round
+
+**What the user saw:**
+- Geisha: the wheel portal was "not perfect" in reels 2, 3 and 4.
+- THRØNE: "0:26 the wheel animation is not correct, it's like a bug" (v3), "the wheel animation at 0:25 is still not correct" (v4); "0:45 the logo animation is not correct" (v3), "still not correct" (v4), "need to be correct, it's not perfect" (v5).
+
+**Root cause:** each hero transition was designed from memory and tuned in place, so every round changed details but kept the same weak idea. Both THRØNE moments were accepted only after they were rebuilt to follow the user's tutorial clips step by step (rim reveal for the wheel in v5, zoom-through for the badge in v5-v6).
+
+**Fix:**
+- A hero transition is built from a named reference clip (a tutorial or a reference video), not from memory. `EDIT.md` names the reference and its timestamp for each one.
+- Before showing it, stills of the reference and of ours are put side by side at the same moments (start, middle, cut, landing) and compared.
+- After one "not perfect", the next attempt changes the idea (a different reference), not the parameters.
+
+**Enforced in:** `GATE.md` G2; `docs/PIPELINE.md` step 5.
+
+## M3. Reusing an idea that already failed
+
+**What the user saw:**
+- The world swap failed three ways in Geisha (two cars, reconstructed plates, lighting swap).
+- The wheel portal and the plate loop were only "not perfect" in Geisha, were reused in THRØNE, and failed again at 0:26 and 0:45.
+
+**Root cause:** across videos there was no record of which recipes were approved and which were only "not perfect", so a half-accepted recipe looked like a finished one.
+
+**Fix:** every recipe in `library/` has a status: **approved** (used as is), **not perfect** (needs a fix plan from a reference before reuse) or **rejected** (only if the user asks again). Planning reads the status, not just the name.
+
+**Enforced in:** `GATE.md` G3; `library/README.md` "Status".
+
+## M4. Capture junk left in the video
+
+**What the user saw:**
+- THRØNE v1: "there is loading and screen stuck at 0:05 and 0:06 and 0:22 to 0:24".
+- THRØNE v3: "0:04 you can see a loading in the centre of the screen".
+- Geisha v7: the first pass used source ranges that held the source's own baked-in effects (letterbox, flash, ink, picture-in-picture).
+
+**Root cause:** clips were cut from contact sheets without scanning each clip for frozen frames, loading spinners, recording toasts and baked-in edits. NVIDIA captures hitch near the end and sit still at the start, and the game shows a spinner while streaming.
+
+**Fix:**
+- Before the beat table, every clip gets a **clean range**: freeze and black detection (`freezedetect`, `blackdetect`), and a full-size look at its first and last two seconds for spinners, toasts and overlays.
+- The clean ranges are written to `EDIT.md`, and the build refuses any shot outside them (as THRØNE v4 did).
+
+**Enforced in:** `GATE.md` G4; `docs/PIPELINE.md` step 3.
+
+## M5. Picture quality lost by my own processing
+
+**What the user saw:**
+- Whey Doctor v1: "there is a quality loss… the clarity is missing". Measured: my 132 % zoom and tilt cut sharpness by more than half.
+- THRØNE v1: "0:13 to 0:16 I can see there is quality loss", "the light modes and the red line seem to have quality loss", "the ending makes less quality", "make the quality match across the video".
+- Geisha v3: over-sharpened, glaring whites (under 10 %).
+
+**Root cause:** punch-ins and zooms above 100 %, more than one resample in the chain, and sharpening to "fix" it, with no measurement. Softness was blamed on the camera when it was the edit.
+
+**Fix:**
+- Measure sharpness per shot against its source before showing (variance of the Laplacian, or ffmpeg `blurdetect`). A shot that loses more than 15 % is fixed or explained.
+- Scale once in the whole chain; punch-ins stay at or below 115 % on 1080p sources unless the shot is upscaled first.
+- No sharpening to hide softness; find the step that lost it.
+
+**Enforced in:** `GATE.md` G5.
+
+## M6. Edit not locked to the music
+
+**What the user saw:**
+- Geisha v7: "when there is a beat the clip should be edited according to it, like my reference videos".
+- Whey Doctor v2: "the zoom should be aligned with the sound beat" (0:05-0:10).
+
+**Root cause:** cuts were put on beats, but camera moves drifted, and cut density ignored the song's sections (a slow glide over a snare roll that doubles).
+
+**Fix:** map the track first (sections, drops, fills, where the drums double); every cut **and** every move's surge or landing sits on the beat grid; cut density follows each section. The beat table lists both.
+
+**Enforced in:** `GATE.md` G6; `docs/PIPELINE.md` step 5.
+
+## M7. Over-graded, or copying someone else's colours
+
+**What the user saw:**
+- Geisha v3: "colours too strong, too blue, whites glaring" (under 10 %). "Glassy" meant clean, true-to-life HD.
+- Whey Doctor v1: "the colour correction needs to be reworked as per the colour of the video; don't plainly copy the reference video".
+
+**Root cause:** a whole video was graded and rendered from a look word or from the reference's numbers before the user saw a single graded still.
+
+**Fix:** grade from the footage's own colours, balance takes first, and get **one graded still per scene approved** before grading the whole video. Ask what a look word means with a still.
+
+**Enforced in:** `GATE.md` G7; `docs/PIPELINE.md` step 5.
+
+## M8. Stock-looking or too few transitions, picked for the user
+
+**What the user saw:**
+- Geisha reel 1: "very entry level"; reel 4: the light surge is "like a fresher or a kid skill".
+- Geisha v7: "only a few transitions, why no new ones?"
+- THRØNE v1: "give me a list of transitions along with their preview so I will choose", then "I need real preview to select".
+
+**Root cause:** Claude chose the transitions itself, and fell back on whole-frame moves and stock flashes. Once the user picked 12 from a menu of real previews, those 12 were "very good".
+
+**Fix:** before the build, show the numbered transition menu (`library/transitions/custom/menu/` plus new candidates from the references) and let the user pick. No whole-frame zoom, whip or flash as the main idea of a transition.
+
+**Enforced in:** `GATE.md` G8; `docs/PIPELINE.md` step 5.
+
+## M9. Delivery format missed
+
+**What the user saw:**
+- THRØNE v1: "give me the video in full width for YouTube format", "I don't like the music, please change it", "final output should be in 4K".
+- THRØNE v6: "remove the subscribe at the end frame and pass me in 4K".
+- Geisha v8-v10: end screen "like iteration 1 but better", then "should be in a common way any video can use", "don't mention @Pyro.v2".
+
+**Root cause:** the brief never asked for the platform, aspect, resolution, length, music or end card, so they were guessed and corrected one round at a time.
+
+**Fix:** the brief has a **Delivery** block filled in before the edit: platform, full width or letterbox, resolution, length, 3-6 music options for the user to pick from, and the end card (generic, no handle, no placeholder text).
+
+**Enforced in:** `GATE.md` G9; `templates/brief.md`.
+
+## M10. Waiting, CPU instead of GPU, "no sound"
+
+**What the user saw:**
+- "How much time does it take to complete this?" nine times in one night; "when will it be done" again in THRØNE.
+- "You use my CPU not GPU, why? Please use my GPU" (three times, with a Task Manager screenshot).
+- Geisha v7: "why is there no music and sounds?": VS Code's player can't play AAC; the file was fine.
+
+**Root cause:** long renders started without an estimate or progress; EffectCraft headless renders on the CPU unless given `--gpu`; links to renders didn't say to open them in an external player.
+
+**Fix:** give a finish time before every long job and an update when it changes; start every EffectCraft render with `--gpu` and confirm GPU load (`nvidia-smi`) in the first minute; every render link says "open it in an external player".
+
+**Enforced in:** `GATE.md` G10.

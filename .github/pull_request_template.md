@@ -66,6 +66,15 @@ Closes #<issue>  <!-- or: Part of #<issue> -->
 - [ ] Testing: checks below were actually run
 - [ ] Reporting: security findings outside this PR reported, not silently fixed
 
+## Lessons Gate (every video PR, every iteration)
+
+<!-- Required for any PR that shows a new version of a video, for every brand. Paste claude-lessons/GATE.md
+     with each box ticked only when it was actually checked, or "N/A (reason)". A failed check is fixed before the PR. -->
+
+- [ ] G1 full-size frames · [ ] G2 reference side by side · [ ] G3 library status · [ ] G4 clean ranges
+- [ ] G5 sharpness per shot · [ ] G6 on the beat · [ ] G7 grade approved on stills · [ ] G8 transitions picked by the user
+- [ ] G9 delivery spec · [ ] G10 GPU, timing, hand-over
+
 ## Checks Run (if applicable)
 
 <!-- Each check and its real result: CI jobs, qc.ps1, hyperframes check, full-size frame checks, PSNR, loudness. -->

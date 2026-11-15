@@ -28,8 +28,9 @@ The videos are built in code, not in an editing timeline. You capture the produc
 
 ## How a video gets made
 
+0. **Read the lessons.** Before planning, Claude reads [`claude-lessons/MISTAKES.md`](../claude-lessons/MISTAKES.md) and the last video's log in `claude-lessons/log/`. Before showing any version, it passes every check in [`claude-lessons/GATE.md`](../claude-lessons/GATE.md) and puts the result in the PR.
 1. **Start the drop.** `.\scripts\new-video.ps1 -Brand pyro -Slug lambo-sto` creates `videos\pyro\<date>-lambo-sto\` with `showcase\`, `short\`, `thumbnail\`, an empty `raw\` and `brief.md`. The brand's colours, logo and colour grade are already applied.
-2. **Capture and hand over.** Put clips and screenshots in `raw\`, music in `raw\music\`, and fill in `brief.md`. See the capture guide below. Also add:
+2. **Capture and hand over.** Put clips and screenshots in `raw\`, music in `raw\music\`, and fill in `brief.md`, including its **Delivery** block (platform, full width or letterbox, resolution, length, music, end card). See the capture guide below. Also add:
    - `refs\`: two to four videos (or screenshots) whose editing you want this video to feel like, with a line each in `brief.md` on what you like about them. These matter more than any written instruction. They are studied only, never shown in the video.
    - `sfx\` (optional): your licensed sound-effect packs (whooshes, risers, impacts). A bigger library gives less repetitive sound.
 
@@ -41,13 +42,21 @@ The videos are built in code, not in an editing timeline. You capture the produc
    - Links the media into each format's `assets\footage\` and `assets\audio\`. These are hard links, so there are no extra copies on disk.
 
    Run it again after adding files: only new or changed files are processed. `-Force` redoes everything.
+
+   Then Claude finds each clip's **clean range**: `freezedetect` and `blackdetect` on every clip, and its first and last two seconds checked at full size for loading spinners, recording toasts, overlays and baked-in edits. The ranges go in `EDIT.md`, and no shot is cut outside them.
 4. **Study the references.** Claude measures the `refs\` videos and writes the style sheet at the top of `EDIT.md` (see [Deciding what a video needs](#deciding-what-a-video-needs)). This decides which tools this video uses; nothing is on by default.
-5. **Beat table.** Claude reads the contact sheets, the brief and the style sheet, and writes the beat table in `EDIT.md`: every row is locked to a beat or bar of the music, with one hero moment, the shot, speed, camera move, transition and sound. Transitions, effects, colour fixes and sounds are picked from `library\` first; anything new is added there once approved. Claude then asks you its open questions (for example which shot should carry the drop). Most problems are cheapest to fix here, before anything is built. You approve or change it.
+5. **Beat table.** Claude reads the contact sheets, the brief and the style sheet, and writes the beat table in `EDIT.md`: every row is locked to a beat or bar of the music, with one hero moment, the shot, speed, camera move, transition and sound. Transitions, effects, colour fixes and sounds are picked from `library\` first, by their status (approved, not perfect, rejected); anything new is added there once approved. Before the build:
+   - **You pick the transitions** from the numbered preview menu (`library\transitions\custom\menu\` plus new candidates from the references).
+   - **Each hero transition names its reference** (a tutorial or reference clip and its timestamp) and is built to follow it, not from memory.
+   - **The beat map** lists the song's sections, drops and fills, and puts every cut and every camera move's surge or landing on the grid.
+   - **You approve one graded still per scene**, graded from the footage's own colours, before the whole video is graded.
+
+   Claude then asks you its open questions (for example which shot should carry the drop). Most problems are cheapest to fix here, before anything is built. You approve or change it.
 6. **Build.** Claude builds each format from `EDIT.md` (see the editing toolbox below). Preview with `cd <format>` then `npm run dev`. You can change any text or timing there.
-7. **Self-check.** Before you see anything, Claude snapshots one still per beat, puts them next to matching reference stills, and fixes what fails the [self-check list](#self-check-list). Stills can't show how motion feels, so easing, speed and flow are judged by you in the preview.
+7. **Self-check.** Before you see anything, Claude snapshots one still per beat, puts them next to matching reference stills, and fixes what fails the [self-check list](#self-check-list) and [`claude-lessons/GATE.md`](../claude-lessons/GATE.md): every transition and matte frame at full size, each hero transition side by side with its reference, sharpness per shot against the source, cuts and moves on the beat. Stills can't show how motion feels, so easing, speed and flow are judged by you in the preview.
 8. **Render.** `.\scripts\render.ps1 -Path videos\pyro\<drop> -WithBumpers` writes `renders\pyro\<drop>\`. Run `.\scripts\render.ps1 -Bumpers -Brand pyro` once per brand first.
 9. **Check.** `.\scripts\qc.ps1 -Path renders\pyro\<drop>`. Errors (wrong size or codec, a Short over 3 minutes, a thumbnail over 2 MB) must be fixed. Warnings (black, frozen or silent stretches, loudness off target) are reviewed, since some are intentional. Then watch the video: automated checks miss most visual problems.
-10. **Your notes.** Watch it and give a score plus notes in plain words with the time: "0:12 too fast, can't see the wheels", "0:20-0:25 looks like a slideshow". Claude logs each round in `docs\ITERATIONS.md` and changes only what the notes name. Each version keeps its own project folder, so any earlier one can be re-rendered. After each round, `.\scripts\cleanup.ps1 -Path videos\pyro\<drop> -Apply` deletes preview stills and throwaway renders (test renders, frame grabs and comparisons go in `renders\<brand>\<drop>\iteration-N\_temp\`), and Claude empties its own scratchpad of frames and intermediate videos. Once the video is approved, add `-Final` to also delete older iterations' renders and `choices\`. Run it without `-Apply` first to see what it removes.
+10. **Your notes.** Watch it and give a score plus notes in plain words with the time: "0:12 too fast, can't see the wheels", "0:20-0:25 looks like a slideshow". Claude logs each round in `docs\ITERATIONS.md`, logs each correction in `claude-lessons\log\` (what was wrong and why), promotes any repeat to `claude-lessons\MISTAKES.md`, updates the library status of what the notes touched, and changes only what the notes name. Each version keeps its own project folder, so any earlier one can be re-rendered. After each round, `.\scripts\cleanup.ps1 -Path videos\pyro\<drop> -Apply` deletes preview stills and throwaway renders (test renders, frame grabs and comparisons go in `renders\<brand>\<drop>\iteration-N\_temp\`), and Claude empties its own scratchpad of frames and intermediate videos. Once the video is approved, copy any new transition previews from `choices\` into `library\transitions\custom\menu\`, then add `-Final` to also delete older iterations' renders and `choices\`. Run it without `-Apply` first to see what it removes.
 11. **Upload.** `showcase-full.mp4` goes to YouTube, `short.mp4` to Shorts, TikTok and Reels, and `thumbnail.png` is the YouTube thumbnail.
 
 Use a fresh Claude chat for each drop: long chats cost far more, because the whole conversation is re-read on every step. `EDIT.md`, `docs\ITERATIONS.md` and Claude's memory carry what was learned.
@@ -84,7 +93,12 @@ For each beat's still, before you see the video:
 - Does the picture match the reference stills (blacks, whites, colour), without glaring whites or crushed shadows?
 - Are there edges, black corners, clipped glows or watermarks showing after a punch, shake or move?
 - Does any beat repeat a shot or treatment already used, so it starts to feel like a slideshow?
-- Does every hit, flash and cut sit on its beat in the timeline?
+- Does every hit, flash and cut sit on its beat in the timeline, and does every camera move surge or land on one?
+- Was every transition and matte frame checked at full resolution, not from a preview or contact sheet?
+- Is every shot inside its clip's clean range (no spinner, toast, frozen frame or baked-in edit)?
+- Is every shot as sharp as its source (no zoom past 115 % on 1080p, one resample in the chain)?
+
+The full gate, with the reasons behind each check, is [`claude-lessons/GATE.md`](../claude-lessons/GATE.md).
 
 ## EDIT.md
 

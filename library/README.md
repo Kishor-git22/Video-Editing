@@ -22,6 +22,16 @@ When a video needs something new, build it in the drop, and once it is approved 
 
 Every catalog row records: name, what it looks or sounds like, how to use it, where it was first used, and its source and licence.
 
+## Status
+
+Each recipe carries a status, because a recipe the user called "not perfect" in one video was reused in the next and failed again (`claude-lessons/MISTAKES.md`, M3):
+
+- **Approved:** the user accepted it as is. Use it.
+- **Not perfect:** the user saw problems. Reuse only with a fix built from a named reference clip, never unchanged.
+- **Rejected:** see the list below. Use only if the user asks for it again.
+
+Update the status after every round of the user's notes.
+
 ## Rejected: don't offer again
 
 Tried and turned down by the user, or failed in testing. Use one only if the user asks for it again.

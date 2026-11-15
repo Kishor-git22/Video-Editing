@@ -14,6 +14,7 @@ HyperFrames video repo for two YouTube channels about FiveM content (cars, maps/
   - `<format>/` is a HyperFrames project per format. Its `assets/footage` and `assets/audio` are hard links into `media/`.
 - `videos/<brand>/_bumpers/`: per-brand intro/outro, made by `scripts/render.ps1 -Bumpers`.
 - `library/`: shared transitions (`stock/`, `custom/`), VFX (`stock/`, `custom/`), colour fixes, presets and sounds for every brand. Pick from its catalogs before planning a drop; add anything new once approved (see `library/README.md`).
+- `claude-lessons/`: Claude's own mistake register. **Read `MISTAKES.md` before planning any video, pass every check in `GATE.md` before showing any version (result goes in the PR), and log every user correction in `log/`.** The same mistakes repeated across three brands before this existed.
 - `renders/`: output, not in git. Check it with `scripts/qc.ps1`.
 
 ## Conventions

@@ -27,6 +27,20 @@ Code: [`effectcraft/transitions.jsx`](effectcraft/transitions.jsx) (`lib.*` belo
 | --- | --- | --- | --- | --- |
 | `world-swap-hold` | The car holds as a cut-out while the world behind it cuts on three beats with 30 % white flashes, then the car leaves the frame. | SAM 2 box matte of the car (Matte Choker 2 / 10 / 40), worlds placed under it on consecutive beats. Choose worlds whose own car sits fully behind the cut-out (check by blending a frame of each over the cut-out frame) or that are empty; a cut-out with smoke or anything covering its edge fails. Exit in the direction the car runs off the frame, so no straight frame edge shows; add a Directional Blur along the move. | Geisha v8-v11 0:23 (`film-v11/effectcraft/film11.jsx`, "4 World swap"); THRØNE v3 beats 52-56 (`film-v3.jsx`) | own |
 
+### Status
+
+See `library/README.md` "Status". From the user's notes on Geisha and THRØNE:
+
+| Recipe | Status | Why |
+| --- | --- | --- |
+| `1`, `3`, `5`, `7`, `8`, `10`, `11`, `12`, `21` | approved | Picked from the menu, "very good" in Geisha v8, used in THRØNE without complaint |
+| `9-3d-pop-out` | approved with a fix | THRØNE v3: the spoiler floated on the top bar; v4: break out of the bottom bar only |
+| `2-wheel-portal` | not perfect | "Not perfect" in Geisha reels 2-4; "like a bug" at THRØNE 0:26 (v3-v4). Replaced in THRØNE v5 by a rim reveal built from the user's tutorial (youtube.com/watch?v=raH_d5OBTc8), which was accepted |
+| `4-plate-loop` | not perfect | "Not that perfect" in Geisha; "not correct" at THRØNE 0:45 (v3-v4). Replaced in THRØNE v5-v6 by a zoom-through the badge built from the user's tutorial (youtube.com/watch?v=LCwlJjTRDxk), accepted as one continuous push |
+| `world-swap-hold` | approved (THRØNE form only) | The user asked for it in THRØNE v3 (0:21-0:23) and did not flag it in any later round. The Geisha variants (two-car swap, reconstructed plates, lighting swap) stay rejected; see the Rejected list |
+
+The accepted rim reveal and zoom-through live in `videos/kickstore/2026-11-09-throne/film/effectcraft/film-v5.jsx` and `film-v6.jsx`; add them here as recipes when they are next reused.
+
 ### Rules that came with them
 
 - Start each incoming move one frame before the cut, or its first frame is sharp and the mirror seams show.
