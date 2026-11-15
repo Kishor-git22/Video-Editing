@@ -120,3 +120,14 @@ The user's 5 in-game screenshots (1920 x 1080, `stills/raw/`, not in git), made 
 - **Showcase reel (`stills/reel.js`, FilmCraft + ffmpeg):** FilmCraft makes a 4K 30 fps sequence of the five stills, 62 frames (5 beats at 145 BPM) each, cross dissolves of 12 frames, a 100-107 % push per still (motion keyframes), and exports ProRes HQ; ffmpeg encodes it on the GPU (h264_vulkan QP 18, 15-frame GOP, BT.709, faststart) with the film's music, started so the drop lands on the first cut, -14 LUFS, AAC 384 kbps. FilmCraft is fed 8-bit copies: from the 16-bit PNGs it decoded some frames washed out. Out: `throne-showcase-reel-4k.mp4` (10.7 s).
 - All outputs in `renders/kickstore/2026-11-09-throne/stills/`.
 - **Final set (user's pick, `stills/cards.js`):** one thumbnail, variant A (red at night), and the other four stills as branded showcase cards in PhotoCraft (KICK STORE over a red bar, a yellow view label `01 — FRONT ¾`, `02 — REAR ¾`, `03 — PROFILE`, `04 — TOP VIEW`, a large THRØNE; each block in the photo's open corner, smaller on the close-up so it stays off the car). Out: `renders/kickstore/2026-11-09-throne/stills/final/` (`throne-thumbnail-1280x720.jpg` / `-1920x1080.jpg` / `-4k.png`, `throne-showcase-0N-4k.png` / `-1080p.jpg`).
+
+## Result
+
+Final film (v7), released as `kickstore/throne/v7`. Watch it on YouTube:
+
+[![THRØNE on YouTube](previews/throne-thumbnail-1280x720.jpg)](https://youtu.be/mwnskTW27Ps)
+
+| | |
+| --- | --- |
+| ![01 Front 3/4](previews/throne-showcase-01-1080p.jpg) | ![02 Rear 3/4](previews/throne-showcase-02-1080p.jpg) |
+| ![03 Profile](previews/throne-showcase-03-1080p.jpg) | ![04 Top view](previews/throne-showcase-04-1080p.jpg) |
