@@ -21,6 +21,8 @@ One entry per version shown to you: what changed, your score and notes, and what
 | wheydoctor/2026-11-08-no-regrets | v2 | `reel/effectcraft/versions.js` | `iteration-2/V1-true-store.mp4` | zoom off the beat | First render of the redo, at 2K. "The zoom should be aligned with the sound beat" at 0:05-0:10, a little shorter, and show more in-store shots. |
 | wheydoctor/2026-11-08-no-regrets | v3 | `reel/effectcraft/versions.js` | `iteration-3/` (V1-V4, X1, X2, `grades/`) | (waiting) | Beat-locked zoom and seven in-store shots in every reference-based version, four edits, two of Claude's own, eight more grades on the V1 edit. |
 | kickstore/2026-11-09-throne | v1 | `film/effectcraft/film.jsx` | `iteration-1/throne-film.mp4` | (waiting) | First Kick Store film: overlays behind 2.39 bars, NVIDIA toast and panel trimmed, Max Brhon - Cyberpunk, light-mode and red-line comparisons with light scans. |
+| kickstore/2026-11-09-throne | v2 | `film/effectcraft/film4k.jsx` | `iteration-2/throne-film-4k.mp4` | (waiting) | Full width, 4K, GPU only. New music (ANGELPLAYA - PSYCHOPATHIC). The user's 12 picked BM transitions. Frozen and stuck footage removed, comparison zoom reduced, light modes cut to 0:26-0:34, native 4K end screen. |
+| kickstore/2026-11-09-throne | v3 | `film/effectcraft/film-v3.jsx` | `iteration-3/throne-film-1080p.mp4` | (waiting) | The Geisha v11 world swap after the katana (0:21-0:23): the clip 11 car as a cut-out over 08, 02 and 09 on beats 52-54, then it drives off upward. 1080p. Everything else is v2. |
 
 ```mermaid
 xychart-beta
@@ -107,6 +109,7 @@ v1 had no number, v3 was "under 10" (plotted as 10) and v6 was -100.
 - **A camera move needs the beat too.** Cuts on the beat are not enough: a steady pull-back drifts against the music, and the user called it out at once. Lock the move's surges to the kicks.
 - **Judge a hue shift at full size.** A -22 degree blue shift looked fine in a small preview and turned the shirt green at full size. Small preview sheets also show false colour rings: confirm banding on a full frame.
 - **Clips from a locked camera can swap without a matte.** The THRØNE light clips line up to within 8 px, so a light scan or divider between two real clips needs no cut-out and has no edge to fail. Measure the alignment first.
+- **Captures freeze before the overlay opens.** NVIDIA captures hitch for up to a second near the end and the camera sits still at the start; the user saw both as 'stuck'. Scan every clip for frozen frames and use only the moving, clean range.
 - **Let the user pick transitions from real examples.** After several reels of my own picks, a menu of 20 transitions
   with clips from the user's reference videos (and links for online ones) let them choose 12 in one go.
 - **Check every source range against the baked-in edits.** The source has an opening letterbox (to 2.1 s), a white flash

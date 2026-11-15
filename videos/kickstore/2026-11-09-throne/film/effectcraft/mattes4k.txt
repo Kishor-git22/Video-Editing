@@ -1,0 +1,10 @@
+roto.model.select
+{"id":"sam2.1-hiera-tiny","wait":true}
+comp.open
+{"comp":"Pop car"}
+objectMatte.apply
+{"layer":"#1","point":[1920,1100],"box":[100,100,3740,2060],"frame":112,"before":22,"after":27}
+objectMatte.propagate
+{"layer":"#1","wait":true}
+objectMatte.freeze
+{"layer":"#1","wait":true}

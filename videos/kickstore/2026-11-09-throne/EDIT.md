@@ -56,3 +56,22 @@ Max Brhon - Cyberpunk [NCS Release], 110 BPM, from track 39.313 s. A beat is 16.
 2. `effectcraft-cli --gpu --empty script film.jsx --save-as film.ecproj`
 3. `bash render-gpu.sh film.ecproj Film <frames dir> <video.mp4> 30`
 4. `node mix.js <video.mp4> <out.mp4>`
+
+## Iteration 2: full width, 4K
+
+User notes on v1: full width, stuck frames at 0:05-0:06 and 0:22-0:24, softness at 0:13-0:16, enough comparison at 0:26-0:34, light and red-line shots soft, new music, BM transitions, sharper end screen, everything 4K, GPU only.
+
+- **Clips:** `prep4k.js` crops the overlays (x 62, y 38, 1796 x 1010; the light and red-line clips a little closer, with their offsets baked into the crop), upscales once to 3840 x 2160 with libplacebo ewa_lanczossharp, deband and `sharpen.hook` (contrast-adaptive, on the GPU), encodes all-intra with h264_vulkan. Only freeze-free ranges are used (scan on every clip).
+- **Music:** ANGELPLAYA - PSYCHOPATHIC [NCS], 145 BPM, from 6.931 s; beat n = frame n x 12.4138; drop on beat 32.
+- **Transitions (the user's picks):** 1 speed-ramp match cut (beat 16), 21 whip (20, 60), 5 slide-in (24, 84), 7 rotation match (28), 12 cut to black (31, 124), 8 speed ramps and 10 beat kicks (32-40, 113-124), 11 accelerating cuts (41-49), 3 katana (49), 9 3D pop-out with a SAM car cut-out (56-60), 2 wheel portal into the night shot (62-64), 4 plate loop in the rear THRØNE plate (108-114).
+- **Sections:** light modes 64-84 (off, scan to dynamic, scan to glow), red line 84-100 (off, scan to on, divider). End screen drawn in the film at 4K from beat 126.
+- **Render:** `render4k.js` in 240-frame chunks (TGA, h264_vulkan QP 19, every frame checked; three chunks needed a second encode), `mix.js` to -14 LUFS, a 1080p share copy on the GPU.
+
+## Iteration 3: the Geisha v11 world swap, 1080p
+
+User request: the transition from Geisha v11 at 0:23-0:25 (the car holds as a cut-out while the world behind it changes on the beat, then it leaves), output in 1080p.
+
+- **Where:** after the katana. The katana now reveals clip 11 (blue car from above and behind, wet lot) instead of clip 19: clip 19's smoke cut the bottom off its SAM matte (ragged edge, no wheels). Clip 11 plays beats 49-52 with kicks on 50 and 51, then its car is the cut-out (SAM 2 box matte, Matte Choker as Geisha) over three worlds, each with a 30 % white flash: beat 52 clip 08 (empty street), 53 clip 02 (wet city street), 54 clip 09 (wet lot). The cars in 02 and 09 sit fully behind the cut-out (checked by overlay at the exact frames), so the car never shows twice. Clips 18 and 11 as worlds were rejected for that reason.
+- **Exit:** on beat 54.6 the car drives off upward over 10 frames with a vertical Directional Blur, revealing clip 09's own car facing the camera; the pop-out lands on beat 56 as before. Not a drop as in Geisha: the car runs past the top of the frame, so dropping it showed that straight frame edge. Echo gave no visible trail.
+- **Sound:** `mix-v3.js` adds zap + sub hit on beats 52, 53 and 54 and a deep whoosh on 54.6.
+- **Build:** `effectcraft-cli --gpu --empty script film-v3.jsx --save-as film-v3.ecproj`, then `mattes-v3.txt` (pop car + swap car), then `node render-v3.js <ecproj> iteration-2/throne-film-4k.mp4 <silent 1080p>` (renders only frames 600-699 at 4K, checks the seams against v2, splices, downscales with libplacebo, h264_vulkan QP 18, every frame checked), then `node mix-v3.js <silent> <out>`.

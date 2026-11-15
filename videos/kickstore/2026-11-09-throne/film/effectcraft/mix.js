@@ -1,4 +1,4 @@
-// Sound for the THRØNE film: the game's audio is gone, this is Max Brhon - Cyberpunk [NCS] from 39.313 s plus sound effects. Each effect's
+// Sound for the THRØNE film: the game's audio is gone, this is ANGELPLAYA - PSYCHOPATHIC [NCS] from 6.931 s plus sound effects. Each effect's
 // loudest moment is measured and placed on its beat. Final level -14 LUFS, as measured here, then copied onto the video.
 // usage: node mix.js <video.mp4> <out.mp4>
 const fs = require("fs");
@@ -8,24 +8,23 @@ const { execFileSync, spawnSync } = require("child_process");
 const [, , video, out] = process.argv;
 const DROP = path.resolve(__dirname, "../..").replace(/\\/g, "/");
 const SFX = `${DROP}/media/sfx`;
-const LEN = 60, START = 39.313, BEAT = 60 / 110, TARGET_LUFS = -14;
+const LEN = 60, START = 6.931, BEAT = 60 / 145, TARGET_LUFS = -14;
 const beat = (n) => n * BEAT;
 
 // [effect, beat, volume]
 const CUES = [
-  ["whoosh-deep", 4, 0.9], ["whoosh-airy", 6, 0.45], ["glitch", 8, 0.5], ["sub-impact-deep", 8, 0.45],
-  ["whoosh-fast", 12, 0.5], ["whoosh-fast", 14, 0.6], ["whoosh-deep", 16, 0.6], ["whoosh-fast", 18, 0.6],
-  ["whoosh-deep", 24, 0.9], ["sub-impact-massive", 24, 0.8], ["zap-short", 24, 0.45],
-  ["whoosh-fast", 30, 0.55], ["whoosh-fast", 36, 0.55], ["whoosh-deep", 40, 0.6], ["whoosh-fast", 46, 0.55],
-  ["whoosh-deep", 48, 0.7], ["powerdown", 48, 0.7],
-  ["lighton-neon", 52, 0.85], ["zap-short", 52, 0.4], ["lighton-fluorescent", 58, 0.85], ["spark-reverb", 58, 0.45],
-  ["glitch", 64, 0.3], ["zap-short", 65, 0.35], ["zap-short", 66, 0.45], ["zap-short", 67, 0.35], ["glitch", 68, 0.3], ["zap-short", 69, 0.45], ["glitch", 70, 0.3], ["zap-short", 71, 0.45],
-  ["whoosh-airy", 72, 0.6], ["glitch", 72, 0.35],
-  ["lighton-neon", 76, 0.85], ["zap-short", 76, 0.45],
-  ["glitch", 80, 0.3], ["zap-short", 81, 0.5], ["glitch", 82, 0.3], ["zap-short", 83, 0.5], ["whoosh-airy", 84, 0.5],
-  ["sub-impact-deep", 88, 0.5], ["whoosh-airy", 92, 0.5], ["sub-impact-deep", 96, 0.55],
+  ["whoosh-deep", 4, 0.9], ["whoosh-airy", 8, 0.5], ["glitch", 8, 0.5], ["sub-impact-deep", 8, 0.4],
+  ["whoosh-fast", 16, 0.6], ["whoosh-fast", 20, 0.65], ["whoosh-fast", 24, 0.6], ["sub-impact-deep", 24, 0.3], ["whoosh-deep", 28, 0.65],
+  ["powerdown", 31, 0.5], ["sub-impact-massive", 32, 0.8], ["whoosh-deep", 32, 0.6],
+  ["zap-short", 41, 0.35], ["zap-short", 43, 0.35], ["zap-short", 45, 0.4], ["zap-short", 46, 0.4], ["zap-short", 47, 0.45], ["zap-short", 47.5, 0.45], ["zap-short", 48, 0.5], ["zap-short", 48.5, 0.5],
+  ["katana-slash", 49, 0.8], ["sub-impact-massive", 49, 0.6],
+  ["whoosh-deep", 56, 0.6], ["sub-impact-deep", 56, 0.4], ["whoosh-fast", 60, 0.6], ["spark-reverb", 62, 0.45], ["whoosh-deep", 64, 0.8], ["sub-impact-deep", 64, 0.45], ["powerdown", 64.5, 0.4],
+  ["lighton-neon", 70, 0.85], ["zap-short", 70, 0.4], ["lighton-fluorescent", 77, 0.85], ["spark-reverb", 77, 0.4],
+  ["whoosh-fast", 84, 0.6], ["lighton-neon", 90, 0.85], ["zap-short", 90, 0.45], ["whoosh-airy", 96, 0.5],
+  ["whoosh-fast", 104, 0.6], ["whoosh-deep", 108, 0.75], ["sub-impact-deep", 112, 0.5], ["spark-reverb", 112, 0.35],
+  ["sub-impact-massive", 124, 0.55], ["sub-impact-deep", 126, 0.3],
 ];
-const RISER_END = beat(24);
+const RISER_END = beat(31);
 
 function peakTime(name) {
   const raw = execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-i", `${SFX}/${name}.wav`, "-ac", "1", "-ar", "4800", "-f", "s16le", "-"], { maxBuffer: 1 << 28 });
@@ -35,7 +34,7 @@ function peakTime(name) {
   return at / 4800;
 }
 
-const inputs = ["-i", `${DROP}/raw/music/cyberpunk.wav`];
+const inputs = ["-i", `${DROP}/raw/music/psychopathic.wav`];
 const parts = [`[0:a]atrim=${START}:${START + LEN},asetpts=N/SR/TB,afade=t=out:st=${LEN - 4}:d=4[m]`];
 const labels = ["[m]"];
 const peaks = {};
