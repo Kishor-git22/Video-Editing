@@ -1,0 +1,12 @@
+# VFX: custom
+
+Effects we built. Keep each one in its own folder with its files.
+
+| Name | Looks like | How to use | First used in | Source / licence |
+| --- | --- | --- | --- | --- |
+| `scan-light-reveal` | A glowing line sweeps across the frame and the shot behind it changes, as if the light switched the car's mode. | `lib.reveal(layer, f0, f1, horizontal, keepTo)` + `lib.scanLine(f0, f1, horizontal, color)` in `transitions/custom/effectcraft/transitions.jsx`. Only for clips from a locked camera aligned to a few px (bake offsets into the crop). Amber for lights, red for the red line. | THRØNE v2 light modes (beats 70-79) and red line (90-92) | own |
+| `split-divider` | A thin white divider glides across the car: one version to its left, the other to its right. | A white solid as an Alpha track matte, scaled from the left edge per frame, plus a 6 px white solid at the edge (`film4k.jsx` "Side by side", `splitX`). Same alignment rule as the scan. | THRØNE v2 beats 96-100 | own |
+| `light-surge` | The shot overexposes into anamorphic streaks and a white frame on the hit; the next shot comes back down from white. | Exposure 0 to 2.5 stops + Glow (Glow Dimensions 2 = Horizontal, threshold 88) + a softer round Glow, a 6-frame white solid to pure white on the hit; the next shot Exposure 2.5 to 0. Keep its bloom small (radius 160 turned traffic lights into blobs). | Geisha v7 reel 4 (`film-v7/effectcraft/reel4.jsx`) | own |
+| `neon-ring-trace` | A neon outline draws itself around the car or wheel. | Matte + Fill + Minimax (Maximum, Alpha) minus the matte as an Alpha Inverted track matte, two Glows (Colors = A & B), Radial Wipe to trace. For wheels a tracked shape ellipse beats a matte outline. | Geisha v7 reel 2 (`film-v7/effectcraft/reel2.jsx`) | own |
+| `impact-frames` | Anime-style inverted line frames flash on the hit. | Find Edges (Invert) + Brightness & Contrast, optional Tint red, for 1-3 frames. | Geisha v7 reel 2 | own |
+| `ink-spread` | Black ink with a noisy edge spreads across the frame and reveals the next shot. | Luma matte from a solid: Gradient Ramp (radial, End of Ramp growing) + Fractal Noise 45 % (Contrast 170, Scale 520) + light Turbulent Displace + Levels 0.485-0.515; a copy leading by 110 px paints an 80 % black edge; a white "finish" solid fades in over the last 6 frames or specks never clear. | Geisha v7 film (`film-v7/effectcraft/film7.jsx`) | own |

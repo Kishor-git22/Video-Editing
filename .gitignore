@@ -15,8 +15,28 @@ videos/**/assets/audio/
 *.mkv
 *.mov
 
+# Library media: licensed or large; catalogs record each file's source
+library/**/*.wav
+library/**/*.mp3
+library/**/*.ogg
+library/**/*.flac
+library/**/*.m4a
+library/**/*.mp4
+library/**/*.mov
+library/**/*.webm
+library/**/*.png
+library/**/*.jpg
+library/**/*.webp
+library/**/*.cube
+!library/**/previews/*.png
+!library/**/previews/*.jpg
+!library/**/previews/*.webp
+
 # Generated LUTs and grade candidates from media-use
 .media/
+
+# EffectCraft lock files (open-project markers)
+*.ecproj.lock
 
 # Secrets
 .env
