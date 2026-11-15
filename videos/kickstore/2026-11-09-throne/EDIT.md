@@ -85,3 +85,49 @@ User notes on v3: a loading icon at 0:04, the spoiler at 0:23, the wheel animati
 - **0:26 wheel portal, rebuilt like Geisha:** the whip lands on clip 03 (side-on, round front wheel) pushed in to 130 %, instead of clip 10's small oval wheel. The hub is tracked per frame (template match, `HUB`), the iris opens to the rim on beat 61.5 with the whole night car inside it at 26 %, holds until beat 63, then the camera dives through to it full-screen.
 - **0:45 logo, rebuilt like Geisha's plate loop:** the Glow Lights shot (clip 15) starts full-screen and sharp, then pulls back over 24 frames (even, exponential zoom, light blur only mid-pull) into the badge's THRØNE plaque: a pill matching it (247 x 73 px, on `PLATE_TRACK` plus its offset), where it plays until it clears on beat 112. Built flat in the film comp: EffectCraft draws a nested comp at its own size, so the shot was a 285 px copy blown up 31x (blocky), and collapse transformations did not help.
 - **Build:** `film-v4.jsx`, `mattes-v4.txt`, then `node render-v4.js <ecproj> iteration-2/throne-film-4k.mp4 <silent 1080p>` (re-renders frames 96-149, 600-799 and 1330-1419 at 4K, checks their unchanged ends against v2, splices, 1080p on the GPU, every frame checked), then `node mix-v3.js <silent> <out>` (the beats did not move).
+
+## Iteration 5: the wheel and the logo after the user's tutorials
+
+User notes on v4: the wheel at 0:25 and the logo at 0:45 were still not right. The user picked the two transition tutorials from their reference list over the Geisha versions: the rim-reveal (Ramocrafts, youtube.com/watch?v=raH_d5OBTc8) and the zoom through an object (Justin Odisho, youtube.com/watch?v=LCwlJjTRDxk).
+
+- **Wheel, beats 60-64 (rim-reveal):** clip 03's front wheel (side-on), split by a tracked circle on the rim into the car with a hole and the rim alone. On beat 60 the shot opens 15x deep in the hole, which shows the pop-out shot (clip 10) carrying on, and eases back out to 130 % by beat 61.5 (exponential scale). The rim, hidden until then, rolls in from off-frame right on beat 61, turning as it rolls (angle = distance / radius), with layer motion blur and a rotation blur, and seats on beat 62. Hold, then a hard cut on beat 64 to Animation Off (clip 13 at 0.8 s, the same clip time as v2, so every later frame matches it). Built flat; the v4 iris and dive are gone.
+- **Logo, beats 108-113.6 (zoom through the badge):** on the rear shot (clip 11) the badge is cut out along its real outline (lower plaque, a body, four bumps; tracked with `PLATE_TRACK` and scaled with it), and the next shot (clip 04 from 0.7 s, which ends at 3.0 s where o1 continues) shows through it at 20 %, its car in the window. From beat 111 the camera pushes into the badge (exponential to 30x, easeIn, radial blur) while the next shot grows to full frame, and it cuts on beat 113.6 into the same shot. The v4 pull-back is gone.
+- **Sound (`mix-v5.js`):** whoosh on the pull-back (60), rolling whoosh (61.5), a hit when the rim seats (62), the dive whoosh on 64 removed; whoosh into the badge push (113) and a hit on the cut (113.6) instead of the old clear on 112.
+- **Build:** `film-v5.jsx`, `mattes-v5.txt`, `node render-v5.js <ecproj> iteration-2/throne-film-4k.mp4 <silent 1080p>` (same ranges as v4), `node mix-v5.js <silent> <out>`.
+
+## Iteration 6: the logo push and a new end card
+
+User notes on v5: the logo zoom-through "not perfect"; the end card should be the best design at high quality; everything in 1 minute (the film stays 60.0 s).
+
+- **Logo (beats 108-113.6):** one continuous push from the cut, as in the tutorial (v5 held a tiny badge for 1.2 s, then rushed through): exponential zoom with easeIn 1.8 over the whole shot, the window feathered more as the camera closes in (3 + 1.2 x zoom px, the tutorial feathers its mask), the next shot at 15 % x zoom so its car is whole inside the window mid-push, and the radial blur ramped with the speed (to 30).
+- **End card (beat 126 to the end):** a split layout in the brand tokens (yellow #f5c518, red #d0102a, near-black): the THRØNE car at night (Glow Lights, softened, darkened, slow push) behind; on the left "THRØNE" in yellow, the KICK STORE wordmark (Inter Bold, light sweep twice), a yellow rule, a round subscribe placeholder (scales in: a ring drawn on with a trim path read as a loading spinner) and SUBSCRIBE; on the right WATCH NEXT with a red dot and two 1280 x 720 (4K) slots with yellow corner brackets for YouTube's end-screen elements; staggered eased arrivals; fade to black over the last half second. Drawn natively at 4K. Name as text: the real logo has not been supplied.
+- **Build:** `film-v6.jsx`, `mattes-v6.txt`, `node render-v6.js` (v5's ranges plus 1560-1799), `node mix-v5.js` (sound unchanged).
+
+## Iteration 7: no subscribe on the end card, 4K for YouTube
+
+User notes on v6: remove the subscribe placeholder from the end card; deliver the film in 4K, fit for YouTube.
+
+- **End card:** the subscribe ring and its label are gone; THRØNE, the KICK STORE wordmark (with its light sweep) and the yellow rule move down 150 px, centred on the two video slots.
+- **4K delivery (`render-v7.js`, `mix-v7.js`):** 3840 x 2160, 30 fps, H.264 High on the GPU (h264_vulkan) at QP 16, a closed 15-frame GOP (half the frame rate, YouTube's recommendation), BT.709 tags, faststart; AAC-LC 48 kHz stereo at 384 kbps, -14 LUFS. The changed ranges are rendered at 4K and spliced into the v2 4K master; every encoded frame is checked against its source.
+- **Output:** `renders/kickstore/2026-11-09-throne/iteration-7/throne-film-4k-youtube.mp4`.
+
+## Stills: showcase images, thumbnails, showcase reel
+
+The user's 5 in-game screenshots (1920 x 1080, `stills/raw/`, not in git), made with the three tools they asked for. Portable builds from the official GitHub releases, SHA-256 checked against each release's SHA256SUMS.txt and GitHub's digest, unpacked to `C:\Users\kisho\Tools\` (no installer, no MCP registration): LightCraft 0.21.1, PhotoCraft 0.23.1, FilmCraft 0.20.1.
+
+- **Showcase images (`stills/develop.js`, LightCraft):** the film's crop (x 62-1858, y 38-1048) removes the fps counter and "FiveM (Beta)" at the top and "29 mod packs loaded" at the bottom; the THRØNE grade (contrast, blacks, highlights, clarity/dehaze/texture, vibrance, yellow and red lifted in the mixer, cool shadows / warm highlights, vignette, light grain, classic luminance NR for the dithered reflections, sharpening) with a few per-shot tweaks; LightCraft's AI Denoise and AI lens blur are not used. One GPU upscale to 3840 x 2160 (libplacebo ewa_lanczossharp + sharpen.hook). Out: `showcase-0N-4k.png`, `showcase-0N-1080p.jpg`.
+- **Thumbnails (`stills/thumbnail.js`, PhotoCraft):** two variants built at 4K on the GPU: A, the red car at night (shot 05); B, the blue car from above (shot 04). The photo is pushed in and moved right (never past what the zoom covers), with dark gradients for the type, KICK STORE (Inter SemiBold, brand font; PhotoCraft has Inter only up to SemiBold) over a red bar, and THRØNE in brand yellow (Montserrat Black, OFL) with a shadow and a soft glow. Out: `thumbnail-a|b-1280x720.jpg` (YouTube's size, about 0.2-0.3 MB, limit 2 MB), `-1920x1080.jpg`, `-4k.png`.
+- **Showcase reel (`stills/reel.js`, FilmCraft + ffmpeg):** FilmCraft makes a 4K 30 fps sequence of the five stills, 62 frames (5 beats at 145 BPM) each, cross dissolves of 12 frames, a 100-107 % push per still (motion keyframes), and exports ProRes HQ; ffmpeg encodes it on the GPU (h264_vulkan QP 18, 15-frame GOP, BT.709, faststart) with the film's music, started so the drop lands on the first cut, -14 LUFS, AAC 384 kbps. FilmCraft is fed 8-bit copies: from the 16-bit PNGs it decoded some frames washed out. Out: `throne-showcase-reel-4k.mp4` (10.7 s).
+- All outputs in `renders/kickstore/2026-11-09-throne/stills/`.
+- **Final set (user's pick, `stills/cards.js`):** one thumbnail, variant A (red at night), and the other four stills as branded showcase cards in PhotoCraft (KICK STORE over a red bar, a yellow view label `01 — FRONT ¾`, `02 — REAR ¾`, `03 — PROFILE`, `04 — TOP VIEW`, a large THRØNE; each block in the photo's open corner, smaller on the close-up so it stays off the car). Out: `renders/kickstore/2026-11-09-throne/stills/final/` (`throne-thumbnail-1280x720.jpg` / `-1920x1080.jpg` / `-4k.png`, `throne-showcase-0N-4k.png` / `-1080p.jpg`).
+
+## Result
+
+Final film (v7), released as `kickstore/throne/v7`. Watch it on YouTube:
+
+[![THRØNE on YouTube](previews/throne-thumbnail-1280x720.jpg)](https://youtu.be/mwnskTW27Ps)
+
+| | |
+| --- | --- |
+| ![01 Front 3/4](previews/throne-showcase-01-1080p.jpg) | ![02 Rear 3/4](previews/throne-showcase-02-1080p.jpg) |
+| ![03 Profile](previews/throne-showcase-03-1080p.jpg) | ![04 Top view](previews/throne-showcase-04-1080p.jpg) |
