@@ -125,6 +125,8 @@ The user's 5 in-game screenshots (1920 x 1080, `stills/raw/`, not in git), made 
 
 Final film (v7), released as `kickstore/throne/v7`. Watch it on YouTube:
 
+![THRØNE preview](previews/throne-preview.gif)
+
 [![THRØNE on YouTube](previews/throne-thumbnail-1280x720.jpg)](https://youtu.be/mwnskTW27Ps)
 
 | | |
