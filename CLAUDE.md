@@ -42,5 +42,6 @@ This repo is the one exception to the global "only the user commits" rule. Claud
 - **One issue per job:** brand and product in the title; the brief and a checklist of the pipeline steps in the body. Labels `brand:<id>`, `type:video` / `type:tooling` / `type:fix`, `status:waiting-notes` while waiting on the user. Add it to the "Video Studio" project board and move it Backlog → Editing → Review → Done.
 - **Commits:** one per iteration or logical step (`throne: v3 - <note summary>`), pushed to the branch. Before staging, check `git status` and the diff: stage files by name, never footage, media, renders, `.env` or `*.ecproj.lock`.
 - **PR per branch:** a draft once there is work, body = `EDIT.md` summary, iteration table, `Closes #<issue>`; mark it ready when the user approves. The user merges.
-- **When a video is approved:** tag `<brand>/<slug>/v<N>` on the branch head and create a release with notes from `docs/ITERATIONS.md` and the 1080p share copy attached (4K masters stay on disk).
+- **When a video is approved:** push a tag `<brand>/<slug>/v<N>` on the branch head; the Release workflow drafts the release. Add notes from `docs/ITERATIONS.md`, attach the 1080p share copy (`gh release upload`; 4K masters stay on disk), then publish it.
+- **CI** (`.github/workflows/ci.yml`) must pass on every PR: media/size guard, Gitleaks, JS and PowerShell checks, `hyperframes check` on templates. Fix failures; never skip or weaken a check.
 - **Never:** merge into `master`, force-push, rebase, reset, delete branches, or change repo settings.
