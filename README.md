@@ -176,8 +176,8 @@ flowchart LR
 | Step | What happens |
 | --- | --- |
 | **Branch** | One per job, from `master`: `video/<brand>-<slug>`, `tooling/<name>`, `fix/<name>` |
-| **Issue** | One per job, labelled `brand:*` and `type:*`, on the project board (Backlog → Editing → Review → Done) |
-| **Pull request** | Draft with the edit summary and iteration table; CI must pass; you merge |
+| **Issue** | One per job, labelled `brand:*`, `type:*` and `area:*`, with a milestone, on the project board (Backlog → In progress → In review → Done) |
+| **Pull request** | Follows the PR template (`.github/pull_request_template.md`): what changed, before/after stills, security, checks run; CI must pass; you merge |
 | **CI** | Media and size guard, Gitleaks secret scan, JavaScript and PowerShell checks, `hyperframes check` on every template |
 | **Release** | A `<brand>/<slug>/v<N>` tag drafts a release; the render is attached from the editing PC and published |
 
