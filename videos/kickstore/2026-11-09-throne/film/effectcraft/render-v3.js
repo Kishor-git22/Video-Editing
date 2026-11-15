@@ -20,28 +20,31 @@ function frameCount(file) {
   return Number(execFileSync("ffprobe", ["-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", file], { encoding: "utf8" }).replace(/\D/g, ""));
 }
 
-fs.rmSync(WORK, { recursive: true, force: true });
 fs.mkdirSync(`${WORK}/f`, { recursive: true });
+const tgaCount = () => fs.readdirSync(`${WORK}/f`).filter((f) => f.endsWith(".tga")).length;
 
-// 1. The changed frames, as TGA.
-execFileSync(EC, ["--gpu", "--project", project, "render", "--comp", "Film", "--out", `${WORK}/f/f.tga`, "--format", "tga", "--quality", "best", "--audio", "off",
+// 1. The changed frames, as TGA (kept for a re-run; delete WORK after changing the project).
+if (tgaCount() !== TO - FROM) execFileSync(EC, ["--gpu", "--project", project, "render", "--comp", "Film", "--out", `${WORK}/f/f.tga`, "--format", "tga", "--quality", "best", "--audio", "off",
   "--start", (FROM / FPS).toFixed(6), "--end", ((TO - 0.5) / FPS).toFixed(6)], { cwd: path.dirname(path.resolve(project)), stdio: "inherit" });
 const names = fs.readdirSync(`${WORK}/f`).filter((f) => f.endsWith(".tga")).sort().slice(0, TO - FROM);
 if (names.length !== TO - FROM) throw new Error(`${names.length} frames rendered, wanted ${TO - FROM}`);
 const first = Number(names[0].match(/(\d+)\.tga$/)[1]);
-const tga = ["-framerate", String(FPS), "-start_number", String(first), "-i", "f/f_%05d.tga", "-frames:v", String(TO - FROM)];
+// No -frames:v here: after an input it would limit the output. The filters trim the sequence to TO - FROM frames.
+const tga = ["-framerate", String(FPS), "-start_number", String(first), "-i", "f/f_%05d.tga"];
+const N = TO - FROM;
 
 // 2. Seams: the first 8 and last 5 new frames are unchanged from v2, so they must match the master (proves alignment).
 ff(["-hwaccel", "cuda", "-i", master, ...tga, "-lavfi",
-  `[0:v]trim=start_frame=${FROM}:end_frame=${TO},setpts=N/(${FPS}*TB),format=yuv420p[m];[1:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setpts=N/(${FPS}*TB)[r];[m][r]psnr=stats_file=seam.log`, "-f", "null", "-"], WORK);
+  `[0:v]trim=start_frame=${FROM}:end_frame=${TO},setpts=N/(${FPS}*TB),format=yuv420p[m];[1:v]trim=end_frame=${N},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setpts=N/(${FPS}*TB)[r];[m][r]psnr=stats_file=seam.log`, "-f", "null", "-"], WORK);
 const seam = psnrValues(`${WORK}/seam.log`);
 const seamWorst = Math.min(...seam.slice(0, 8), ...seam.slice(-5));
 console.log(`seams vs v2: worst ${seamWorst.toFixed(1)} dB (frames ${FROM}-${FROM + 7}, ${TO - 5}-${TO - 1})`);
 if (seamWorst < SEAM_MIN_PSNR) throw new Error("the new frames do not line up with the v2 master");
 
 // 3. Splice and downscale to 1080p on the GPU.
-const chain = `[0:v]trim=end_frame=${FROM},setpts=PTS-STARTPTS,format=yuv420p[a];[1:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setpts=N/(${FPS}*TB)[b];` +
-  `[0:v]trim=start_frame=${TO},setpts=PTS-STARTPTS,format=yuv420p[c];[a][b][c]concat=n=3:v=1:a=0,hwupload,libplacebo=w=1920:h=1080:downscaler=ewa_lanczos:format=nv12`;
+const chain = `[0:v]split=2[m1][m2];[m1]trim=end_frame=${FROM},setpts=N/(${FPS}*TB),settb=1/${FPS},format=yuv420p[a];` +
+  `[1:v]trim=end_frame=${N},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setpts=N/(${FPS}*TB),settb=1/${FPS}[b];` +
+  `[m2]trim=start_frame=${TO},setpts=N/(${FPS}*TB),settb=1/${FPS},format=yuv420p[c];[a][b][c]concat=n=3:v=1:a=0,hwupload,libplacebo=w=1920:h=1080:downscaler=ewa_lanczos:format=nv12`;
 const vk = ["-init_hw_device", "vulkan=vk:0", "-filter_hw_device", "vk"];
 const tmp = `${WORK}/film-1080p.mp4`;
 for (let attempt = 1; attempt <= 5; attempt++) {
@@ -49,7 +52,7 @@ for (let attempt = 1; attempt <= 5; attempt++) {
     "-tune", "hq", "-usage", "record", "-content", "rendered", "-profile", "high", "-r", String(FPS), "-an", tmp], WORK);
   // 4. Every encoded frame against the same chain before encoding.
   ff([...vk, "-hwaccel", "cuda", "-i", tmp, "-hwaccel", "cuda", "-i", master, ...tga, "-filter_complex",
-    `${chain.replace(/\[0:v\]/g, "[1:v]").replace(/\[1:v\]scale/, "[2:v]scale")},hwdownload,format=nv12,format=yuv420p[r];[0:v]format=yuv420p[e];[e][r]psnr=stats_file=psnr.log:shortest=1`, "-f", "null", "-"], WORK);
+    `${chain.replace("[0:v]split", "[1:v]split").replace("[1:v]trim=end_frame", "[2:v]trim=end_frame")},hwdownload,format=nv12,format=yuv420p,setpts=N/(${FPS}*TB)[r];[0:v]setpts=N/(${FPS}*TB),format=yuv420p[e];[e][r]psnr=stats_file=psnr.log`, "-f", "null", "-"], WORK);
   const v = psnrValues(`${WORK}/psnr.log`);
   const worst = Math.min(...v);
   console.log(`encode attempt ${attempt}: ${v.length} frames, worst ${worst.toFixed(1)} dB`);
