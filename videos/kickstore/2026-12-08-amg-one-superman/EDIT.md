@@ -1,6 +1,6 @@
 # Edit: KICK STORE, Mercedes-AMG One Superman edition
 
-60 s, full width, 30 fps, 4K for YouTube + 1080p copy. Built in EffectCraft like THRØNE (`film/`). Brief: `brief.md`.
+58 s (v2; v1 was 60 s), full width, 30 fps, 4K for YouTube + 1080p copy. Built in EffectCraft like THRØNE (`film/`). Brief: `brief.md`.
 
 ## Footage
 
@@ -10,42 +10,60 @@ Crop on every clip (as THRØNE): x 62-1858, y 38-1048 removes the stats line and
 
 ## Clean ranges (G4)
 
-Found by `film/junk.js` (dark-box detection, 10 checks a second) and checked by eye; the detector's false alarms on dark frames and scene changes are noted. No shot is cut outside these.
+Measured at full size every 0.1 s at both ends of every clip (2026-12-09, after the v1 notes), **on the smoothed clips** (`media/clips4k`), not the raw captures: RIFE builds each in-between frame from the next real frame, so the NVIDIA panel ghosts in up to 0.9 s before it shows in the raw capture (found in the first v2 render: the panel at 0:18.9). `film/junk.js` (dark-box detection) missed the shot-06 panel and is not trusted on dark clips. `film-v2.jsx` holds these as `RANGE` and the build refuses any shot outside them. Nothing starts before 7.15 s unless measured clean earlier (the NVIDIA toast and green bar, as THRØNE).
 
 | Clip | Real fps | Clean (s) | What is outside it |
 | --- | --- | --- | --- |
-| shot-01 | 11.5 | 6.75-17.6 | toast and panel to 6.6; panel from 17.8 (13.6-15.7 flagged by the detector, checked clean) |
-| shot-02 | 10.2 | 0.35-15.9 | panel from 16.0 (10.9-11.3 and 13.8-14.1 flagged, checked clean) |
-| shot-03 | 12.7 | 0.25-9.0, cropped | editor menu from 9.2; control hints along the bottom all through |
-| shot-04 | 13.5 | 0.85-13.65 | toast to 0.7; panel from 13.8 |
-| shot-05 | 7.2 | 6.75-17.8 | timeline bar at 0, toast to 6.6; orbit 13-18 to be checked frame by frame |
-| shot-06 | 14.4 | 1.0-18.3 | toast 0.4-1.0 (0.5-8.0 and 10-13 flagged, checked clean) |
-| livery-1 | static | 2.15-9.55 | panel, toast, editor menu |
-| livery-2 | static | 6.65-14.45 | editor menu and timeline to 6.5 |
-| livery-3 | static | 6.65-14.25 | editor menu and timeline to 6.5 |
+| shot-01 | 11.5 | 7.15-16.95 | toast and green bar to 7.0; panel ghost from 17.0 (raw: 17.8) |
+| shot-02 | 10.2 | 7.15-14.8 | toast to 6.5; panel ghost from 14.9 (raw: 16.0) |
+| shot-03 | 12.7 | not used | Rockstar Editor camera guides all through |
+| shot-04 | 13.5 | 7.6-13.4 | toast to 7.0; panel ghost from 13.5 (raw: 13.8) |
+| shot-05 | 7.2 | 7.15-17.4 | timeline bar at 0, toast and green bar to 7.0; panel ghost from 17.5 |
+| shot-06 | 14.4 | 2.2-15.75 | green bar to 2.0; NVIDIA panel from 15.85 (shown in v1 at 0:50.2-0:52.4) |
+| livery-1 | static | 3.0-8.8 | toast and editor menu before; panel ghost from 8.9 |
+| livery-2 | static | 7.25-14.4 | editor menu and icons to 7.1 (shown in v1 at 0:41.6) |
+| livery-3 | static | 7.15-14.25 | editor menu and timeline to 7.0 |
 
 The three livery clips come from one locked camera with the car in the same spot (measured): they line up, so they compare without cut-outs.
 
-## Music (picked: 1)
+## Music (v2, picked: Strength of the Titans)
 
-Unknown Brain - Superhero (feat. Chris Linton) [NCS Release], `raw/music/1-superhero.wav`, credit in `renders/.../choices/music/CREDITS.txt`. 150 BPM: a beat is 0.39985 s = 12 frames at 30 fps; music beat k is at 0.147 + k x 0.39985 s.
+Kevin MacLeod - "Strength of the Titans", `raw/music/hero/strength-of-the-titans.mp3`, CC BY 4.0: no Content ID claim. The user turned down Unknown Brain - Superhero (v1) and asked for no-copyright music without claims or region blocks. Credit for the YouTube description:
 
-The film starts at music 64.123 s (beat 160), so film beat b = music beat b + 160, at frame 12 x b.
+> "Strength of the Titans" Kevin MacLeod (incompetech.com)
+> Licensed under Creative Commons: By Attribution 4.0 License
+> http://creativecommons.org/licenses/by/4.0/
 
-| Film beats | Film time | Music | Section |
-| --- | --- | --- | --- |
-| 0-36 | 0:00-0:14.4 | 64.1-78.5 | build |
-| 36-40 | 0:14.4-0:16.0 | 78.5-80.1 | pre-drop hit |
-| 40-100 | 0:16.0-0:40.0 | 80.1-104.1 | drop |
-| 100-116 | 0:40.0-0:46.4 | 104.1-110.5 | break (quiet from 106) |
-| 116-131 | 0:46.4-0:52.4 | 110.5-116.5 | back in |
-| 131-150 | 0:52.4-1:00 | 116.5-124.1 | end card, music fades over the last 4 s |
+Orchestral, 116 BPM (beat 0.5174 s, eighth-note pulse 0.2587 s). Played from 0 s; film time = music time. Loud from about 1 s, strongest hits (s): 0.31 0.95 1.31 1.80 6.64 27.91 29.20 32.37 36.35 38.44 40.09 41.33 41.98 42.39 43.37 43.63 45.24 45.61 47.13 54.54 55.27 55.55. Decays 55-58 s, silent at 59 s: the film is 58.0 s with a 2 s fade.
 
 ## Transitions (picked: 1, 5, 8, 10, 24, 28)
 
 Recipes from `library/transitions/custom` (all "approved"); 24 is the rim reveal built from the user's tutorial (Ramocrafts, youtube.com/watch?v=raH_d5OBTc8), as THRØNE v5; 28 is new for this film.
 
-## Shot list
+## Shot list (v2)
+
+The user's v1 notes: each shot plays its move fully; trim the junk at both ends of every clip; under 60 s is fine. Every cut sits on one of the track's hits. Speeds stay between 0.74x and 1x except the beat surges.
+
+| Film (s) | Shot | Clip (s) | Transition / move |
+| --- | --- | --- | --- |
+| 0-6.64 | The stars lighting up in the dark; MERCEDES-AMG ONE fades in | shot-06 2.2-8.84 | slow push to 106 % |
+| 6.64-12.82 | The rear wing rising, the whole move; SUPERMAN EDITION on the hit | shot-04 7.6-13.37 (0.87x) | 10 kick on 6.64 |
+| 12.82-18.9 | Along the open doors, the whole camera move | shot-02 8.5-14.75 | 5 slide-in on 12.82, surge into the cut |
+| 18.9-27.91 | Day orbit, the whole move | shot-01 7.15-14.1 (0.74x) | 1 speed-ramp match cut |
+| 27.91-32.37 | Night-street orbit, the climax | shot-05 12.0-16.0 | 8 speed ramps on the beat, 10 kicks on 27.91 and 29.2 |
+| 32.37-36.35 | Rim reveal: opens deep in the empty rim (shot-05 carries on inside), pulls back, the rim rolls in and seats | shot-01 14.0-16.9 (0.73x) | 24 rim reveal (tutorial, youtube.com/watch?v=raH_d5OBTc8) |
+| 36.35-38.44 | LIVERY 1 - CHROME STARS | livery-1 3.0-5.1 | hard cut, label |
+| 38.44-40.09 | LIVERY 2 - SUPERMAN GOLD | livery-2 7.3-8.95 | hard cut on the hit (same framing) |
+| 40.09-41.33 | LIVERY 3 - RED-BLUE FADE | livery-3 7.3-8.55 | hard cut on the hit |
+| 41.33-47.13 | All three side by side, labelled | livery-1/2/3 from 4.35 / 8.95 / 8.55 (0.7x) | 28 three-way split: panels arrive on 41.33, 41.98, 43.37 and run on under the next slide-in |
+| 47.13-52.0 | Last dark orbit | shot-06 10.85-15.62 | 5 slide-in on 47.13, 10 kick on 49.2 |
+| 52.0-58.0 | End card | shot-06 under it | as THRØNE v7: generic, no handle, no subscribe; AMG ONE · SUPERMAN EDITION over KICK STORE |
+
+v2 is rendered at 1080p for review (the user: no 4K until it is approved); the 4K master follows approval.
+
+## v1 shot list (superseded)
+
+v1 used Unknown Brain - Superhero; the user turned it down. Kept for the record.
 
 | Beats | Shot | Clip (s) | Transition / move |
 | --- | --- | --- | --- |
@@ -73,4 +91,4 @@ Changed while building (2026-12-08): beats 48-56 and 64-72 swapped, so the rim r
 
 ## Render plan (GTX 1050 Ti, 4 GB)
 
-`prep.js` crops and upscales each smoothed clip once to 3840 x 2160 (libplacebo, GPU), all-intra h264_vulkan. The film is built and rendered at 4K in 240-frame chunks, one worker (the card has 4 GB), every frame checked, then the mix and a 1080p copy on the GPU. A first chunk is timed before the full render and the finish time reported.
+`prep.js` crops and upscales each smoothed clip once to 3840 x 2160 (libplacebo, GPU), all-intra h264_vulkan. The film is built and rendered at 4K in 120-frame chunks, one worker (the card has 4 GB), every frame checked, then the mix and a 1080p copy on the GPU. A first chunk is timed before the full render and the finish time reported.

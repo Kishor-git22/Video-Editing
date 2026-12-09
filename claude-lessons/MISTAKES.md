@@ -7,7 +7,7 @@ Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Gei
 | M1 | Visible glitches in effects and mattes | Geisha, Whey Doctor, THRØNE |
 | M2 | A hero transition "not perfect" or "like a bug", round after round | Geisha, THRØNE |
 | M3 | Reusing an idea that already failed | Geisha → THRØNE |
-| M4 | Capture junk left in the video | Geisha, THRØNE |
+| M4 | Capture junk left in the video | Geisha, THRØNE, AMG One |
 | M5 | Picture quality lost by my own processing | Geisha, Whey Doctor, THRØNE |
 | M6 | Edit not locked to the music | Geisha, Whey Doctor |
 | M7 | Over-graded, or copying someone else's colours | Geisha, Whey Doctor |
@@ -67,6 +67,7 @@ Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Gei
 **What the user saw:**
 - THRØNE v1: "there is loading and screen stuck at 0:05 and 0:06 and 0:22 to 0:24".
 - THRØNE v3: "0:04 you can see a loading in the centre of the screen".
+- AMG One v1 (asked by the user): an NVIDIA green bar at 0:12.8, editor icons at 0:41.6 and the NVIDIA panel at 0:50.2-0:52.4. The dark-box detector had missed the panel, and THRØNE's 7.15 s start was not applied to every clip.
 - Geisha v7: the first pass used source ranges that held the source's own baked-in effects (letterbox, flash, ink, picture-in-picture).
 
 **Root cause:** clips were cut from contact sheets without scanning each clip for frozen frames, loading spinners, recording toasts and baked-in edits. NVIDIA captures hitch near the end and sit still at the start, and the game shows a spinner while streaming.
@@ -74,6 +75,8 @@ Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Gei
 **Fix:**
 - Before the beat table, every clip gets a **clean range**: freeze and black detection (`freezedetect`, `blackdetect`), and a full-size look at its first and last two seconds for spinners, toasts and overlays.
 - The clean ranges are written to `EDIT.md`, and the build refuses any shot outside them (as THRØNE v4 did).
+- Both ends of every clip are measured **by eye at full size every 0.1 s**; a detector only suggests where to look. On NVIDIA captures nothing starts before 7.15 s unless measured clean earlier.
+- Measure on the **file the film plays** (after smoothing, interpolation or upscaling), not the raw capture: frame interpolation ghosts an overlay in before it appears (AMG One v2: 0.9 s early).
 
 **Enforced in:** `GATE.md` G4; `docs/PIPELINE.md` step 3.
 

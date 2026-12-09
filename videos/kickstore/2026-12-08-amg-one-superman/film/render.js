@@ -1,14 +1,16 @@
 // AMG One Superman: renders the 4K film in 120-frame chunks, one worker (GTX 1050 Ti, 4 GB; F: nearly full): EffectCraft writes TGA, h264_vulkan encodes, every frame is checked,
 // the TGA is deleted, and finished chunks are skipped on a re-run. All encoding is on the GPU.
-// usage: node render4k.js <project.ecproj> <comp> <out.mp4> [workers]
+// usage: node render.js <project.ecproj> <comp> <out.mp4> [workers] [frames] [full|half]
+//   frames: 1800 for v1, 1740 for v2; half renders the comp at 1920 x 1080 (v2 on: the user asked for no 4K render)
 const fs = require("fs");
 const path = require("path");
 const { execFile, execFileSync } = require("child_process");
 
-const [, , project, comp, out, workersArg] = process.argv;
+const [, , project, comp, out, workersArg, framesArg, resArg = "full"] = process.argv;
+if (!["full", "half"].includes(resArg)) throw new Error(`resolution must be full or half, not ${resArg}`);
 const EC = "C:/Program Files/ArtCraft/EffectCraft/effectcraft-cli.exe";
-const WORK = "F:/claude-render/amg/render4k";
-const END = 1800, CHUNK = 120, FPS = 30, QP = "16", MIN_PSNR = 38, WORKERS = Number(workersArg || 1);
+const WORK = resArg === "half" ? "F:/claude-render/amg/render1080" : "F:/claude-render/amg/render4k";
+const END = Number(framesArg || 1800), CHUNK = 120, FPS = 30, QP = "16", MIN_PSNR = 38, WORKERS = Number(workersArg || 1);
 const BT709 = "h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0";
 
 function exec(cmd, args, opts) {
@@ -32,7 +34,7 @@ async function chunk(i) {
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   const t0 = Date.now();
-  await exec(EC, ["--gpu", "--project", project, "render", "--comp", comp, "--out", `${dir}/f.tga`, "--format", "tga", "--quality", "best", "--audio", "off", "--start", (start / FPS).toFixed(6), "--end", ((end - 0.5) / FPS).toFixed(6)], { cwd: path.dirname(path.resolve(project)) });
+  await exec(EC, ["--gpu", "--project", project, "render", "--comp", comp, "--out", `${dir}/f.tga`, "--format", "tga", "--quality", "best", "--resolution", resArg, "--audio", "off", "--start", (start / FPS).toFixed(6), "--end", ((end - 0.5) / FPS).toFixed(6)], { cwd: path.dirname(path.resolve(project)) });
   // --start and --end are seconds; keep exactly the chunk's frames.
   const names = fs.readdirSync(dir).filter((f) => f.endsWith(".tga")).sort().slice(0, want);
   if (names.length !== want) throw new Error(`chunk ${i}: ${names.length} frames, wanted ${want}`);
