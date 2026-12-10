@@ -41,6 +41,8 @@ See `library/README.md` "Status". From the user's notes on Geisha and THRØNE:
 
 The accepted rim reveal and zoom-through live in `videos/kickstore/2026-11-09-throne/film/effectcraft/film-v5.jsx` and `film-v6.jsx`; add them here as recipes when they are next reused.
 
+Rim reveal, AMG One v3 note (2026-12-10): with a circle for the hole it "does not align with the wheel's outer part", and its layers left "an outer ring above the wheel" after the seat. The working form (AMG One v4, `videos/kickstore/2026-12-08-amg-one-superman/film/film-v4.jsx` and `measure-rim.js`): the hole and the rolling rim are the rim's real ellipse, fitted on every frame of the clip in use (outermost rim-lip edge, drawn over the frames to check), on the smooth hub track; two frames after the seat a clean copy of the shot takes over. Status: not perfect until the user approves v4.
+
 ### Rules that came with them
 
 - Start each incoming move one frame before the cut, or its first frame is sharp and the mirror seams show.

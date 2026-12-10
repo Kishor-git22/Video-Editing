@@ -11,7 +11,7 @@ The numbers (15 %, 115 %) are starting values; change them here when the user's 
   - Both ends found **by eye at full size every 0.1 s**, never only by a detector (AMG One v1).
   - NVIDIA captures: no clip starts before 7.15 s unless measured clean earlier at full size.
   - Measured on the processed clip the film plays (smoothed, interpolated, upscaled), never only on the raw capture.
-- [ ] **G3 Library status** read for every recipe planned: approved ones used as is; "not perfect" ones only with a fix from a named reference; rejected ones not offered.
+- [ ] **G3 Library status** read for every recipe planned: approved ones used as is; "not perfect" ones only with a fix from a named reference; rejected ones not offered. A recipe's measurements (tracks, sizes, shapes) are measured again on the exact clip in use and drawn over its frames, never carried over from another clip or trim.
 - [ ] **G8 Transitions picked by the user** from the numbered preview menu (`library/transitions/custom/menu/` plus new candidates), not chosen by Claude. No whole-frame zoom, whip or flash as a transition's main idea.
 - [ ] **G7 Grade approved on stills:** one graded still per scene, built from the footage's own colours with takes balanced first, approved before the whole video is graded.
 - [ ] **G6 Beat map** in `EDIT.md`: the track's sections, drops and fills; every cut **and** every camera move's surge or landing on the grid; cut density per section.

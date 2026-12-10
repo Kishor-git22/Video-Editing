@@ -55,10 +55,11 @@ Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Gei
 **What the user saw:**
 - The world swap failed three ways in Geisha (two cars, reconstructed plates, lighting swap).
 - The wheel portal and the plate loop were only "not perfect" in Geisha, were reused in THRØNE, and failed again at 0:26 and 0:45.
+- AMG One v3: the rim reveal, accepted in THRØNE, "is not perfect: the clip in the wheel does not align with the wheel's outer part" (0:20), and left "an outer ring above the wheel" (0:22).
 
-**Root cause:** across videos there was no record of which recipes were approved and which were only "not perfect", so a half-accepted recipe looked like a finished one.
+**Root cause:** across videos there was no record of which recipes were approved and which were only "not perfect", so a half-accepted recipe looked like a finished one. And an approved recipe was treated as approved data: AMG v3 re-timed the rim's hub track and a hand-picked 340 px circle to a new clip without measuring that clip, where the rim is a tilted ellipse.
 
-**Fix:** every recipe in `library/` has a status: **approved** (used as is), **not perfect** (needs a fix plan from a reference before reuse) or **rejected** (only if the user asks again). Planning reads the status, not just the name.
+**Fix:** every recipe in `library/` has a status: **approved** (used as is), **not perfect** (needs a fix plan from a reference before reuse) or **rejected** (only if the user asks again). Planning reads the status, not just the name. An approved recipe's **method** carries over, never its **measurements**: tracks, sizes and shapes are measured again on the exact file whenever the clip, its trim or its crop changes, and drawn over the frames before use. A recipe's layers end when its move ends (hand over to the plain shot).
 
 **Enforced in:** `GATE.md` G3; `library/README.md` "Status".
 

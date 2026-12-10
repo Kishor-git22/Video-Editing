@@ -58,6 +58,14 @@ Orchestral, 116 BPM (beat 0.5174 s, eighth-note pulse 0.2587 s). Played from 0 s
 
 Recipes from `library/transitions/custom` (all "approved"); 24 is the rim reveal built from the user's tutorial (Ramocrafts, youtube.com/watch?v=raH_d5OBTc8), as THRØNE v5; 28 is new for this film.
 
+## v4: the user's three v3 notes
+
+1. **0:20, the wheel hole did not align with the wheel's outer part.** Root cause: the hole and the rolling rim were a 340 px circle, but at this angle the rim is an ellipse (about 396 x 326 px, tilted about -30 degrees, easing to -3) that changes as the camera moves; and v3 carried the rim measurements over from the old long capture. `film/measure-rim.js` now fits the rim's outer lip on every frame of the clip in use (180 rays from the hub, the outermost bright-to-dark step, least-squares ellipse, smoothed over 11 frames), checked by drawing the ellipse over the frames. The hub track stays (it matches the fitted centres to about 1 px on average; the fits jitter by about 6 px).
+2. **0:22, an outer ring above the wheel.** Root cause: after the seat the hole matte and the motion-blurred rim layer stayed on until the cut, and their soft edges left a dark ring. Now, two frames after the seat, a clean copy of the shot on the same camera takes over: no hole, no rim layer.
+3. **Liveries in parallel.** The three liveries are side by side from the first livery hit: panel 1 arrives on 36.35, 2 on 38.44, 3 on 40.09, then all three hold together to the end card (0.31x, a locked camera), with a 2.5 % kick on 41.33, 43.37 and 45.24. Sound: the panel whooshes moved to the arrivals, soft zaps on the kicks.
+
+Everything else is v3. Gate before the render: the rim moment rendered frame by frame and checked at full size (hole edge on the tyre's inner edge, no ring after the seat), the livery split checked with two and three panels.
+
 ## Shot list (v3, the user's trims)
 
 40.6 s at 30 fps, rendered 1920 x 1080 (`film/film-v3.jsx`, `film/mix-v3.js`). v2's edit, music and transitions on the user's hand-trimmed clips (about 32 s of footage). The music starts 24 beats in (12.495 s, a bar line): the build is shorter and every later hit is unchanged. Times are music seconds; film time = music - 12.495.
