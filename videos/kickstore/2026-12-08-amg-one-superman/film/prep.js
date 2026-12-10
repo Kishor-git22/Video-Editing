@@ -14,10 +14,12 @@ const HOOK_DIR = path.resolve(DROP, "../2026-11-09-throne/film/effectcraft"); //
 const MIN_PSNR = 38;
 const FULL = [62, 38, 1796, 1010];      // the stats line, "29 mod packs loaded"
 const LOW = [118, 38, 1684, 947];       // shot 03: also the editor's control hints along the bottom (16:9, ~107 % of FULL)
+// v3: the user's hand trims (EDIT.md, "Source clips"): every frame is clean, so each clip is kept whole. shot-03 no
+// longer shows the editor's hints, so it takes the normal crop (LOW is kept for the v1-v2 captures).
 const CLIPS = {
-  "shot-01": [6.75, 17.6, FULL], "shot-02": [0.35, 15.9, FULL], "shot-03": [0.25, 9.0, LOW], "shot-04": [0.85, 13.65, FULL],
-  "shot-05": [6.75, 17.8, FULL], "shot-06": [1.0, 18.3, FULL],
-  "livery-1": [2.15, 9.55, FULL], "livery-2": [6.65, 14.45, FULL], "livery-3": [6.65, 14.25, FULL],
+  "shot-01": [0, 3.67, FULL], "shot-02": [0, 4.70, FULL], "shot-03": [0, 2.67, FULL], "shot-04": [0, 3.43, FULL],
+  "shot-05": [0, 3.42, FULL], "shot-06": [0, 2.70, FULL],
+  "livery-1": [0, 4.42, FULL], "livery-2": [0, 3.73, FULL], "livery-3": [0, 3.42, FULL],
 };
 module.exports = { CLIPS };
 

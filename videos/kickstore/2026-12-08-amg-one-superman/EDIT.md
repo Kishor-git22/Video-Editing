@@ -58,6 +58,26 @@ Orchestral, 116 BPM (beat 0.5174 s, eighth-note pulse 0.2587 s). Played from 0 s
 
 Recipes from `library/transitions/custom` (all "approved"); 24 is the rim reveal built from the user's tutorial (Ramocrafts, youtube.com/watch?v=raH_d5OBTc8), as THRØNE v5; 28 is new for this film.
 
+## Shot list (v3, the user's trims)
+
+40.6 s at 30 fps, rendered 1920 x 1080 (`film/film-v3.jsx`, `film/mix-v3.js`). v2's edit, music and transitions on the user's hand-trimmed clips (about 32 s of footage). The music starts 24 beats in (12.495 s, a bar line): the build is shorter and every later hit is unchanged. Times are music seconds; film time = music - 12.495.
+
+| Music s | Film s | Hero | Clip (original-capture s) | Transition / move |
+| --- | --- | --- | --- | --- |
+| 12.50-16.63 | 0-4.13 | The car in the dark, its stars lit; MERCEDES-AMG ONE | shot-06 8.99-11.68 (0.65x) | slow push to 106 % |
+| 16.63-20.77 | 4.13-8.27 | The rear wing rising, the whole move; SUPERMAN EDITION on the bar | shot-04 8.98-12.36 (0.74x) | 10 kick |
+| 20.77-24.91 | 8.27-12.43 | Along the open doors | shot-02 8.74-13.07 | 5 slide-in, surge into the cut |
+| 24.91-27.91 | 12.43-15.40 | Front close-up (shot-03, usable now) | shot-03 11.13-13.6 (0.74x) | 1 speed-ramp match cut |
+| 27.91-32.37 | 15.40-19.87 | Night-street climax | shot-05 12.88-15.2 (0.3-0.95x on the beat) | 8 speed ramps, 10 kicks on 27.91, 29.2 |
+| 32.37-36.35 | 19.87-23.87 | Rim reveal (shot-05 carries on inside) | shot-01 14.0-16.28 (0.57x) | 24 rim reveal |
+| 36.35-41.33 | 23.87-28.83 | LIVERY 1 / 2 / 3 | livery-1..3 from the trim start | hard cuts on the hits |
+| 41.33-47.13 | 28.83-34.63 | All three side by side | livery-1..3 (0.54x) | 28 three-way split |
+| 47.13-53.13 | 34.63-40.63 | End card | shot-06 under it | as v2: generic, no handle, no subscribe |
+
+Changes from v2: footage = the user's trims; the music starts at 12.495 s; shot-03 replaces the day orbit before the climax; the last dark orbit is dropped (its footage is not in the trim). Slower than v2 where the trims are short: the climax ramps (0.3-0.95x, v2 0.55-1.6x), the rim (0.57x, v2 0.73x), the split (0.54x, v2 0.7x).
+
+Gate (claude-lessons/GATE.md), v3: G1 every transition seen frame by frame, the rim roll and end card at full size; G4 trims clean (freeze/black none, ends checked); G6 the six hard cuts at their planned frames (scdet: 4.13, 12.43, 15.40, 23.87, 28.83, 34.63 s); G10 GPU render (EffectCraft --gpu, h264_vulkan, every chunk PSNR >= 45.2 dB); qc.ps1 0 errors 0 warnings, -14 LUFS. G5 not measured by number (blurdetect returned nan); same crop, single upscale and no extra zoom as v2. Seen at full size: the rim reveal's spinning rim reads as a small blurred ball while it rolls in from the right (also in v2; the recipe as THRØNE v5).
+
 ## Shot list (v2)
 
 The user's v1 notes: each shot plays its move fully; trim the junk at both ends of every clip; under 60 s is fine. Every cut sits on one of the track's hits. Speeds stay between 0.74x and 1x except the beat surges.
