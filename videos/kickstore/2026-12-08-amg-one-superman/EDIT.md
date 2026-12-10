@@ -8,7 +8,25 @@ Nine NVIDIA captures (1080p, 60 fps files, game at 6-18 real fps). Every clip is
 
 Crop on every clip (as THRØNE): x 62-1858, y 38-1048 removes the stats line and "29 mod packs loaded". Shot 03 also needs y up to 990 (the editor's control hints run along its bottom): a 109 % punch-in, under the 115 % limit.
 
-## Clean ranges (G4)
+## Source clips: the user's trims (2026-12-10)
+
+The user trimmed all nine captures by hand (`Videos\NVIDIA\Desktop\* (2).mp4`) and they replace the long captures in `raw/` under the same names; the long ones are kept in `raw-untrimmed/` (not in git). Each was smoothed again with `film/smooth.js` to `media/smooth/` on the RTX 3060 Ti. Every frame of every trimmed clip is usable: `freezedetect` and `blackdetect` find nothing, and the first and last frames at full size show no toast, editor menu, panel or panel ghost.
+
+| Clip | Raw trim (was) | Real fps | Smoothed | Clean (s) | Notes |
+| --- | --- | --- | --- | --- | --- |
+| shot-01 | 3.67 s (19.33) | 20.8 | 220 frames | 0-3.67 | day orbit |
+| shot-02 | 4.74 s (17.30) | 14.5 | 282 | 0-4.70 | doors open |
+| shot-03 | 2.67 s (16.73) | 17.7 | 160 | 0-2.67 | front close-up; **no editor guides now**: usable with the normal crop |
+| shot-04 | 3.48 s (14.95) | 20.5 | 206 | 0-3.43 | rear wing rising |
+| shot-05 | 3.48 s (19.12) | 12.3 | 205 | 0-3.42 | night street; a small white light flare left of the car at the end (in game) |
+| shot-06 | 2.73 s (18.30) | 20.4 | 162 | 0-2.70 | dark, stars lit; another car enters the left edge at the end |
+| livery-1 | 4.46 s (10.83) | 12.9 | 265 | 0-4.42 | chrome stars, locked camera |
+| livery-2 | 3.80 s (15.48) | 15.6 | 224 | 0-3.73 | Superman gold, locked camera |
+| livery-3 | 3.43 s (15.78) | 15.8 | 205 | 0-3.42 | red-blue fade, locked camera; saved at 59.94 fps, evened to 60 by smoothing |
+
+About 32 s of footage in all (v2 used about 52 s before the end card). The times in `film/prep.js` (`CLIPS`), `film-v2.jsx` (`RANGE`) and `film/measure.js` (the rim hub track) are seconds into the **old** long captures and must be re-timed before the next build; `media/clips4k/` still holds the old clips until then. The user gives the trimming notes and what this video needs in the next chat.
+
+## Clean ranges of the long captures (G4, v1-v2; superseded above)
 
 Measured at full size every 0.1 s at both ends of every clip (2026-12-09, after the v1 notes), **on the smoothed clips** (`media/clips4k`), not the raw captures: RIFE builds each in-between frame from the next real frame, so the NVIDIA panel ghosts in up to 0.9 s before it shows in the raw capture (found in the first v2 render: the panel at 0:18.9). `film/junk.js` (dark-box detection) missed the shot-06 panel and is not trusted on dark clips. `film-v2.jsx` holds these as `RANGE` and the build refuses any shot outside them. Nothing starts before 7.15 s unless measured clean earlier (the NVIDIA toast and green bar, as THRØNE).
 
