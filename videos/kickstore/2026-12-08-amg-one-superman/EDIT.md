@@ -75,8 +75,13 @@ Recipes from `library/transitions/custom` (all "approved"); 24 is the rim reveal
 Promise: "The Mercedes-AMG One in a Superman livery, shown in 4K for FiveM." Concept A picked by the user: SUPERMAN behind the car.
 
 - **Thumbnail** (`renders/.../thumbnail.png`, 1280x720, 1.3 MB): the night-street hero frame (shot-05, 0.983 s, sharpest of its window by blurdetect), white Inter Black SUPERMAN with the wing and roof bar in front (SAM 2 cut-out prompted on that frame, `film/stills-matte.txt`), yellow EDITION on the empty road clear of the star livery. Both plates carry the film's s5 grade (`film/stills.jsx`), so the template's CSS grade is off. No logo (KICK_STORE logo is still a placeholder). Checks: qc.ps1 pass; legible at 168x94 and 320x180 on dark and light; greyscale and deuteranopia separate by value; timestamp corner clear. Feed test against real competitors: not done.
-- **Showcase stills** (`renders/.../stills/`, 1920x1080 JPG), the story set: 1 hero (shot-05 0.983 s), 2 doors open (shot-02 1.35 s), 3 glow stars (shot-06 0.667 s, ungraded as in the film), 4 rear wing raised (shot-04 2.933 s); sharpest frame of each window, film grades, no overlays; checked at 100 %.
+- **Showcase stills** (`renders/.../stills/`, 1920x1080 JPG), the story set: 1 profile (shot-05 1.933 s; replaced the hero frame, which the thumbnail already uses, at the user's request), 2 doors open (shot-02 1.35 s), 3 glow stars (shot-06 0.667 s, ungraded as in the film), 4 rear wing raised (shot-04 2.933 s); sharpest frame of each window, film grades, no overlays; checked at 100 %.
+- **Branded cards** (`renders/.../stills/final/`, 4K PNG and 1080p JPG, `stills/cards.js`), in the THRØNE release style at the user's request: KICK STORE on a red bar, a yellow label, SUPERMAN in Montserrat Black; 01 PROFILE, 02 FRONT ¾, 03 STAR LIGHTS, 04 REAR ¾. Title sizes cut on 02 and 04 so the word clears the door glass and the wing.
 - Rendered with hyperframes 0.10.39: the drop's pinned 0.9.12 cannot start Chrome here (ICU data error); the pin is unchanged pending the user's approval.
+
+## v12: YouTube end screen (the user's v11 note, 2026-12-13)
+
+The end screen elements in YouTube Studio did not sit on the drawn frames, and the end card was too short. Now 33.6 s with a 6 s end card (40.09 s on): the two WATCH NEXT frames are exactly YouTube's video-element size and place, measured on the user's Studio screenshot (624x351 at 1080p, right column x 1194-1818, y 137-489 and 562-914), so the elements snap onto them; WATCH NEXT sits above the top frame; two light sweeps. Everything before 0:27.6 is v11 (chunks 0-5 reused). In Studio, drag the two video elements onto the bracketed frames.
 
 ## v11: five-pillar fixes and atlas picks (the user's v10 notes, 2026-12-12)
 

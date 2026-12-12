@@ -9,7 +9,9 @@ var STILLS = [
   ["still 1 hero", "shot-05.mp4", 0.983, G.s5],
   ["still 2 doors", "shot-02.mp4", 1.35, G.s3],
   ["still 3 stars", "shot-06.mp4", 0.667, null],
-  ["still 4 wing", "shot-04.mp4", 2.933, G.s2]
+  ["still 4 wing", "shot-04.mp4", 2.933, G.s2],
+  // 2026-12-13, the user: a card picture other than the hero (the thumbnail's frame); the night side profile.
+  ["still 5 profile", "shot-05.mp4", 1.933, G.s5]
 ];
 // The film's "car shot-05" matte was prompted at frame 100 and chipped the wheels by frame 59, so the hero frame gets its
 // own matte comp, prompted on that frame (stills-matte.txt).

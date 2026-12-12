@@ -12,7 +12,7 @@ Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Gei
 | M6 | Edit not locked to the music | Geisha, Whey Doctor |
 | M7 | Over-graded, or copying someone else's colours | Geisha, Whey Doctor |
 | M8 | Stock-looking or too few transitions, picked for the user | Geisha, THRØNE, AMG One |
-| M9 | Delivery format missed | Geisha, THRØNE |
+| M9 | Delivery format missed | Geisha, THRØNE, AMG One |
 | M10 | Waiting, CPU instead of GPU, "no sound" | Geisha, Whey Doctor, THRØNE |
 
 ---
