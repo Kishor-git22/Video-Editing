@@ -1,6 +1,18 @@
 # Edit: KICK STORE, Mercedes-AMG One Superman edition
 
-58 s (v2; v1 was 60 s), full width, 30 fps, 4K for YouTube + 1080p copy. Built in EffectCraft like THRØNE (`film/`). Brief: `brief.md`.
+31.5 s (v11; v10 33.6 s, v2 58 s, v1 60 s), full width, 30 fps, 4K for YouTube + 1080p copy. Built in EffectCraft like THRØNE (`film/`). Brief: `brief.md`.
+
+## Five-pillar review (2026-12-12, run on v10; approved choices)
+
+Report and preview: `renders/kickstore/2026-12-08-amg-one-superman/iteration-0/preview/` (private page). The user said "yes do all 5":
+
+- **Colour:** the light balance on every scene except the night stars shot and the end card: luma levels moved halfway to 28/205 (contrast at most 1.25), saturation x 1/contrast so the paint keeps its chroma. Values per scene in `film/film-v11.jsx` (`G`).
+- **Text:** every reading text at least 28 px at 1080p (56 px in the 4K comp): callout index 60, subtitles 58, KICK STORE mark 60, livery numbers 56, end-card line 58, WATCH NEXT 60.
+- **End card:** 4 s (fades on the 43.63 s hit); 31.5 s in all.
+- **Rim at 0:20.4:** fixed (no blurred ball).
+- **Brief:** length 31.5 s, music Strength of the Titans, transitions the v2 set plus the v11 picks below.
+- **Music:** unchanged (Strength of the Titans, picked in v2). Mix stays at -14 LUFS.
+- **New from the atlas (the user's picks; "these are basic things, I need advanced and trending"):** edits A silence before the hit, B shine pass, C text behind the car, D freeze pop-out; transitions 1 star disintegration, 2 one-take opening, 3 liquid chrome warp, 4 dolly zoom.
 
 ## Footage
 
@@ -57,6 +69,22 @@ Orchestral, 116 BPM (beat 0.5174 s, eighth-note pulse 0.2587 s). Played from 0 s
 ## Transitions (picked: 1, 5, 8, 10, 24, 28)
 
 Recipes from `library/transitions/custom` (all "approved"); 24 is the rim reveal built from the user's tutorial (Ramocrafts, youtube.com/watch?v=raH_d5OBTc8), as THRØNE v5; 28 is new for this film.
+
+## v11: five-pillar fixes and atlas picks (the user's v10 notes, 2026-12-12)
+
+31.5 s. Review fixes: each scene graded with Levels and saturation (`grade()`, values from the approved stills; night stars and end card untouched); every text at least 28 px at 1080p; end card cut to about 4 s; the rolling rim (0:20) has layer motion blur off and a small spin blur, so the spokes stay visible; brief Delivery filled in.
+
+Atlas picks (the user chose all eight):
+- **One-take opening (0:00-0:08):** shots 1-2-3 joined by vertical tilts (`tiltOut`/`tiltIn`) with overscan and motion blur; the old slide-in is gone.
+- **Text behind the car (0:04):** SUPERMAN EDITION sits under a SAM 2 cut-out of shot-04, so the wing passes in front of the letters.
+- **Star disintegration (0:15):** the stars of shot-06 scatter and drift into the night climax.
+- **Silence before the hit (0:15):** music ducked to 5 % for 8 frames before 27.91 s, then a deeper sub impact (`mix-v11.js`).
+- **Shine pass (0:17.4):** a slim glint runs along the car, matted by its cut-out.
+- **Dolly zoom (0:19.5):** the street stretches behind the car while the cut-out stays the same size.
+- **Freeze pop-out (0:21):** the wheel shot freezes and dims for half a second; the car pops forward with a white outline.
+- **Liquid chrome warp (0:24):** the wheel shot melts into the three liveries, which settle out of the ripple.
+
+Mattes: `film/mattes-v11.txt` (run on the GPU); `film/transplant-mattes.js` copies the frozen mattes into each fresh build.
 
 ## v10: callout 03 on the livery (the user's v9 note, 2026-12-12)
 

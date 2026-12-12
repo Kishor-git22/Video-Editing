@@ -4,14 +4,14 @@ Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Gei
 
 | Id | Mistake | Videos |
 | --- | --- | --- |
-| M1 | Visible glitches in effects and mattes | Geisha, Whey Doctor, THRØNE |
+| M1 | Visible glitches in effects and mattes | Geisha, Whey Doctor, THRØNE, AMG One |
 | M2 | A hero transition "not perfect" or "like a bug", round after round | Geisha, THRØNE |
-| M3 | Reusing an idea that already failed | Geisha → THRØNE |
+| M3 | Reusing an idea that already failed | Geisha → THRØNE, AMG One |
 | M4 | Capture junk left in the video | Geisha, THRØNE, AMG One |
-| M5 | Picture quality lost by my own processing | Geisha, Whey Doctor, THRØNE |
+| M5 | Picture quality lost by my own processing | Geisha, Whey Doctor, THRØNE, AMG One |
 | M6 | Edit not locked to the music | Geisha, Whey Doctor |
 | M7 | Over-graded, or copying someone else's colours | Geisha, Whey Doctor |
-| M8 | Stock-looking or too few transitions, picked for the user | Geisha, THRØNE |
+| M8 | Stock-looking or too few transitions, picked for the user | Geisha, THRØNE, AMG One |
 | M9 | Delivery format missed | Geisha, THRØNE |
 | M10 | Waiting, CPU instead of GPU, "no sound" | Geisha, Whey Doctor, THRØNE |
 

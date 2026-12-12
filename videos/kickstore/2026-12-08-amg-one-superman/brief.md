@@ -42,8 +42,8 @@ Fill this in before the edit starts: each line was guessed once and had to be re
 - Platform: YouTube
 - Frame: full width
 - Resolution: 4K master for YouTube + 1080p share copy
-- Length: 60 s
-- Music: Claude offers 3-6 options (renders/kickstore/2026-12-08-amg-one-superman/choices/music/); picked:
+- Length: 31.5 s (v11; the user: under 60 s is fine)
+- Music: Claude offers 3-6 options (renders/kickstore/2026-12-08-amg-one-superman/choices/music/); picked: Kevin MacLeod - Strength of the Titans (CC BY 4.0, v2)
 - End card: as THRØNE v7: generic, brand colours, no handle, no subscribe.
-- Transitions: picked by number from the preview menu (choices/index.html):
+- Transitions: picked by number from the preview menu (choices/index.html): 1 speed-ramp match cut, 5 slide-in, 8 speed ramps on the beat, 10 kicks, 24 rim reveal, 28 livery split (v2); v11 from the atlas: one-take opening, star disintegration, liquid chrome warp, dolly zoom, freeze pop-out
 - Anything to keep from the source (logos, watermarks) or remove (overlays, toasts): remove all: NVIDIA toast and panel, Rockstar Editor menu, timeline and control hints, performance stats, "29 mod packs loaded" (clean ranges in film/clean.json and EDIT.md).
