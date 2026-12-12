@@ -58,6 +58,15 @@ Orchestral, 116 BPM (beat 0.5174 s, eighth-note pulse 0.2587 s). Played from 0 s
 
 Recipes from `library/transitions/custom` (all "approved"); 24 is the rim reveal built from the user's tutorial (Ramocrafts, youtube.com/watch?v=raH_d5OBTc8), as THRØNE v5; 28 is new for this film.
 
+## v5: the user's v4 notes (2026-12-12)
+
+The user picked both changes (asked as questions):
+
+- **Intro: open on the front close-up.** shot-03 (11.13-13.73, 0.63x) now opens the film with MERCEDES-AMG ONE; a soft black shade (blurred solid, 72 %) sits under the title because white letters vanished on the bumper's white stripes. The dark stars shot (shot-06 8.99-11.65, 0.78x with the speed-ramp match cut) takes shot-03's old slot, 24.913-27.91, leading into the night climax.
+- **Liveries about 3.5 s.** Side by side for 3.7 s (36.35-40.09): panels arrive one beat apart (36.35, 36.87, 37.39), all three hold with a kick on 38.44, end card on 40.09 (0.85x). Sound: three panel whooshes a beat apart, a soft zap on the kick.
+
+Film 33.6 s (1008 frames). Rim, wheel and everything else as v4.
+
 ## v4: the user's three v3 notes
 
 1. **0:20, the wheel hole did not align with the wheel's outer part.** Root cause: the hole and the rolling rim were a 340 px circle, but at this angle the rim is an ellipse (about 396 x 326 px, tilted about -30 degrees, easing to -3) that changes as the camera moves; and v3 carried the rim measurements over from the old long capture. `film/measure-rim.js` now fits the rim's outer lip on every frame of the clip in use (180 rays from the hub, the outermost bright-to-dark step, least-squares ellipse, smoothed over 11 frames), checked by drawing the ellipse over the frames. The hub track stays (it matches the fitted centres to about 1 px on average; the fits jitter by about 6 px).
