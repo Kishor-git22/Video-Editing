@@ -70,6 +70,14 @@ Orchestral, 116 BPM (beat 0.5174 s, eighth-note pulse 0.2587 s). Played from 0 s
 
 Recipes from `library/transitions/custom` (all "approved"); 24 is the rim reveal built from the user's tutorial (Ramocrafts, youtube.com/watch?v=raH_d5OBTc8), as THRØNE v5; 28 is new for this film.
 
+## Thumbnail and showcase stills (2026-12-13, built on the user's request)
+
+Promise: "The Mercedes-AMG One in a Superman livery, shown in 4K for FiveM." Concept A picked by the user: SUPERMAN behind the car.
+
+- **Thumbnail** (`renders/.../thumbnail.png`, 1280x720, 1.3 MB): the night-street hero frame (shot-05, 0.983 s, sharpest of its window by blurdetect), white Inter Black SUPERMAN with the wing and roof bar in front (SAM 2 cut-out prompted on that frame, `film/stills-matte.txt`), yellow EDITION on the empty road clear of the star livery. Both plates carry the film's s5 grade (`film/stills.jsx`), so the template's CSS grade is off. No logo (KICK_STORE logo is still a placeholder). Checks: qc.ps1 pass; legible at 168x94 and 320x180 on dark and light; greyscale and deuteranopia separate by value; timestamp corner clear. Feed test against real competitors: not done.
+- **Showcase stills** (`renders/.../stills/`, 1920x1080 JPG), the story set: 1 hero (shot-05 0.983 s), 2 doors open (shot-02 1.35 s), 3 glow stars (shot-06 0.667 s, ungraded as in the film), 4 rear wing raised (shot-04 2.933 s); sharpest frame of each window, film grades, no overlays; checked at 100 %.
+- Rendered with hyperframes 0.10.39: the drop's pinned 0.9.12 cannot start Chrome here (ICU data error); the pin is unchanged pending the user's approval.
+
 ## v11: five-pillar fixes and atlas picks (the user's v10 notes, 2026-12-12)
 
 31.5 s. Review fixes: each scene graded with Levels and saturation (`grade()`, values from the approved stills; night stars and end card untouched); every text at least 28 px at 1080p; end card cut to about 4 s; the rolling rim (0:20) has layer motion blur off and a small spin blur, so the spokes stay visible; brief Delivery filled in.

@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-resolution="landscape" data-composition-variables="[
-    { &quot;id&quot;: &quot;badge&quot;, &quot;type&quot;: &quot;string&quot;, &quot;label&quot;: &quot;Badge&quot;, &quot;default&quot;: &quot;New&quot;, &quot;maxLength&quot;: 12 },
-    { &quot;id&quot;: &quot;titleTop&quot;, &quot;type&quot;: &quot;string&quot;, &quot;label&quot;: &quot;Title line 1&quot;, &quot;default&quot;: &quot;Lambo&quot;, &quot;maxLength&quot;: 12 },
-    { &quot;id&quot;: &quot;titleBottom&quot;, &quot;type&quot;: &quot;string&quot;, &quot;label&quot;: &quot;Title line 2 (accent)&quot;, &quot;default&quot;: &quot;Addon&quot;, &quot;maxLength&quot;: 12 },
-    { &quot;id&quot;: &quot;subline&quot;, &quot;type&quot;: &quot;string&quot;, &quot;label&quot;: &quot;Small line&quot;, &quot;default&quot;: &quot;FiveM Ready&quot;, &quot;maxLength&quot;: 24 }
+    { &quot;id&quot;: &quot;titleTop&quot;, &quot;type&quot;: &quot;string&quot;, &quot;label&quot;: &quot;Title (behind the car)&quot;, &quot;default&quot;: &quot;Superman&quot;, &quot;maxLength&quot;: 12 },
+    { &quot;id&quot;: &quot;titleBottom&quot;, &quot;type&quot;: &quot;string&quot;, &quot;label&quot;: &quot;Second word (accent)&quot;, &quot;default&quot;: &quot;Edition&quot;, &quot;maxLength&quot;: 12 }
   ]">
   <head>
     <meta charset="UTF-8">
@@ -26,97 +24,41 @@
 }
     </style>
     <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        margin: 0;
-        width: 1920px;
-        height: 1080px;
-        overflow: hidden;
-        background: var(--bg);
-      }
-      #shot {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 1920px;
-        height: 1080px;
-        object-fit: cover;
-      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+      .plate { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      /* Darkens the top band so the white title holds against the street lights. */
       #shade {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(90deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.5) 42%, rgba(0, 0, 0, 0) 66%);
-      }
-      #logo {
-        position: absolute;
-        left: 110px;
-        top: 90px;
-        width: auto;
-        max-width: 420px;
-        height: 130px;
-      }
-      #copy {
-        position: absolute;
-        left: 110px;
-        bottom: 120px;
-        width: 1100px;
-      }
-      #badge {
-        display: inline-block;
-        font-family: var(--font-mono);
-        font-size: 56px;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--bg);
-        background: var(--accent);
-        padding: 8px 28px;
-      }
-      .tn-title {
-        font-family: var(--font-display);
-        font-size: 230px;
-        font-weight: 700;
-        line-height: 0.88;
-        text-transform: uppercase;
-        color: var(--fg);
+        position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.3) 26%, rgba(0, 0, 0, 0) 44%);
       }
       #title-top {
-        margin-top: 26px;
+        position: absolute; left: 70px; top: 18px;
+        font-family: var(--font-display); font-weight: 900; font-size: 250px; line-height: 1;
+        letter-spacing: -0.02em; text-transform: uppercase; color: var(--fg);
+        text-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
       }
       #title-bottom {
-        color: var(--brand);
-      }
-      #subline {
-        font-family: var(--font-body);
-        font-size: 52px;
-        font-weight: 700;
-        text-transform: uppercase;
-        color: var(--fg);
-        margin-top: 22px;
+        position: absolute; right: 48px; top: 452px;
+        font-family: var(--font-display); font-weight: 900; font-size: 112px; line-height: 1;
+        letter-spacing: -0.01em; text-transform: uppercase; color: var(--brand);
+        text-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
       }
     </style>
   </head>
   <body>
     <!--
-      Thumbnail (still). Swap assets/footage/shot.jpg for an in-game screenshot,
-      edit the variables above, then run scripts/render.ps1 -Thumbnail.
+      Thumbnail (still), concept A: SUPERMAN behind the car. hero.png is the v11 hero frame (shot-05, 0.983 s) and car.png
+      the same frame cut out with SAM 2 (film/stills.jsx, film/stills-matte.txt); both carry the film's grade, so no grading
+      here. The cut-out sits above the title so the wing and roof pass in front of the letters.
       Keep the bottom-right corner clear: YouTube puts the video length there.
     -->
-    <div data-hf-id="hf-o0hw" id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1920" data-height="1080" data-no-timeline="">
-      <img data-color-grading="{&quot;preset&quot;:&quot;bright-pop&quot;,&quot;intensity&quot;:0.5,&quot;adjust&quot;:{&quot;exposure&quot;:0.12,&quot;contrast&quot;:0.06,&quot;highlights&quot;:0,&quot;shadows&quot;:0,&quot;whites&quot;:0.08,&quot;blacks&quot;:-0.04,&quot;temperature&quot;:0.06,&quot;tint&quot;:0,&quot;vibrance&quot;:0.15,&quot;saturation&quot;:0.14},&quot;details&quot;:{&quot;vignette&quot;:0.15,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-amgp" id="shot" src="assets/footage/shot.jpg" alt="">
-      <div data-hf-id="hf-pwjg" id="shade"></div>
-      <img data-hf-id="hf-j380" id="logo" src="assets/brand/logo.svg" alt="">
-      <div data-hf-id="hf-5l42" id="copy">
-        <div data-hf-id="hf-uwzi" id="badge" data-var-text="badge">New</div>
-        <div data-hf-id="hf-yboc" id="title-top" class="tn-title" data-var-text="titleTop">Lambo</div>
-        <div data-hf-id="hf-2cu7" id="title-bottom" class="tn-title" data-var-text="titleBottom">Addon</div>
-        <div data-hf-id="hf-8ph2" id="subline" data-var-text="subline">FiveM Ready</div>
-      </div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1920" data-height="1080" data-no-timeline="" data-layout-allow-overlap="">
+      <img id="hero" class="plate" src="assets/footage/hero.png" alt="">
+      <div id="shade"></div>
+      <div id="title-top" data-var-text="titleTop" data-layout-allow-occlusion="">Superman</div>
+      <img id="car" class="plate" src="assets/footage/car.png" alt="">
+      <div id="title-bottom" data-var-text="titleBottom">Edition</div>
     </div>
   </body>
 </html>
