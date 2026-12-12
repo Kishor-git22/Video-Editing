@@ -58,6 +58,10 @@ Orchestral, 116 BPM (beat 0.5174 s, eighth-note pulse 0.2587 s). Played from 0 s
 
 Recipes from `library/transitions/custom` (all "approved"); 24 is the rim reveal built from the user's tutorial (Ramocrafts, youtube.com/watch?v=raH_d5OBTc8), as THRØNE v5; 28 is new for this film.
 
+## v7: steady pointers (the user's v6 note, 2026-12-12)
+
+The pointers shook: the tracker matched on a quarter-size image, so each track moved in whole 4 px steps (4K), and the film rounded each frame to the nearest 60 fps sample. `film/track.js` now replaces each coordinate with a cubic fitted through the match (the camera moves smoothly over these 1.5-2 s; largest distance from the raw track 12 px for the interior, 5.5 px for the stars, at 4K), and `film-v7.jsx` blends between samples. Measured on the renders (the yellow dot's centre per frame): wobble 4.0 -> 0.16 px (interior) and 2.4 -> 0.19 px (stars, before the stars themselves turn yellow at 0:14.1). Everything else is v6.
+
 ## v6: feature callouts (the user's v5 notes, 2026-12-12)
 
 - **0:11, interior:** INTERIOR LED LIGHTS / COLOR CHANGEABLE, 10.5-12.15 s over the doors shot; the dot sits on the start of the seat's yellow LED line.

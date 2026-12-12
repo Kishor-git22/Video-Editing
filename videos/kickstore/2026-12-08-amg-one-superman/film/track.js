@@ -41,9 +41,26 @@ for (let i = 1; i < N; i++) {
   tpl = tpl.map((v, k) => 0.5 * first[k] + 0.3 * v + 0.2 * now[k]);
   pts.push([cx * K, cy * K]);
 }
+// The match moves in whole quarter-size pixels (4 px steps at 4K), which made the v6 pointers shake (the user's v6 note). The
+// camera moves smoothly over these 1.5-2 s, so each coordinate is replaced by a cubic fitted by least squares; the largest
+// distance between the fit and the raw track is reported, and must stay small (the dot stays on the feature).
+function cubicFit(vals) {
+  const n = vals.length, M = Array.from({ length: 4 }, () => new Array(4).fill(0)), v = new Array(4).fill(0);
+  for (let i = 0; i < n; i++) {
+    const u = i / (n - 1), row = [1, u, u * u, u * u * u];
+    for (let a = 0; a < 4; a++) { v[a] += row[a] * vals[i]; for (let b = 0; b < 4; b++) M[a][b] += row[a] * row[b]; }
+  }
+  for (let i = 0; i < 4; i++) for (let r = i + 1; r < 4; r++) { const m = M[r][i] / M[i][i]; for (let c = i; c < 4; c++) M[r][c] -= m * M[i][c]; v[r] -= m * v[i]; }
+  const c = new Array(4).fill(0);
+  for (let i = 3; i >= 0; i--) { let s = v[i]; for (let k = i + 1; k < 4; k++) s -= M[i][k] * c[k]; c[i] = s / M[i][i]; }
+  return vals.map((_, i) => { const u = i / (n - 1); return c[0] + c[1] * u + c[2] * u * u + c[3] * u * u * u; });
+}
+const fx = cubicFit(pts.map((p) => p[0])), fy = cubicFit(pts.map((p) => p[1]));
+const smooth = pts.map((_, i) => [+fx[i].toFixed(1), +fy[i].toFixed(1)]);
+const worst = Math.max(...pts.map((p, i) => Math.hypot(p[0] - smooth[i][0], p[1] - smooth[i][1])));
 const DATA = path.join(__dirname, "measured.json");
 const data = JSON.parse(fs.readFileSync(DATA, "utf8"));
 data.tracks = data.tracks || {};
-data.tracks[name] = { t0: Number(t0), fps: FPS, pts };
+data.tracks[name] = { t0: Number(t0), fps: FPS, pts: smooth, raw: pts };
 fs.writeFileSync(DATA, JSON.stringify(data) + "\n");
-console.log(`${name}: ${N} frames, ${pts[0]} -> ${pts[N - 1]}`);
+console.log(`${name}: ${N} frames, ${smooth[0]} -> ${smooth[N - 1]}; smoothed, largest distance from the raw track ${worst.toFixed(1)} px (4K)`);
