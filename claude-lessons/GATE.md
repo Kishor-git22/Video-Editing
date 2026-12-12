@@ -13,6 +13,7 @@ The numbers (15 %, 115 %) are starting values; change them here when the user's 
 - [ ] **G7 Grade approved on stills:** one graded still per scene, built from the footage's own colours with takes balanced first, approved before the whole video is graded.
 - [ ] **G6 Beat map** in `EDIT.md`: the track's sections, drops and fills; every cut **and** every camera move's surge or landing on the grid; cut density per section.
 - [ ] **G2 Each hero transition names its reference** (clip and timestamp) in `EDIT.md`.
+- [ ] **G11 Five-pillar review approved (new drops only):** the `/five-pillar-review` report (workflow, cuts and pacing, audio, colour, visual polish) was given to the user, and its private preview page (15-20 s sample audio around the drop, colour stills, polish stills) was approved or changed by them before the beat table. Their choices are at the top of `EDIT.md`. It covers G7, G8 and G9 without replacing them.
 
 ## Before showing a version
 
