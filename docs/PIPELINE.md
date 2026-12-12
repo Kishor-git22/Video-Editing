@@ -45,6 +45,8 @@ The videos are built in code, not in an editing timeline. You capture the produc
 
    Then Claude finds each clip's **clean range**: `freezedetect` and `blackdetect` on every clip, and its first and last two seconds checked at full size for loading spinners, recording toasts, overlays and baked-in edits. The ranges go in `EDIT.md`, and no shot is cut outside them.
 4. **Study the references.** Claude measures the `refs\` videos and writes the style sheet at the top of `EDIT.md` (see [Deciding what a video needs](#deciding-what-a-video-needs)). This decides which tools this video uses; nothing is on by default.
+
+   **Five-pillar review (new drops only).** Claude runs [`/five-pillar-review`](../.claude/skills/five-pillar-review/SKILL.md): a report on the footage across workflow, cuts and pacing, audio, colour and visual polish, then a private preview page with a 15-20 s sample audio mix around the drop and colour and polish stills. You approve or change them before the beat table is written.
 5. **Beat table.** Claude reads the contact sheets, the brief and the style sheet, and writes the beat table in `EDIT.md`: every row is locked to a beat or bar of the music, with one hero moment, the shot, speed, camera move, transition and sound. Transitions, effects, colour fixes and sounds are picked from `library\` first, by their status (approved, not perfect, rejected); anything new is added there once approved. Before the build:
    - **You pick the transitions** from the numbered preview menu (`library\transitions\custom\menu\` plus new candidates from the references).
    - **Each hero transition names its reference** (a tutorial or reference clip and its timestamp) and is built to follow it, not from memory.
