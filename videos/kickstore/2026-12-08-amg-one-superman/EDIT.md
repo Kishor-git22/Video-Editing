@@ -58,6 +58,13 @@ Orchestral, 116 BPM (beat 0.5174 s, eighth-note pulse 0.2587 s). Played from 0 s
 
 Recipes from `library/transitions/custom` (all "approved"); 24 is the rim reveal built from the user's tutorial (Ramocrafts, youtube.com/watch?v=raH_d5OBTc8), as THRØNE v5; 28 is new for this film.
 
+## v6: feature callouts (the user's v5 notes, 2026-12-12)
+
+- **0:11, interior:** INTERIOR LED LIGHTS / COLOR CHANGEABLE, 10.5-12.15 s over the doors shot; the dot sits on the start of the seat's yellow LED line.
+- **0:13, tail stars:** GLOW STAR LIGHTS / CHANGEABLE, 12.8-15.2 s over the dark stars shot; the dot sits on the rear star cluster.
+
+Each callout: a yellow dot with a white ring on the feature, tracked per frame on the clip in use (`film/track.js`, template matching as measure.js; checked by drawing the track over the frames), a 6 px white pointer that draws out from the dot to a dark plate (68 %, yellow edge bar) in the shot's empty top-right, white title 72 px and yellow subtitle 48 px (4K), fading out before the cut. The pointer is a solid re-aimed every frame: EffectCraft drew neither a keyframed shape path nor its trim in the first test. A soft zap as each appears. The two features are added to `brief.md`.
+
 ## v5: the user's v4 notes (2026-12-12)
 
 The user picked both changes (asked as questions):

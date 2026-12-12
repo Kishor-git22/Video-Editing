@@ -14,8 +14,8 @@ Fill this in before the edit. Anything shown on screen comes from here, so it mu
 
 ## Features (three, short)
 
-1.
-2.
+1. Interior LED lights, colour changeable (the user, v5 notes)
+2. Glow star lights on the tail, changeable (the user, v5 notes)
 3.
 
 ## Specs
