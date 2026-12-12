@@ -58,6 +58,16 @@ Orchestral, 116 BPM (beat 0.5174 s, eighth-note pulse 0.2587 s). Played from 0 s
 
 Recipes from `library/transitions/custom` (all "approved"); 24 is the rim reveal built from the user's tutorial (Ramocrafts, youtube.com/watch?v=raH_d5OBTc8), as THRØNE v5; 28 is new for this film.
 
+## v8: one text system, "Precision" (the user's v7 note, 2026-12-12)
+
+The user asked for the pointers and text across the whole video to fit it, after research. Research (sources in the PR): keep type minimal so it does not compete with the car, clean thin lines with bold type, few elements moving at once, and build a callout in order (point, line, title, subtitle) with the text moving along the line; the point tracks while the label holds still. Three style frames on the interior shot (A Precision, B glass plate, C Edition) were checked for readability and shown; the user picked **A**.
+
+- **Callouts:** crosshair target (white dot, 70 px ring, four ticks) on the smoothed track; a 4 px white hairline from it to an elbow, then an underline the title sits on; yellow index (01, 02) in JetBrains Mono, title in Inter SemiBold 76, subtitle in Inter Medium 42 (4K); a soft shade behind. Order: target pops (0-6 frames), line traces (3-11), underline extends (11-17), title slides in along the line (13-21), subtitle (17-25); all fade in the last 6 frames.
+- **MERCEDES-AMG ONE:** Inter SemiBold with a hairline underline drawing out from the centre.
+- **SUPERMAN EDITION:** white Inter SemiBold with a yellow underline drawing out, over a soft shade (it crosses the rear wing).
+- **Liveries:** LIVERY 01-03 in JetBrains Mono, a hairline, the name in Inter SemiBold.
+- **End card:** subtitle in JetBrains Mono, a 4 px rule, WATCH NEXT in Inter Medium.
+
 ## v7: steady pointers (the user's v6 note, 2026-12-12)
 
 The pointers shook: the tracker matched on a quarter-size image, so each track moved in whole 4 px steps (4K), and the film rounded each frame to the nearest 60 fps sample. `film/track.js` now replaces each coordinate with a cubic fitted through the match (the camera moves smoothly over these 1.5-2 s; largest distance from the raw track 12 px for the interior, 5.5 px for the stars, at 4K), and `film-v7.jsx` blends between samples. Measured on the renders (the yellow dot's centre per frame): wobble 4.0 -> 0.16 px (interior) and 2.4 -> 0.19 px (stars, before the stars themselves turn yellow at 0:14.1). Everything else is v6.
