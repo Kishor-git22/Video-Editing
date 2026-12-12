@@ -58,6 +58,14 @@ Orchestral, 116 BPM (beat 0.5174 s, eighth-note pulse 0.2587 s). Played from 0 s
 
 Recipes from `library/transitions/custom` (all "approved"); 24 is the rim reveal built from the user's tutorial (Ramocrafts, youtube.com/watch?v=raH_d5OBTc8), as THRØNE v5; 28 is new for this film.
 
+## v10: callout 03 on the livery (the user's v9 note, 2026-12-12)
+
+"Point the pointer at the livery for 0:17": the callout now starts at 17.0 s (the climax's last beat kick settles at 16.9 s) and its target is a star in the middle of the star livery on the rear quarter panel, re-tracked on shot-05 (original 13.65-15.2 s; smoothed, largest distance from the raw track 11.3 px at 4K), drawn on frames to check. v9 aimed at the lone star by the sill.
+
+## v9: callout 03 (the user's v8 note, 2026-12-12)
+
+**4K & REFLECTIVE LIVERY** at 0:19 (17.3-19.75 s) over the night-street climax, after its last beat kick settles (16.9 s), so the shot layer is at 100 % and clip pixels are comp pixels. The target is the lone white star on the door, in the red reflective panel: tracked with `film/track.js` (shot-05, original 13.82-15.2 s; smoothed, largest distance from the raw track 15.5 px at 4K) and checked by drawing the track on frames. No subtitle (the user's whole line is the title); `callout()` now allows that. Label in the dark upper right, clear of the roofline. Added to `brief.md` as feature 3. Rendered at 1080p (the user's rule from this round: 4K only after approval).
+
 ## v8: one text system, "Precision" (the user's v7 note, 2026-12-12)
 
 The user asked for the pointers and text across the whole video to fit it, after research. Research (sources in the PR): keep type minimal so it does not compete with the car, clean thin lines with bold type, few elements moving at once, and build a callout in order (point, line, title, subtitle) with the text moving along the line; the point tracks while the label holds still. Three style frames on the interior shot (A Precision, B glass plate, C Edition) were checked for readability and shown; the user picked **A**.
