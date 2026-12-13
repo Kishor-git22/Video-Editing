@@ -1,19 +1,23 @@
 # Mistakes that repeated
 
-Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Geisha" (11 versions), Whey Doctor "No Regrets" (3 versions) and Kick Store "THRØNE" (7 versions), 2026-11-04 to 2026-11-15. Each mistake has a check in [GATE.md](GATE.md) with the same id.
+Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Geisha" (11 versions), Whey Doctor "No Regrets" (3 versions) and Kick Store "THRØNE" (7 versions), 2026-11-04 to 2026-11-15. Updated 2026-12-13 with Kick Store "AMG One Superman" (12 versions) and the BUSINESS_MLO_02 colour grade (M11-M14 added). Each mistake has a check in [GATE.md](GATE.md) with the same id.
 
 | Id | Mistake | Videos |
 | --- | --- | --- |
-| M1 | Visible glitches in effects and mattes | Geisha, Whey Doctor, THRØNE |
+| M1 | Visible glitches in effects and mattes | Geisha, Whey Doctor, THRØNE, AMG One |
 | M2 | A hero transition "not perfect" or "like a bug", round after round | Geisha, THRØNE |
-| M3 | Reusing an idea that already failed | Geisha → THRØNE |
-| M4 | Capture junk left in the video | Geisha, THRØNE |
-| M5 | Picture quality lost by my own processing | Geisha, Whey Doctor, THRØNE |
+| M3 | Reusing an idea that already failed | Geisha → THRØNE, AMG One |
+| M4 | Capture junk left in the video | Geisha, THRØNE, AMG One |
+| M5 | Picture quality lost by my own processing | Geisha, Whey Doctor, THRØNE, AMG One |
 | M6 | Edit not locked to the music | Geisha, Whey Doctor |
-| M7 | Over-graded, or copying someone else's colours | Geisha, Whey Doctor |
-| M8 | Stock-looking or too few transitions, picked for the user | Geisha, THRØNE |
-| M9 | Delivery format missed | Geisha, THRØNE |
+| M7 | Over-graded, or copying someone else's colours | Geisha, Whey Doctor, BUSINESS_MLO_02 |
+| M8 | Stock-looking or too few transitions, picked for the user | Geisha, THRØNE, AMG One |
+| M9 | Delivery format missed | Geisha, THRØNE, AMG One |
 | M10 | Waiting, CPU instead of GPU, "no sound" | Geisha, Whey Doctor, THRØNE |
+| M11 | Corrupt frames shipped: checks sampled the video instead of comparing every frame | BUSINESS_MLO_02 |
+| M12 | A research request turned into a build | AMG One |
+| M13 | Corrections not logged, so the user had to remember them | BUSINESS_MLO_02, AMG One |
+| M14 | Static heads and tails left in shots: only the moving part of a clip belongs in the edit | Geisha, AMG One |
 
 ---
 
@@ -55,10 +59,12 @@ Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Gei
 **What the user saw:**
 - The world swap failed three ways in Geisha (two cars, reconstructed plates, lighting swap).
 - The wheel portal and the plate loop were only "not perfect" in Geisha, were reused in THRØNE, and failed again at 0:26 and 0:45.
+- AMG One v12 stills: "the stills text and design should not be same as last release": the cards copied the THRØNE layout because the THRØNE cards were the reference.
+- AMG One v3: the rim reveal, accepted in THRØNE, "is not perfect: the clip in the wheel does not align with the wheel's outer part" (0:20), and left "an outer ring above the wheel" (0:22).
 
-**Root cause:** across videos there was no record of which recipes were approved and which were only "not perfect", so a half-accepted recipe looked like a finished one.
+**Root cause:** across videos there was no record of which recipes were approved and which were only "not perfect", so a half-accepted recipe looked like a finished one. And an approved recipe was treated as approved data: AMG v3 re-timed the rim's hub track and a hand-picked 340 px circle to a new clip without measuring that clip, where the rim is a tilted ellipse.
 
-**Fix:** every recipe in `library/` has a status: **approved** (used as is), **not perfect** (needs a fix plan from a reference before reuse) or **rejected** (only if the user asks again). Planning reads the status, not just the name.
+**Fix:** a reference shows the kind of output, never the design to copy: each drop's images and cards take their look from that drop's own video. Every recipe in `library/` has a status: **approved** (used as is), **not perfect** (needs a fix plan from a reference before reuse) or **rejected** (only if the user asks again). Planning reads the status, not just the name. An approved recipe's **method** carries over, never its **measurements**: tracks, sizes and shapes are measured again on the exact file whenever the clip, its trim or its crop changes, and drawn over the frames before use. A recipe's layers end when its move ends (hand over to the plain shot).
 
 **Enforced in:** `GATE.md` G3; `library/README.md` "Status".
 
@@ -67,6 +73,7 @@ Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Gei
 **What the user saw:**
 - THRØNE v1: "there is loading and screen stuck at 0:05 and 0:06 and 0:22 to 0:24".
 - THRØNE v3: "0:04 you can see a loading in the centre of the screen".
+- AMG One v1 (asked by the user): an NVIDIA green bar at 0:12.8, editor icons at 0:41.6 and the NVIDIA panel at 0:50.2-0:52.4. The dark-box detector had missed the panel, and THRØNE's 7.15 s start was not applied to every clip.
 - Geisha v7: the first pass used source ranges that held the source's own baked-in effects (letterbox, flash, ink, picture-in-picture).
 
 **Root cause:** clips were cut from contact sheets without scanning each clip for frozen frames, loading spinners, recording toasts and baked-in edits. NVIDIA captures hitch near the end and sit still at the start, and the game shows a spinner while streaming.
@@ -74,6 +81,8 @@ Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Gei
 **Fix:**
 - Before the beat table, every clip gets a **clean range**: freeze and black detection (`freezedetect`, `blackdetect`), and a full-size look at its first and last two seconds for spinners, toasts and overlays.
 - The clean ranges are written to `EDIT.md`, and the build refuses any shot outside them (as THRØNE v4 did).
+- Both ends of every clip are measured **by eye at full size every 0.1 s**; a detector only suggests where to look. On NVIDIA captures nothing starts before 7.15 s unless measured clean earlier.
+- Measure on the **file the film plays** (after smoothing, interpolation or upscaling), not the raw capture: frame interpolation ghosts an overlay in before it appears (AMG One v2: 0.9 s early).
 
 **Enforced in:** `GATE.md` G4; `docs/PIPELINE.md` step 3.
 
@@ -110,10 +119,15 @@ Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Gei
 **What the user saw:**
 - Geisha v3: "colours too strong, too blue, whites glaring" (under 10 %). "Glassy" meant clean, true-to-life HD.
 - Whey Doctor v1: "the colour correction needs to be reworked as per the colour of the video; don't plainly copy the reference video".
+- BUSINESS_MLO_02 preview 1: "it's like you are adding green colour… do colour grading as a professional". Saturation and vibrance were added on top of the game's green-cyan cast (outdoor greys G +5, shadows B-R +15 to +28) and amplified it.
+- BUSINESS_MLO_02 4K v1: "when we see the logos of BM and the building logos the lights are scattering". The balance and saturation pushed the bright green BM logo and the white sign letters toward white, and the sharpening put halos on bright edges.
 
 **Root cause:** a whole video was graded and rendered from a look word or from the reference's numbers before the user saw a single graded still.
 
 **Fix:** grade from the footage's own colours, balance takes first, and get **one graded still per scene approved** before grading the whole video. Ask what a look word means with a still.
+- Measure the cast on neutral pixels per shot and remove it **before** any saturation; the balance touches near-neutral pixels only.
+- Saturation works as vibrance: it fades out on colours that are already strong or very bright. Logos, signs, lights and the product keep their own colour; no sharpening in highlights.
+- Before showing a grade, look at full-size crops of the brightest and most saturated parts (logos, signs, lamps, livery) next to the source.
 
 **Enforced in:** `GATE.md` G7; `docs/PIPELINE.md` step 5.
 
@@ -135,11 +149,13 @@ Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Gei
 **What the user saw:**
 - THRØNE v1: "give me the video in full width for YouTube format", "I don't like the music, please change it", "final output should be in 4K".
 - THRØNE v6: "remove the subscribe at the end frame and pass me in 4K".
+- AMG One v11: the YouTube end-screen elements did not line up with the drawn frames, and the end card was under YouTube's 5 s minimum; the user wants 6 s.
+- AMG One v12: "give me directly in 4K and stop the 1080": after approval, a small fix was still rendered at 1080p first.
 - Geisha v8-v10: end screen "like iteration 1 but better", then "should be in a common way any video can use", "don't mention @Pyro.v2".
 
 **Root cause:** the brief never asked for the platform, aspect, resolution, length, music or end card, so they were guessed and corrected one round at a time.
 
-**Fix:** the brief has a **Delivery** block filled in before the edit: platform, full width or letterbox, resolution, length, 3-6 music options for the user to pick from, and the end card (generic, no handle, no placeholder text).
+**Fix:** the brief has a **Delivery** block filled in before the edit: platform, full width or letterbox, resolution, length, 3-6 music options for the user to pick from, and the end card (generic, no handle, no placeholder text). A YouTube end card is built on YouTube's element grid and lasts at least 5 s (6 s for KICK_STORE). Once the user has approved the film, later fixes render straight to 4K.
 
 **Enforced in:** `GATE.md` G9; `templates/brief.md`.
 
@@ -155,3 +171,56 @@ Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Gei
 **Fix:** give a finish time before every long job and an update when it changes; start every EffectCraft render with `--gpu` and confirm GPU load (`nvidia-smi`) in the first minute; every render link says "open it in an external player".
 
 **Enforced in:** `GATE.md` G10.
+
+## M11. Corrupt frames shipped: checks sampled the video instead of comparing every frame
+
+**What the user saw:**
+- BUSINESS_MLO_02 4K v1: "see frame by frame, there is an error at 0:15 to 0:19". Two 5-frame bursts (0:17.17 and 0:18.17) came out washed out and blocky. The source was clean there.
+
+**Root cause:** the GPU encoder (`h264_vulkan`) corrupted short bursts inside a segment. Every check I ran passes such frames: one contact-sheet frame per shot, `blackdetect`, `freezedetect`, frame count, audio checksum and a cut-alignment spot check. I then told the user the file was verified. A re-render found the same corruption in a second segment, so it is not a one-off.
+
+**Fix:**
+- Every GPU-encoded segment is compared with its source **frame by frame** (per-frame average luma from `signalstats`, output minus source). A jump in that difference while the source itself is steady means corruption, so the segment is encoded again. Real cuts, where the source changes, are skipped.
+- Before delivery, the whole output gets the same scan. Every remaining jump must sit on a cut.
+- Say "verified" only for the checks actually run, and name them. A sample is not a frame-by-frame check.
+
+**Enforced in:** `GATE.md` G12.
+
+## M12. A research request turned into a build
+
+**What the user saw:**
+- AMG One thumbnail: "I need to research the thing I have asked you and not to create anything." After the research page, Claude proposed concepts, then built three style frames and a preview page.
+
+**Root cause:** Claude treated its own proposal as the task, and took "continue" and "yes" as approval to build.
+
+**Fix:** research means research: report and stop. Build only when the user asks for it in so many words. "Continue" after research means more research.
+
+**Enforced in:** `GATE.md` G13; Rule 0 in `.claude/skills/thumbnail-image-edit/SKILL.md`.
+
+## M13. Corrections not logged, so the user had to remember them
+
+**What the user saw:**
+- 2026-12-13: "please recall what are the mistakes you have made and things you have forgotten, so I have to remember it for you; update it in the claude-lessons". The BUSINESS_MLO_02 grade corrections (green cast, corrupt frames, logo lights) had not been logged, because the video was not a repo drop.
+
+**Root cause:** logging was tied to drops in `videos/`. One-off jobs (a grade, stills, a fix to someone's finished video) were treated as outside the lessons.
+
+**Fix:** every correction from the user, on any video or image work in this repo's chats, goes into `log/<yyyy-mm>-<name>.md` **in the same turn as the fix**, drop or not. A self-caught mistake that reached a render is logged too. Before a PR is offered for merge, the log is checked against the chat.
+
+**Enforced in:** `GATE.md` G14.
+
+## M14. Static heads and tails left in shots: only the moving part of a clip belongs in the edit
+
+**What the user saw:**
+- Geisha v4: pacing off, with long holds on still shots and chops of the moving ones.
+- AMG One v1: "trim both ends of every clip". I read it as junk removal only (the NVIDIA bar and panels) and kept the static starts and ends.
+- AMG One v2-v3: the user trimmed every clip by hand to keep only the moving part, work they had to do for me.
+
+**Root cause:** a clip's "clean range" meant "no junk on screen", not "the camera or the car is moving". Captures start before the move and run on after it stops, and those still seconds were treated as usable footage.
+
+**Fix:**
+- Every clip's usable range is where the camera or the subject is **moving**: trim the static head (before the move starts) and the static tail (after it stops) on every clip, before the beat table.
+- Find the move with a per-frame motion measure (difference between consecutive frames, GPU decode), then confirm both ends by eye at full size every 0.1 s.
+- Write the moving range for each clip in `EDIT.md`; the build refuses a shot outside it. A shot plays its move; a still hold only where the user asks for one (an end card, a hero freeze).
+- Measure it on the file the film plays (smoothed or interpolated), like the clean range.
+
+**Enforced in:** `GATE.md` G4 ("Moving range").

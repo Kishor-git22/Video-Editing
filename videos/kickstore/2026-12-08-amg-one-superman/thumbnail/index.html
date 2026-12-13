@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-resolution="landscape" data-composition-variables="[
+    { &quot;id&quot;: &quot;titleTop&quot;, &quot;type&quot;: &quot;string&quot;, &quot;label&quot;: &quot;Title (behind the car)&quot;, &quot;default&quot;: &quot;Superman&quot;, &quot;maxLength&quot;: 12 },
+    { &quot;id&quot;: &quot;titleBottom&quot;, &quot;type&quot;: &quot;string&quot;, &quot;label&quot;: &quot;Second word (accent)&quot;, &quot;default&quot;: &quot;Edition&quot;, &quot;maxLength&quot;: 12 }
+  ]">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <!-- Brand tokens: replaced by scripts/new-video.ps1 from brands/<id>/brand.css. Kept inline so the renderer detects the fonts. -->
+    <style id="brand-tokens">
+/* KICK_STORE brand tokens, from the logo's helmet red and glove yellow.
+   Yellow is the main accent because dark text on it stays readable; red is the secondary. */
+:root {
+  --bg: #0b0a0a;
+  --fg: #ffffff;
+  --muted: #b3aca4;
+  --brand: #f5c518;
+  --accent: #ffffff;
+  --accent-2: #d0102a;
+  --panel: rgba(11, 10, 10, 0.78);
+  --font-display: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "Inter", sans-serif;
+}
+    </style>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+      .plate { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      /* Darkens the top band so the white title holds against the street lights. */
+      #shade {
+        position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.3) 26%, rgba(0, 0, 0, 0) 44%);
+      }
+      #title-top {
+        position: absolute; left: 70px; top: 18px;
+        font-family: var(--font-display); font-weight: 900; font-size: 250px; line-height: 1;
+        letter-spacing: -0.02em; text-transform: uppercase; color: var(--fg);
+        text-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      }
+      #title-bottom {
+        position: absolute; right: 48px; top: 452px;
+        font-family: var(--font-display); font-weight: 900; font-size: 112px; line-height: 1;
+        letter-spacing: -0.01em; text-transform: uppercase; color: var(--brand);
+        text-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      Thumbnail (still), concept A: SUPERMAN behind the car. hero.png is the v11 hero frame (shot-05, 0.983 s) and car.png
+      the same frame cut out with SAM 2 (film/stills.jsx, film/stills-matte.txt); both carry the film's grade, so no grading
+      here. The cut-out sits above the title so the wing and roof pass in front of the letters.
+      Keep the bottom-right corner clear: YouTube puts the video length there.
+    -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1920" data-height="1080" data-no-timeline="" data-layout-allow-overlap="">
+      <img id="hero" class="plate" src="assets/footage/hero.png" alt="">
+      <div id="shade"></div>
+      <div id="title-top" data-var-text="titleTop" data-layout-allow-occlusion="">Superman</div>
+      <img id="car" class="plate" src="assets/footage/car.png" alt="">
+      <div id="title-bottom" data-var-text="titleBottom">Edition</div>
+    </div>
+  </body>
+</html>
