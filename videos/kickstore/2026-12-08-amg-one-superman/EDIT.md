@@ -81,9 +81,11 @@ Promise: "The Mercedes-AMG One in a Superman livery, shown in 4K for FiveM." Con
 
 ## Result (v12, approved 2026-12-13)
 
+**▶ Watch on YouTube: https://youtu.be/22KnQqVA_vI** (published 2026-12-13)
+
 ![AMG One Superman preview](previews/amg-one-superman-preview.gif)
 
-![Thumbnail](previews/amg-one-superman-thumbnail-1280x720.jpg)
+[![AMG One Superman on YouTube](previews/amg-one-superman-thumbnail-1280x720.jpg)](https://youtu.be/22KnQqVA_vI)
 
 | | |
 | --- | --- |
