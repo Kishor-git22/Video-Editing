@@ -1,6 +1,6 @@
 # Mistakes that repeated
 
-Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Geisha" (11 versions), Whey Doctor "No Regrets" (3 versions) and Kick Store "THRØNE" (7 versions), 2026-11-04 to 2026-11-15. Updated 2026-12-13 with Kick Store "AMG One Superman" (12 versions) and the BUSINESS_MLO_02 colour grade (M11-M13 added). Each mistake has a check in [GATE.md](GATE.md) with the same id.
+Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Geisha" (11 versions), Whey Doctor "No Regrets" (3 versions) and Kick Store "THRØNE" (7 versions), 2026-11-04 to 2026-11-15. Updated 2026-12-13 with Kick Store "AMG One Superman" (12 versions) and the BUSINESS_MLO_02 colour grade (M11-M14 added). Each mistake has a check in [GATE.md](GATE.md) with the same id.
 
 | Id | Mistake | Videos |
 | --- | --- | --- |
@@ -17,6 +17,7 @@ Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Gei
 | M11 | Corrupt frames shipped: checks sampled the video instead of comparing every frame | BUSINESS_MLO_02 |
 | M12 | A research request turned into a build | AMG One |
 | M13 | Corrections not logged, so the user had to remember them | BUSINESS_MLO_02, AMG One |
+| M14 | Static heads and tails left in shots: only the moving part of a clip belongs in the edit | Geisha, AMG One |
 
 ---
 
@@ -206,3 +207,20 @@ Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Gei
 **Fix:** every correction from the user, on any video or image work in this repo's chats, goes into `log/<yyyy-mm>-<name>.md` **in the same turn as the fix**, drop or not. A self-caught mistake that reached a render is logged too. Before a PR is offered for merge, the log is checked against the chat.
 
 **Enforced in:** `GATE.md` G14.
+
+## M14. Static heads and tails left in shots: only the moving part of a clip belongs in the edit
+
+**What the user saw:**
+- Geisha v4: pacing off, with long holds on still shots and chops of the moving ones.
+- AMG One v1: "trim both ends of every clip". I read it as junk removal only (the NVIDIA bar and panels) and kept the static starts and ends.
+- AMG One v2-v3: the user trimmed every clip by hand to keep only the moving part, work they had to do for me.
+
+**Root cause:** a clip's "clean range" meant "no junk on screen", not "the camera or the car is moving". Captures start before the move and run on after it stops, and those still seconds were treated as usable footage.
+
+**Fix:**
+- Every clip's usable range is where the camera or the subject is **moving**: trim the static head (before the move starts) and the static tail (after it stops) on every clip, before the beat table.
+- Find the move with a per-frame motion measure (difference between consecutive frames, GPU decode), then confirm both ends by eye at full size every 0.1 s.
+- Write the moving range for each clip in `EDIT.md`; the build refuses a shot outside it. A shot plays its move; a still hold only where the user asks for one (an end card, a hero freeze).
+- Measure it on the file the film plays (smoothed or interpolated), like the clean range.
+
+**Enforced in:** `GATE.md` G4 ("Moving range").
