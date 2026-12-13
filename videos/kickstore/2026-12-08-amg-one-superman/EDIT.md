@@ -79,6 +79,19 @@ Promise: "The Mercedes-AMG One in a Superman livery, shown in 4K for FiveM." Con
 - **Branded cards** (`renders/.../stills/final/`, 4K PNG and 1080p JPG, `stills/cards.js`), in this film's own design (the user: not the THRØNE release design): the film's feature callout (target ring, leader, underline, yellow mono index, white Inter title) on the same shots with the same words and numbers, 01 INTERIOR LED LIGHTS / COLOR CHANGEABLE (doors), 02 GLOW STAR LIGHTS / CHANGEABLE (stars), 03 4K & REFLECTIVE LIVERY (profile); 04 MERCEDES-AMG ONE / SUPERMAN EDITION on the wing, as the film's wing shot; the end card's yellow corner brackets and its AMG ONE · SUPERMAN EDITION / KICK STORE sign-off on every card. Leaders kept off the type and the type off the car, checked on every card.
 - Rendered with hyperframes 0.10.39: the drop's pinned 0.9.12 cannot start Chrome here (ICU data error); the pin is unchanged pending the user's approval.
 
+## Result (v12, approved 2026-12-13)
+
+![AMG One Superman preview](previews/amg-one-superman-preview.gif)
+
+![Thumbnail](previews/amg-one-superman-thumbnail-1280x720.jpg)
+
+| | |
+| --- | --- |
+| ![01 Interior LED lights](previews/amg-one-superman-card-01-1080p.jpg) | ![02 Glow star lights](previews/amg-one-superman-card-02-1080p.jpg) |
+| ![03 4K & reflective livery](previews/amg-one-superman-card-03-1080p.jpg) | ![04 Superman edition](previews/amg-one-superman-card-04-1080p.jpg) |
+
+Released as `kickstore/amg-one-superman/v12` with the 1080p share copy; the 4K master stays on the editing PC for the YouTube upload.
+
 ## v12: YouTube end screen (the user's v11 note, 2026-12-13)
 
 The end screen elements in YouTube Studio did not sit on the drawn frames, and the end card was too short. Now 33.6 s with a 6 s end card (40.09 s on): the two WATCH NEXT frames are exactly YouTube's video-element size and place, measured on the user's Studio screenshot (624x351 at 1080p, right column x 1194-1818, y 137-489 and 562-914), so the elements snap onto them; WATCH NEXT sits above the top frame; two light sweeps. Everything before 0:27.6 is v11 (chunks 0-5 reused). In Studio, drag the two video elements onto the bracketed frames.
