@@ -1,0 +1,13 @@
+/* WhyThoVerse brand tokens: Vox-style paper collage (cream paper, ink, marker red, highlighter yellow). */
+:root {
+  --bg: #f6f1e4;
+  --fg: #141210;
+  --muted: #6b6255;
+  --brand: #c8102e;
+  --accent: #f2c230;
+  --accent-2: #1f4e79;
+  --panel: rgba(246, 241, 228, 0.92);
+  --font-display: "Playfair Display", serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}

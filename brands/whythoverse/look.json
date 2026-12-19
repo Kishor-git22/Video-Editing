@@ -1,0 +1,12 @@
+{
+  "preset": "muted-editorial",
+  "intensity": 0.3,
+  "adjust": {
+    "contrast": 0.04,
+    "temperature": 0.02,
+    "vibrance": 0.06
+  },
+  "details": {
+    "vignette": 0.08
+  }
+}
