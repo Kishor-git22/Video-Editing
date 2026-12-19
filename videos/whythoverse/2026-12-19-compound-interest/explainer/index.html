@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- Brand tokens: replaced by scripts/new-video.ps1 from brands/<id>/brand.css. Kept inline so the renderer detects the fonts. -->
+    <style id="brand-tokens">
+/* WhyThoVerse brand tokens: Vox-style paper collage (cream paper, ink, marker red, highlighter yellow). */
+:root {
+  --bg: #f6f1e4;
+  --fg: #141210;
+  --muted: #6b6255;
+  --brand: #c8102e;
+  --accent: #f2c230;
+  --accent-2: #1f4e79;
+  --panel: rgba(246, 241, 228, 0.92);
+  --font-display: "Playfair Display", serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+    </style>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      WhyThoVerse: How compound interest works (Short/Reel, WTV-10). Built from templates/explainer-vox-9x16.
+        - One scene per shot: copy compositions/voxmap.html to a new file, keep the style kit, rewrite the SCENE part.
+        - Copy: edit each scene host's data-variable-values.
+        - Brand colours and fonts come from the brand-tokens block above.
+    -->
+    <div
+      id="main"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="48.4"
+      data-fps="60"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div
+        id="desk"
+        class="clip"
+        data-composition-id="desk"
+        data-composition-src="compositions/desk.html"
+        data-start="0"
+        data-duration="48.4"
+        data-track-index="1"
+        data-track-kind="graphics"
+        style="position: absolute; inset: 0; z-index: 1"
+      ></div>
+      <div
+        id="captions"
+        class="clip"
+        data-composition-id="captions"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="48.4"
+        data-track-index="2"
+        data-track-kind="captions"
+        style="position: absolute; inset: 0; z-index: 3"
+      ></div>
+      <audio id="vo" src="assets/audio/vo.wav" data-start="0" data-track-index="3"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
