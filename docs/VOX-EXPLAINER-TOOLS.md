@@ -42,7 +42,7 @@ uv pip install --system-certs --python E:\video-tools\venv\Scripts\python.exe "e
 
 ## Known issues
 
-- **Broken Chrome cache:** the Chrome that HyperFrames 0.9.12 uses (`~\.cache\hyperframes\chrome\chrome-headless-shell\win64-152.0.7977.30`) is missing `icudtl.dat` and its DLLs, so `check` and `snapshot` fail with "Invalid file descriptor to ICU data". Until it is reinstalled, set `HYPERFRAMES_BROWSER_PATH` to the intact `win64-158.0.8127.107\chrome-headless-shell-win64\chrome-headless-shell.exe` in that folder.
+- **Broken Chrome cache (fixed 2026-12-19):** the Chrome cached for HyperFrames 0.9.12 had lost `icudtl.dat` and its DLLs, so `check` and `snapshot` failed with "Invalid file descriptor to ICU data". `npx hyperframes@0.9.12 browser ensure --force` downloaded it again (free, Chrome for Testing); `HYPERFRAMES_BROWSER_PATH` is no longer needed. If it happens again after a disk cleanup, run the same command. Plain `doctor` does not notice the missing files.
 - **Known check warnings:** `hyperframes check` on the scene kit passes with two known warnings: the large style-kit file (535 lines) and D3D shader-compiler notes (X3595).
 
 ## Not added: FreeVideo

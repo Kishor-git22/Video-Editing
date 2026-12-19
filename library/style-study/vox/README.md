@@ -17,6 +17,16 @@ A library for studying great Vox-style explainers and turning what they do into 
 5. **Distil.** Write the breakdown's "Lessons for the build". A lesson moves to `lessons.md` once it holds in two or more references (or the user says so), with the breakdowns that show it.
 6. **Use.** Before planning an explainer, read `lessons.md`. Each lesson names how the build does it (a `templates/explainer-vox-9x16` helper, a GSAP ease, a sound from `library/sounds` or earshot). After the user's notes, mark which lessons held and which did not.
 
+## Filling the columns
+
+The study tools are in `library/style-study/tools/`:
+
+- **`words.py`:** Whisper word start times for a reference (`words.json` beside its download). Run it with a Python that has torch and transformers, e.g. `E:\tts\chatterbox\Scripts\python.exe -I library/style-study/tools/words.py renders/_style-study/vox/<id>/source.mp4`.
+- **`annotate.js`:** fills every empty measurable cell. It reads frame changes on the GPU to fill "Cut in" (hard or gradual) and "Motion" (still, slow, moving or fast). It fills a sound cue's "What it is" (voice on a word start, or not) and its "On screen" shot. Run `node library/style-study/tools/annotate.js <id>`.
+- **`fill-shots.js`:** writes hand notes into the empty "Picture" and "Type" cells from a small JSON file.
+
+All three leave filled cells alone, so hand-written notes are never overwritten.
+
 ## What the numbers miss
 
 - **Stepped camera moves:** the scene detector reads a fast move in stop-motion steps as several short cuts (see `user-ref-tabletop-reel`, shots 02 to 05). Check every shot under ~0.3 s against its cut strip.
