@@ -4,8 +4,8 @@ Explainer, not a footage drop: there are no clips, so G4 (clean ranges), G7 (foo
 
 ## User's choices
 
-- Music: (to be picked from the options page)
-- Style stills: (to be approved)
+- Music: **M4, Eine kleine Nachtmusik, Rondo** (picked 2026-12-20)
+- Style stills: **all nine approved as shown** (2026-12-20)
 
 ## Narration
 
@@ -69,3 +69,28 @@ Each picture lands about 0.2 s before its word. Real objects are photos (public 
 - Built in `explainer/` from `templates/explainer-vox-9x16`: one paper desk with seven stations, and the camera travels between them in stop-motion steps (lessons L7, L8). Captions come from `tools/make-captions.js`.
 - Waiting on the user, before any render: the music pick (M1, M2, M4 or M5) and approval of one still per scene, on the private preview page.
 - Sound plan, made with earshot: a paper slap on each label, an airy whoosh on each camera trip, a marker stroke on each highlighter.
+
+## Five-pillar review: approved choices (2026-12-20)
+
+- Music: M4, *Eine kleine Nachtmusik*, Rondo, about 15 dB under the voice (measured), swelling into the closing hold.
+- Picture: all nine stills approved as shown. Photos stay black-and-white halftone.
+- No piggy bank: coin stacks and bars carry "what you put in".
+- Credit card: the plain card made in the set.
+- Sound: paper slaps on labels landing, airy whooshes on camera trips and a marker stroke on each highlighter, all made in code with earshot. Mix at -14 LUFS, true peak at or below -1 dBTP.
+- Delivery: 1080 × 1920, 60 fps, GPU encode (h264_vulkan). No 4K and no upload until asked.
+
+## Iteration 1 render (2026-12-20): checks
+
+- `renders/whythoverse/2026-12-19-compound-interest/short.mp4`: 1080 × 1920, 60 fps, 48.4 s, h264_vulkan QP 17 plus AAC 256k. It was made with `tools/render-gpu.sh`; the audio comes from `tools/make-mix.js`.
+- G12, every frame compared with the PNG source: 2904 frames, worst 43.46 dB PSNR-Y, none under 38 dB, no jumps.
+- `qc.ps1`: 0 errors, 0 warnings.
+- video-director `qa_video.py`:
+  - Pass: frame 0, flashes, loudness (-14.8 LUFS, true peak -3.3 dBTP).
+  - "Pops" warning: these are the planned paper slaps and voice onsets.
+  - "Silence before peak" warning: the closing 1.7 s holds the last line over the soft end of the Rondo phrase.
+- G1: every frame of every camera trip was looked at in the full-size render (8 trips): no glitches or torn frames.
+- Fixed before showing (see `claude-lessons/log/2026-12-whythoverse-compound-interest.md`):
+  - frame 0 was an empty desk;
+  - the desk was empty on "A shortcut:";
+  - the AAC true peak was over -1 dBTP;
+  - the music bed was about 40 dB under the voice.

@@ -402,7 +402,7 @@ await Promise.all([document.fonts.load(`${FONT.blackW} 80px ${FONT.black}`, 'AVG
    Times are the narration's line starts (E:\tts\wtv-ci\timing.json); each picture lands about 0.2 s before its word.
    ███████████████████████████████████████████████████████████████████████████████████████████████████████████████████ */
 const CUE = {
-  lakh: .10, years: 1.48, rate: 2.74, three: 4.40, six: 5.70, sameMoney: 7.85, sameRate: 8.80,
+  lakh: 0, years: 1.48, rate: 2.74, three: 4.40, six: 5.70, sameMoney: 7.85, sameRate: 8.80,
   compound: 9.85, simple: 12.40, compoundRow: 15.25, growth: 19.10,
   year1: 21.05, year20: 23.60,
   shortcut: 27.20, divide: 28.20, nine: 30.05, doubles: 30.95,
@@ -545,7 +545,7 @@ function draw(t) {
   growYarn.visible = gk > 0; growYarn.lay(gk > 0 ? compRow.slice(0, Math.max(2, Math.ceil(gk * 20))).map((m) => [m.position.x, m.userData.h + .06, m.position.z]) : [], 2);
   open(stacksUp, t, CUE.growth + .3, 13); slap(y1Tag, t, CUE.year1, 14); slap(y20Tag, t, CUE.year20, 15);
   // station 4
-  open(ruleUp, t, CUE.divide, 16); ruleCard.userData.swipe(onTwos(t) < CUE.divide + .45 ? 0 : poses([.2, .6, 1], t, CUE.divide + .45));
+  open(ruleUp, t, CUE.shortcut + .25, 16); ruleCard.userData.swipe(onTwos(t) < CUE.divide + .45 ? 0 : poses([.2, .6, 1], t, CUE.divide + .45));
   slap(nineTag, t, CUE.nine, 17); slap(calB, t, CUE.doubles, 18); slap(eightTag, t, CUE.doubles + .25, 19); slap(coinA, t, CUE.doubles + .6, 20); slap(coinB, t, CUE.doubles + 1.2, 21); slap(twiceTag, t, CUE.doubles + 1.35, 22);
   // station 5
   open(bothUp, t, CUE.bothWays, 23); bothCard.userData.swipe(onTwos(t) < CUE.bothWays + .6 ? 0 : poses([.16, .5, .84, 1], t, CUE.bothWays + .6));

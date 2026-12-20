@@ -1,0 +1,11 @@
+# WhyThoVerse "How compound interest works": corrections
+
+Drop `videos/whythoverse/2026-12-19-compound-interest/`. Mistake ids: [MISTAKES.md](../MISTAKES.md).
+
+| Round | The user said | What was wrong | Root cause | Id | Fixed by |
+| --- | --- | --- | --- | --- | --- |
+| v0 stills (self) | — | The first session's five photos (rupee notes, piggy bank, calendar, coins, pennies) had no recorded source or licence | Downloaded with the licence-checking script, but the file titles were never written down | M13 | Every photo and track re-sourced from Wikimedia Commons with its page and licence in `CREDITS.md`; the old files are not used, and the unmatched track (Pineapple Rag) is not offered |
+| v1 render (self) | — | Frame 0 was an empty desk: the card and the coin landed at 0.10 s | The first cue was timed to the voice's first word, not to the first frame (rule 3: hook first) | M9 | `CUE.lakh` set to 0: the hook frame opens on ₹1,00,000 and the coin. Check frame 0 on the hook sheet of every render |
+| v1 render (self) | — | 27.45-28.2 s held an empty desk while the voice said "A shortcut:" | The card was cued to "divide", the next line, so the station had nothing for the line before it | M6 | The rule-of-72 card opens as the camera arrives (27.45 s); the highlight on "72" stays on "divide" |
+| v1 render (self) | — | The delivered file peaked at +1.7 dBTP although the mix measured -1.4 dBTP | The AAC encoder overshoots by about 3-4 dB on the sharp paper slaps; the mix was checked, the encoded file was not | M10 | `make-mix.js` now low-passes at 15.5 kHz, limits, normalises, then limits again at -5 dBFS; the encoded file measures -14.8 LUFS, -3.3 dBTP (the overshoot varied from 1 to 4 dB between runs). Measure loudness on the delivered file, never only on the mix |
+| v1 render (self) | — | The music bed sat about 40 dB under the voice (nearly inaudible), not the "about 16 dB under" the preview page and plan stated; the approved sample had the same imbalance | The bed used a fixed 0.16 gain on a recording that is itself very quiet (-33 LUFS), and the balance was never measured | M10 | `make-mix.js` levels the bed on its own to -37 LUFS (measured about 15 dB under the voice after the final levelling) and swells it into the closing hold. Measure the bed against the voice in a pause, never assume from a gain value |

@@ -29,7 +29,7 @@ An explainer, not a product drop: no raw footage. Everything on screen comes fro
 - Resolution: 1080 x 1920, 60 fps; 1080p until approved
 - Length: about 40 s
 - Voice: Chatterbox (MIT, local), Kokoro af_heart reference, one take per paragraph, Whisper-checked
-- Music: Claude offers 3-6 free (CC0) options; picked:
+- Music: Claude offered 4 public-domain options; picked by the user on 2026-12-20: **M4, Mozart, Eine kleine Nachtmusik K. 525, IV Rondo** (public domain, source in `CREDITS.md`)
 - End card: none; last frame holds the payoff line
 - On screen, always: "Education, not investment advice."
 - Transitions: torn-paper wipes and whooshes, as approved in "What if the Sun disappeared?" v6
