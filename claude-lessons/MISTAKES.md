@@ -4,14 +4,14 @@ Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Gei
 
 | Id | Mistake | Videos |
 | --- | --- | --- |
-| M1 | Visible glitches in effects and mattes | Geisha, Whey Doctor, THRØNE, AMG One |
+| M1 | Visible glitches in effects and mattes | Geisha, Whey Doctor, THRØNE, AMG One, ONE PIECE |
 | M2 | A hero transition "not perfect" or "like a bug", round after round | Geisha, THRØNE |
 | M3 | Reusing an idea that already failed | Geisha → THRØNE, AMG One |
 | M4 | Capture junk left in the video | Geisha, THRØNE, AMG One |
 | M5 | Picture quality lost by my own processing | Geisha, Whey Doctor, THRØNE, AMG One |
 | M6 | Edit not locked to the music | Geisha, Whey Doctor |
 | M7 | Over-graded, or copying someone else's colours | Geisha, Whey Doctor, BUSINESS_MLO_02 |
-| M8 | Stock-looking or too few transitions, picked for the user | Geisha, THRØNE, AMG One |
+| M8 | Stock-looking or too few transitions, picked for the user | Geisha, THRØNE, AMG One, ONE PIECE |
 | M9 | Delivery format missed | Geisha, THRØNE, AMG One |
 | M10 | Waiting, CPU instead of GPU, "no sound" | Geisha, Whey Doctor, THRØNE |
 | M11 | Corrupt frames shipped: checks sampled the video instead of comparing every frame | BUSINESS_MLO_02 |
@@ -29,12 +29,14 @@ Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Gei
 - Geisha v10-v11: the world swap "seems to have bugs, rectify it from each and every frame", then "is like a bug, it's very bad".
 - THRØNE v3: "0:23 need to correct the spoiler": the pop-out's matte caught only bits of the thin rear wing, which floated on the bar.
 - Whey Doctor: a -22° hue shift looked fine in a small preview and turned the shirt green at full size.
+- ONE PIECE v1: strips of 11 spoiler types stitched on one car: "what is it about, it's just a bug". A title half behind the car: "like a bug".
 
 **Root cause:** effects were judged on half-size previews, contact sheets or a few stills. EffectCraft's Fill effect does not even apply below full resolution, so the preview lies. Automatic mattes (SAM propagation, brightness keys) were trusted between prompted frames; their gaps and jagged edges only show at full size and only when the background behind the cut-out changes.
 
 **Fix:**
 - Every frame of every transition and every matte range is checked at full resolution (`effectcraft-cli render-frame`, not `--max-side`), as a contact strip of every frame across the range.
 - Thin and dark parts (wings, spoilers, trim, mirrors) are prompted on every frame where the background differs, not left to propagation.
+- When the user says an effect "looks like a bug", find the fault before replacing the idea. Test every matte with a solid bright fill behind the subject: holes in dark glass and trim do not show on the normal picture (ONE PIECE title, v1 to v3).
 - No brightness keys as car masks; no effect drawn along a matte's edge.
 
 **Enforced in:** `GATE.md` G1; `docs/PIPELINE.md` self-check list.
@@ -137,6 +139,7 @@ Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Gei
 - Geisha reel 1: "very entry level"; reel 4: the light surge is "like a fresher or a kid skill".
 - Geisha v7: "only a few transitions, why no new ones?"
 - THRØNE v1: "give me a list of transitions along with their preview so I will choose", then "I need real preview to select".
+- ONE PIECE v1: six custom shader wipes (glass, fluted, dial, slit-scan, door, slices): "these are basic things". Custom code is not enough: a filter or wipe over two flat shots still reads as basic.
 
 **Root cause:** Claude chose the transitions itself, and fell back on whole-frame moves and stock flashes. Once the user picked 12 from a menu of real previews, those 12 were "very good".
 

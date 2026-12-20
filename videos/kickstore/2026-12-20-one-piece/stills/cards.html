@@ -1,0 +1,119 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;src:url(/inter.woff2);font-weight:100 900}
+:root{--brand:#f5c518;--red:#d0102a;--ink:#2b2019;--paper:#e6dcc4;--white:#fff}
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;font-family:Inter;color:var(--ink);background:#0b0a0a}
+.paper{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(90,60,25,0) 45%,rgba(90,60,25,.42) 100%),var(--paper)}
+.paper svg{position:absolute;inset:0;width:100%;height:100%;opacity:.3;mix-blend-mode:multiply}
+.pic{position:absolute;overflow:hidden;border:5px solid var(--ink);background-repeat:no-repeat;background-color:#111}
+.abs{position:absolute}
+.fit{position:absolute;white-space:nowrap;font-weight:800;line-height:1;transform-origin:0 0}
+</style><body><script>
+const n=new URLSearchParams(location.search).get("n"),$=(h)=>{const t=document.createElement("template");t.innerHTML=h.trim();document.body.append(t.content)};
+const paper=()=>$(`<div class="paper"><svg><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="5" seed="7"/><feColorMatrix values="0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .15 0 0 0 1.5 -.55"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg></div>`);
+// pic: show the region sx,sy with width sw (source pixels of a 3840 x 2160 frame) in a box
+const pic=(src,[x,y,w,h],[sx,sy,sw],inner="",clip="")=>{const k=w/sw;$(`<div class="pic" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background-origin:border-box;background-image:url(/f/${src}.jpg);background-size:${3840*k}px ${2160*k}px;background-position:${-sx*k}px ${-sy*k}px;${clip}">${inner}</div>`)};
+// fit: one line of type stretched to an exact width and cap height, like the film's WANTED poster
+const fit=(t,x,base,w,cap,css="")=>{$(`<div class="fit" style="left:0;top:0;font-size:200px;${css}">${t}</div>`);const e=document.body.lastElementChild,r=e.getBoundingClientRect(),CAP=.727*200,ky=cap/CAP;e.style.transform=`translate(${x}px,${base}px) scale(${w/r.width},${ky}) translateY(-${200*.5+CAP/2}px)`;return e};
+const build={
+  // Thumbnail: the car (film frame 65, cut-out 32) drives out of a WANTED poster. The automatic cut-out misses the tyres, lip, diffuser,
+  // far mirror and glass edges, so those outlines are traced by hand on enlarged crops (crop corner and zoom in G).
+  car(css){
+    const G={f:[180,1180,2],t:[1000,1180,2],r:[2840,900,2],m:[1200,500,4],a:[1100,260,1],b:[1500,260,1]};
+    const at=(g,...p)=>p.map(([x,y])=>[(G[g][0]+x/G[g][2])/2,(G[g][1]+y/G[g][2])/2]);
+    const lip=at("f",[580,85],[572,200],[590,270],[640,360],[720,460],[800,535],[900,610],[1000,685],[1100,745],[1200,795],[1255,818],[1300,805],[1400,748],[1650,730]);
+    const tyreF=at("t",[250,520],[275,640],[320,740],[390,820],[480,865],[600,888],[720,882],[830,850],[930,790],[1020,690],[1080,580],[1115,480]);
+    const sill=at("t",[1250,545],[1260,605],[1295,622]).concat([[1411,665],[1418,629]]);
+    const tyreR=at("r",[168,560],[170,640],[195,750],[240,860],[310,950],[400,1008],[500,1028],[600,1010],[720,950],[810,860],[890,760],[940,660],[955,590]);
+    const diff=at("r",[905,740],[940,740],[1200,715],[1205,805],[1350,765],[1520,690],[1560,600],[1605,475],[1510,525]);
+    const pillar=at("m",[330,690],[500,660],[620,605],[800,490],[960,400],[1210,265],[1500,105],[1700,5]);
+    const f=at("a",[656,178],[614,190],[535,235],[446,287]),r=at("b",[992,139],[1063,166],[1152,204],[1206,230],[1265,255]);
+    const poly=(p,c="#fff")=>`<polygon fill="${c}" points="${p.join(" ")}"/>`;
+    const drop=[...lip,...at("t",[60,720],[300,720]),...tyreF.slice(2),...sill,...tyreR.slice(3),...diff.slice(0,-1),[1920,700],[1920,1080],[0,1080],[0,lip[0][1]]];
+    const mask=poly(drop,"#000")+poly([...pillar,[pillar.at(-1)[0],150],[640,150],[640,pillar[0][1]]],"#000")
+      +poly([...lip,...at("f",[1690,420],[1000,0],[580,0])])+poly([...tyreF,...at("t",[1115,300],[250,300])])+poly([...tyreR,...at("r",[955,400],[170,450])])
+      +poly([[1411,620],[1411,665],...tyreR.slice(3,5),...at("r",[300,560])])+poly([...diff,...at("r",[1300,640],[1300,480],[950,590])])+poly(at("m",[950,405],[940,320],[960,220],[1010,145],[1080,105],[1155,100],[1195,165],[1215,260],[1000,420]))
+      +poly([...pillar,...at("m",[1700,300],[500,1000])])
+      +poly([[f[0][0]+75,f[0][1]+4],...f,[f[3][0],f[3][1]+60],[f[0][0]+75,f[0][1]+110]])+poly([[r[0][0]-35,r[0][1]+5],...r,[r[4][0],r[4][1]+50],[r[0][0]-35,r[0][1]+75]]);
+    return this.masked("/m/m_00032.png","/f/side-left-day/0065.jpg",mask,css)},
+  masked(matte,photo,mask,css){
+    return `<svg class="abs" viewBox="0 0 1920 1080" style="left:0;top:0;width:1920px;height:1080px;${css}"><defs>
+      <filter id="lv" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="1.45" intercept="-.09"/><feFuncG type="linear" slope="1.45" intercept="-.09"/><feFuncB type="linear" slope="1.45" intercept="-.09"/></feComponentTransfer></filter>
+      <mask id="m" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><g style="filter:blur(.6px)"><image href="${matte}" width="1920" height="1080" filter="url(#lv)"/>${mask}</g></mask></defs>
+      <image href="${photo}" width="1920" height="1080" mask="url(#m)"/></svg>`},
+  // ---------- shared look: night city, burnt poster paper, worn ink, smoke and embers
+  set(smokes){
+    let seed=11;this.rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    $(`<div class="abs" style="inset:-60px;filter:blur(5px) brightness(1.15) saturate(1.25);background:url(/f/burnout-side-night/0010.jpg) -1130px -20px/3300px auto"></div>`);
+    $(`<div class="abs" style="inset:0;background:radial-gradient(circle at 50% 55%,rgba(208,16,42,.5),rgba(8,8,14,.1) 45%,rgba(8,8,14,.72) 100%)"></div>`);
+    smokes.forEach((a)=>this.smoke(...a));
+    $(`<svg width="0" height="0" class="abs"><filter id="rag" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".021" numOctaves="5" seed="4"/><feDisplacementMap in="SourceGraphic" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <filter id="wear" x="-2%" y="-5%" width="104%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05 .11" numOctaves="4" seed="9"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -11 8.7"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>`);
+  },
+  smoke(x,y,w,h,o,flip=""){$(`<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden;mix-blend-mode:screen;opacity:${o};transform:${flip};-webkit-mask-image:radial-gradient(closest-side,#000 25%,transparent)"><div style="width:100%;height:100%;filter:grayscale(1) contrast(1.35) brightness(.95);background:url(/f/burnout-side-night/0310.jpg) ${-2960*w/880}px ${-260*w/880}px/${3840*w/880}px auto"></div></div>`)},
+  sheet(css,draw,folds=[["90deg",34],["90deg",67],["180deg",50]]){
+    $(`<div class="abs sheet" style="${css};filter:drop-shadow(0 26px 46px rgba(0,0,0,.85))"></div>`);
+    const w=document.body.lastElementChild,n0=document.body.children.length;
+    $(`<div class="abs" style="inset:0;filter:url(#rag)"><div class="paper" style="box-shadow:inset 0 0 26px 10px #2a1406,inset 0 0 90px 24px rgba(96,52,16,.85)"></div></div>`);
+    draw();
+    for(const [a,p] of folds)$(`<div class="abs" style="inset:14px;background:linear-gradient(${a},transparent ${p-1.2}%,rgba(60,30,8,.26) ${p}%,rgba(255,250,230,.4) ${p+.12}%,transparent ${p+1.3}%)"></div>`);
+    [...document.body.children].slice(n0).forEach((e)=>w.append(e));
+  },
+  embers(){
+    const rnd=this.rnd;
+    for(let k=0;k<70;k++){const x=rnd()*1920,y=rnd()*1080,r=1.5+rnd()**3*7,o=.35+rnd()*.65;if(Math.abs(x-960)<640&&y>280&&y<860&&r>3)continue;$(`<div class="abs" style="left:${x}px;top:${y}px;width:${r*(1+rnd()*1.6)}px;height:${r}px;border-radius:50%;transform:rotate(${-50+rnd()*40}deg);background:#ffd98a;opacity:${o};box-shadow:0 0 ${r*3}px ${r}px rgba(255,110,20,.75)"></div>`)}
+    $(`<div class="abs" style="inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 62%,rgba(0,0,0,.6) 100%)"></div>`)
+  },
+  rays(box,a,b,glow){$(`<div class="abs" style="left:${box[0]}px;top:${box[1]}px;width:${box[2]}px;height:${box[3]}px;overflow:hidden;border:9px solid var(--ink);background:radial-gradient(circle at 50% 60%,${glow}),repeating-conic-gradient(from 3deg at 50% 60%,${a} 0 5deg,${b} 5deg 10deg)"><div style="position:absolute;inset:0;box-shadow:inset 0 0 120px 20px rgba(40,0,6,.75)"></div></div>`)},
+  title(t,x,base,w,cap,color="var(--ink)"){fit(t,x,base,w,cap,`font-weight:900;color:${color};filter:url(#wear)`)},
+  print(src,crop,rot){ // one big photo on burnt paper
+    this.set([[-420,520,960,730,.55,"scaleX(-1)"],[1240,300,900,680,.9]]);
+    this.sheet(`left:110px;top:36px;width:1700px;height:1008px;transform:rotate(${rot}deg)`,()=>{
+      pic(src,[60,58,1580,889],crop,`<div style="position:absolute;inset:0;box-shadow:inset 0 0 70px rgba(0,0,0,.55)"></div>`,"border-width:8px")},[]);},
+  1(){this.print("burnout-side-night/0310",[0,0,3840],-2);this.smoke(1280,120,820,620,.8);this.smoke(-200,760,760,480,.5,"scaleX(-1)");this.embers()},
+  2(){
+    this.set([[-420,420,960,730,.9,"scaleX(-1)"],[1240,520,900,680,.6]]);
+    this.sheet("left:300px;top:-34px;width:1320px;height:1150px;transform:rotate(3deg)",()=>{
+      this.rays([74,92,1172,966],"#f5c518","#d98a0c","rgba(255,250,215,.9),rgba(255,236,150,.4) 26%,rgba(0,0,0,0) 52%")});
+    $(`<div class="abs" style="left:250px;top:800px;width:1420px;height:150px;transform:rotate(9deg);background:radial-gradient(closest-side,rgba(10,4,2,.85),rgba(10,4,2,0));filter:blur(10px)"></div>`);
+    $(this.carRight("transform-origin:0 0;transform:translate(62px,118px) scale(.985);filter:drop-shadow(0 30px 26px rgba(0,0,0,.7)) contrast(1.04) saturate(1.08)"));
+    this.smoke(-60,600,700,500,.45,"scaleX(-1)");this.embers()},
+  3(){this.print("door-open/0170",[0,0,3840],2);this.embers()},
+  4(){
+    this.set([[-420,520,960,730,.55,"scaleX(-1)"],[1240,300,900,680,.9]]);
+    const card=(x,y,w,h,rot,src,crop,t)=>this.sheet(`left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg)`,()=>{
+      pic(src,[40,40,w-80,h-154],crop,`<div style="position:absolute;inset:0;box-shadow:inset 0 0 50px rgba(0,0,0,.5)"></div>`,"border-width:6px");
+      this.title(t,48,h-48,w-96,46,"#b00d22")},[]);
+    card(70,26,880,520,-2.5,"wanted-poster/0060",[640,470,2500],"WANTED POSTER");card(960,40,890,510,2,"cockpit/0040",[330,640,2500],"KATANA GEAR LEVER");
+    card(60,540,890,515,1.8,"interior-swords/0060",[1500,620,2340],"SWORDS ON THE SEAT");card(970,545,890,510,-2.2,"banner-day/0110",[700,790,2200],"WINDSHIELD BANNER");
+    this.embers()},
+  5(){
+    this.set([[-420,520,960,730,.55,"scaleX(-1)"],[1240,300,900,680,1],[1420,480,900,680,.9,"scaleY(-1)"]]);
+    this.sheet("left:300px;top:-34px;width:1320px;height:1150px;transform:rotate(-3deg)",()=>{
+      this.title("WANTED",74,286,1172,206);this.rays([74,318,1172,530],"#d0102a","#8d0a1c","rgba(255,214,90,.85),rgba(245,120,24,.35) 26%,rgba(0,0,0,0) 52%");this.title("ONE PIECE",74,1062,1172,158,"#b00d22")});
+    $(`<div class="abs" style="left:250px;top:800px;width:1420px;height:150px;transform:rotate(-9deg);background:radial-gradient(closest-side,rgba(10,4,2,.85),rgba(10,4,2,0));filter:blur(10px)"></div>`);
+    $(this.car("transform-origin:0 0;transform:translate(26px,98px) scale(.985);filter:drop-shadow(0 30px 26px rgba(0,0,0,.7)) contrast(1.06) saturate(1.1)"));
+    this.smoke(1260,600,700,500,.45);this.smoke(-140,690,700,480,.5,"scaleX(-1)");this.embers()},
+  // the car's other side (film frame 220, cut-out 55), gaps traced the same way
+  carRight(css){
+    const G={r:[140,850,2],t:[2200,1050,2],l:[2500,1100,2],g:[600,250,2],m:[2200,400,4]};
+    const at=(g,...p)=>p.map(([x,y])=>[(G[g][0]+x/G[g][2])/2,(G[g][1]+y/G[g][2])/2]);
+    const poly=(p,c="#fff")=>`<polygon fill="${c}" points="${p.join(" ")}"/>`;
+    const tail=at("r",[60,250],[95,400],[130,500],[312,597],[330,560],[720,650]);
+    const tyreR=at("r",[720,560],[725,640],[760,730],[810,820],[880,905],[980,965],[1080,995],[1180,1000],[1300,975],[1400,925],[1480,850],[1530,760]);
+    const tyreF=at("t",[262,560],[270,660],[300,770],[350,860],[430,950],[540,1010],[650,1038],[760,1038],[880,1010],[990,950],[1080,860],[1140,770]);
+    const nose=at("t",[1370,930],[1580,945],[1765,1018]).concat(at("l",[1200,917],[1300,870],[1400,805],[1500,730],[1600,640],[1700,520],[1760,420],[1800,300],[1802,250]));
+    const glass=at("g",[690,370],[800,325],[900,290],[1000,255],[1100,215],[1200,185],[1300,160],[1440,120],[1560,78]);
+    const pillar=at("m",[0,30],[120,100],[300,210],[500,320],[700,445],[900,560],[1150,705],[1300,780],[1480,815]);
+    const drop=[...tail,...tyreR.slice(1,11),...at("r",[1722,854]),...at("t",[55,802],[92,780]),...at("t",[280,740]),...tyreF.slice(2,11),...at("t",[1365,870]),...nose,[1920,nose.at(-1)[1]],[1920,1080],[0,1080],[0,tail[0][1]]];
+    const mask=poly(drop,"#000")+poly([...glass,...at("g",[1560,-100],[700,-100],[640,355])],"#000")+poly([...pillar,...at("m",[1480,-400],[0,-400])],"#000")
+      +poly([...tail,...at("r",[740,400],[300,200])])+poly([...tyreR,...at("r",[1650,760],[1700,750],[1600,300],[800,250])])+poly([...at("r",[1400,700],[1480,850],[1722,852],[1700,600])])
+      +poly([...tyreF,...at("t",[1365,870],[1340,600],[1200,300],[300,300])])+poly([...at("t",[90,600],[92,780],[290,745],[300,500])])
+      +poly([...nose,...at("l",[1822,170],[1826,90],[1800,32],[1600,100],[1200,300],[770,500])])+poly([...glass,...at("g",[1560,300],[900,500],[500,500],[620,372])])
+      +poly([...pillar,...at("m",[1400,1000],[0,300])])+poly(at("m",[550,360],[545,260],[590,170],[680,175],[745,215],[785,290],[805,400],[805,510]));
+    return this.masked("/m/r_00055.png","/f/side-right-day/0220.jpg",mask,css)},
+};
+document.fonts.load("800 20px Inter").then(()=>{build[n]();
+});
+</script>
