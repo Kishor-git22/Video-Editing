@@ -1,10 +1,14 @@
 // Renders the film on the GPU: serves the page and the graded frames to headless Chrome (WebGL2) and saves raw frames.
 // usage: node render.js stills <beat,beat,...> <outDir>      full-size JPGs
 //        node render.js raw [from] [to]                      raw frames (skips the ones already there)
-//        node render.js encode <out.mp4>                     h264_vulkan in 120-frame chunks, each checked against the raw frames
+//        node render.js encode <out.mp4>                     h264_vulkan in chunks, each checked against the raw frames
+//        node render.js upscale                              4K copies of the graded frames (libplacebo on the GPU), for the 4K master
+//        node render.js film <out.mp4> [frame,frame]         raw + encode in batches, deleting raw frames as it goes (45 GB otherwise);
+//                                                            with frames, redo only the batches holding them and keep the other chunks
+// Set SCALE=2 for 4K; stills, raw, encode and film all follow it.
 const http = require("http"), fs = require("fs"), path = require("path"), { spawn, spawnSync, execFileSync } = require("child_process");
-const W = 1920, H = 1080, FPS = 30, BEAT = 60 / 171, WORK = "F:/claude-render/onepiece", RAW = `${WORK}/raw`, SIZE = W * H * 4, QP = "16", MIN_PSNR = 38;
-const MATTE = `${WORK}/matte-png`; // SAM 2 cut-out (EffectCraft Object Matte) of the car in side-right-day, frames 165-226
+const SCALE = process.env.SCALE === "2" ? 2 : 1, W = 1920 * SCALE, H = 1080 * SCALE, FPS = 30, BEAT = 60 / 171, WORK = "F:/claude-render/onepiece", RAW = `${WORK}/raw${SCALE === 2 ? "-4k" : ""}`, BATCH = 120, CHUNK = BATCH / SCALE ** 2, SRC = SCALE === 2 ? "f4k" : "f", SIZE = W * H * 4, QP = SCALE === 2 ? "18" : "16", MIN_PSNR = 38;
+const MATTE = `${WORK}/matte-png`; // SAM 2 cut-out (EffectCraft Object Matte) of the car: m_ side-left-day on odd frames, r_ side-right-day frames 165-226
 const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".jpg": "image/jpeg", ".png": "image/png", ".woff2": "font/woff2" };
 const [, , cmd, a1, a2] = process.argv;
@@ -16,8 +20,9 @@ function ff(args, input, cwd) {
 }
 // Only these paths are served, and only to this machine.
 function file(p) {
-  if (/^\/(f\/[\w-]+\/\d+\.jpg|poster\.json|inter\.woff2)$/.test(p)) return WORK + p;
-  if (/^\/m\/r_\d+\.png$/.test(p)) return `${MATTE}/${path.basename(p)}`;
+  if (/^\/f\/[\w-]+\/\d+\.jpg$/.test(p)) return `${WORK}/${SRC}${p.slice(2)}`;
+  if (/^\/(poster\.json|inter\.woff2)$/.test(p)) return WORK + p;
+  if (/^\/m\/[mr]_\d+\.png$/.test(p)) return `${MATTE}/${path.basename(p)}`;
   if (/^\/(film\.html|film\.js|scenes\.js|shaders\.js)$/.test(p)) return __dirname + p;
   return null;
 }
@@ -44,7 +49,7 @@ function run(pick, save) {
       if (!m || !fs.existsSync(m)) { s.statusCode = 404; return s.end(); }
       s.setHeader("content-type", TYPES[path.extname(m)]); fs.createReadStream(m).pipe(s);
     }).listen(0, "127.0.0.1", () => {
-      chrome = spawn(CHROME, ["--headless=new", "--use-angle=d3d11", "--enable-gpu", "--disable-background-timer-throttling", "--no-first-run", `--user-data-dir=${WORK}/prof`, `http://127.0.0.1:${srv.address().port}/film.html`], { stdio: "ignore" });
+      chrome = spawn(CHROME, ["--headless=new", "--use-angle=d3d11", "--enable-gpu", "--disable-background-timer-throttling", "--no-first-run", `--user-data-dir=${WORK}/prof`, `http://127.0.0.1:${srv.address().port}/film.html?s=${SCALE}`], { stdio: "ignore" });
     });
   });
 }
@@ -60,8 +65,9 @@ async function raw() {
   fs.writeFileSync(`${RAW}/total.txt`, String(total));
   console.log("RAW-DONE", total);
 }
+const chunkFile = (i) => `c${SCALE === 2 ? "4k" : ""}${String(i).padStart(2, "0")}.mp4`;
 function chunk(i, start, k) {
-  const buf = Buffer.concat(Array.from({ length: k }, (_, j) => fs.readFileSync(rawFile(start + j)))), out = `${WORK}/c${String(i).padStart(2, "0")}.mp4`, log = `c${i}.log`;
+  const buf = Buffer.concat(Array.from({ length: k }, (_, j) => fs.readFileSync(rawFile(start + j)))), out = `${WORK}/${chunkFile(i)}`, log = `c${i}.log`;
   for (let t = 1; t <= 10; t++) {
     ff(["-init_hw_device", "vulkan=vk:0", "-filter_hw_device", "vk", ...RGBA, "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=nv12,hwupload", "-c:v", "h264_vulkan", "-rc_mode", "cqp", "-qp", QP, "-g", "15", "-flags", "+cgop", "-tune", "hq", "-usage", "record", "-content", "rendered", "-profile", "high", out], buf);
     ff(["-hwaccel", "cuda", "-i", out, ...RGBA, "-lavfi", `[1:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[r];[0:v]format=yuv420p[e];[e][r]psnr=stats_file=${log}:shortest=1`, "-f", "null", "-"], buf, WORK);
@@ -74,14 +80,44 @@ function chunk(i, start, k) {
 }
 function encode() {
   const total = Number(fs.readFileSync(`${RAW}/total.txt`, "utf8")), list = [];
-  for (let s = 0, i = 0; s < total; s += 120, i++) list.push(`file '${chunk(i, s, Math.min(120, total - s))}'`);
+  for (let s = 0, i = 0; s < total; s += CHUNK, i++) list.push(`file '${chunk(i, s, Math.min(CHUNK, total - s))}'`);
+  join(list);
+}
+function join(list) {
   fs.writeFileSync(`${WORK}/list.txt`, list.join("\n") + "\n");
   execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-i", "list.txt", "-c", "copy", "-bsf:v", "h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0", path.resolve(a1)], { cwd: WORK, stdio: "inherit" });
   console.log("ENCODE-DONE", a1);
 }
+async function film() {
+  fs.mkdirSync(RAW, { recursive: true });
+  const list = [], redo = a2 && a2.split(",").map((n) => Math.floor(Number(n) / BATCH));
+  let total = redo ? Number(fs.readFileSync(`${RAW}/total.txt`, "utf8")) : 1;
+  for (let s = 0; s < total; s += BATCH) {
+    if (redo && !redo.includes(s / BATCH)) {
+      for (let k = s; k < Math.min(total, s + BATCH); k += CHUNK) list.push(`file '${chunkFile(k / CHUNK)}'`);
+      continue;
+    }
+    await run((t) => { total = t; return Array.from({ length: Math.min(BATCH, t - s) }, (_, i) => s + i).filter((n) => !have(n)); }, (n, d) => { if (d.length !== SIZE) throw new Error("short frame " + n); fs.writeFileSync(rawFile(n), d); });
+    const end = Math.min(total, s + BATCH);
+    for (let k = s; k < end; k += CHUNK) list.push(`file '${chunk(k / CHUNK, k, Math.min(CHUNK, end - k))}'`);
+    for (let n = s; n < end; n++) fs.rmSync(rawFile(n));
+    console.log(`BATCH-DONE ${end} / ${total}`);
+  }
+  fs.writeFileSync(`${RAW}/total.txt`, String(total));
+  join(list);
+}
+function upscale() {
+  for (const d of fs.readdirSync(`${WORK}/f`)) {
+    fs.mkdirSync(`${WORK}/f4k/${d}`, { recursive: true });
+    ff(["-init_hw_device", "vulkan=vk:0", "-filter_hw_device", "vk", "-i", `${WORK}/f/${d}/%04d.jpg`, "-vf", "libplacebo=w=3840:h=2160:upscaler=ewa_lanczossharp:antiringing=0.7:format=yuvj444p", "-q:v", "2", `${WORK}/f4k/${d}/%04d.jpg`]);
+    console.log(d, fs.readdirSync(`${WORK}/f4k/${d}`).length);
+  }
+}
 (async () => {
+  if (cmd === "film") return film();
+  if (cmd === "upscale") return upscale();
   if (cmd === "stills") return stills();
   if (cmd === "raw") return raw();
   if (cmd === "encode") return encode();
-  throw new Error("usage: node render.js stills|raw|encode ...");
+  throw new Error("usage: node render.js stills|raw|encode|upscale|film ...");
 })().catch((e) => { console.error(e.message); process.exit(1); });

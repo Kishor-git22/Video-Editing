@@ -36,6 +36,7 @@ Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Gei
 **Fix:**
 - Every frame of every transition and every matte range is checked at full resolution (`effectcraft-cli render-frame`, not `--max-side`), as a contact strip of every frame across the range.
 - Thin and dark parts (wings, spoilers, trim, mirrors) are prompted on every frame where the background differs, not left to propagation.
+- When the user says an effect "looks like a bug", find the fault before replacing the idea. Test every matte with a solid bright fill behind the subject: holes in dark glass and trim do not show on the normal picture (ONE PIECE title, v1 to v3).
 - No brightness keys as car masks; no effect drawn along a matte's edge.
 
 **Enforced in:** `GATE.md` G1; `docs/PIPELINE.md` self-check list.

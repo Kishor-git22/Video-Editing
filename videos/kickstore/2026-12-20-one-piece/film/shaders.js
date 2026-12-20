@@ -1,4 +1,6 @@
 // GLSL for the film. Everything works in pixels on a 1920 x 1080 frame, y down, in linear light.
+// SC = output pixels per layout pixel: 1 for 1080p, 2 for 4K (film.html?s=2)
+export const SC = Number(new URLSearchParams(location.search).get("s")) === 2 ? 2 : 1, LOD = Math.log2(SC).toFixed(1);
 export const HEAD = `#version 300 es
 precision highp float; precision highp sampler2DArray;
 out vec4 o; uniform sampler2D A, B, C; uniform vec2 jit; uniform float b;
@@ -10,7 +12,7 @@ float h1(float n){return fract(sin(n*127.1)*43758.5453);}
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
-vec2 P(){return gl_FragCoord.xy+jit;}
+vec2 P(){return gl_FragCoord.xy/${SC}.+jit;}
 `;
 export const F = {
 plain: `void main(){o=vec4(tA(P()),1);}`,
@@ -63,6 +65,9 @@ void main(){vec2 p=P();vec2 d=l.zw,n=vec2(-d.y,d.x);float sd=dot(p-l.xy,n),al=do
  k+=vec3(1.)*smoothstep(4.5*tail+.4,.2,abs(sd))*on*tail*2.6+vec3(.3,1.,.5)*exp(-abs(sd)/15.)*on*tail*.7;
  vec2 hp=l.xy+d*hd;vec2 rp=p-hp;k+=vec3(1.,1.,.95)*g*(exp(-length(rp)/16.)*2.+exp(-abs(dot(rp,n))/3.)*exp(-abs(dot(rp,d))/150.)+exp(-abs(dot(rp,d))/3.)*exp(-abs(dot(rp,n))/90.));
  o=vec4(k,1);}`,
+
+// text that stands behind the car: T = text, C = the car's cut-out
+behind: `uniform sampler2D T; void main(){vec2 p=P();float m=smoothstep(.06,.75,texture(C,p/R).r);vec4 t=texture(T,p/R);o=vec4(mix(tA(p),t.rgb,t.a*(1.-m)),1);}`,
 
 // setups: a refracting ring spreads from each arrow tip and carries the next setup with it.
 ripple: `uniform vec2 t1,t2; uniform float r;

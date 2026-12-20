@@ -1,6 +1,6 @@
 // The 3D scenes of version 2: poster storm, manga page, particle tornado, holographic card, brush writing, turntable.
 // World units are pixels, y down, z away from the camera. With the view at rest, a 1920 x 1080 picture at z = 0 fills the frame.
-import { HEAD } from "./shaders.js";
+import { HEAD, SC, LOD } from "./shaders.js";
 
 const D = 1700, NEAR = 60, W = 1920, H = 1080;
 const sat = (x) => Math.min(1, Math.max(0, x)), mix = (a, b, t) => a + (b - a) * t, inv = (a, b, x) => sat((x - a) / (b - a));
@@ -34,7 +34,7 @@ const GRID_F = `#version 300 es
 precision highp float; in vec2 uv,tuv; in vec3 nrm,vp; out vec4 o;
 uniform sampler2D A, M; uniform vec4 rc; uniform vec3 back, edge;
 uniform float rad, useM, mg, dim, lit, foil, spin, bord, alpha, bias, refl, spec, text, two;
-float lum(vec2 u,float l){vec3 c=pow(max(textureLod(A,u,l).rgb,0.),vec3(.4545));return dot(c,vec3(.3,.59,.11));}
+float lum(vec2 u,float l){vec3 c=pow(max(textureLod(A,u,l+${LOD}).rgb,0.),vec3(.4545));return dot(c,vec3(.3,.59,.11));}
 vec3 manga(vec2 u){vec2 R=vec2(1920.,1080.);vec2 e=2.6/R;float g=lum(u,1.5);
  float gx=lum(u+vec2(e.x,0),1.)-lum(u-vec2(e.x,0),1.),gy=lum(u+vec2(0,e.y),1.)-lum(u-vec2(0,e.y),1.);
  float ln=smoothstep(.10,.22,length(vec2(gx,gy)));float tone=smoothstep(.12,.60,g);
@@ -76,7 +76,7 @@ void main(){int id=gl_VertexID;vec2 c=vec2(float(id%${NX}),float(id/${NX}));home
  vec3 p=mix(mix(vec3(home,0.),w,u),vec3(home,0.),v);
  float busy=u*(1.-v);k=vec2(smoothstep(.40,.62,T+(a-.5)*.2),busy);rim=step(.965,g)*busy;
  float ww=(${D}.+p.z)/${D}.;vec2 s=p.xy-jit-vec2(960.,540.);
- gl_Position=vec4(s.x/960.,s.y/540.,ww-${(2 * NEAR) / D},ww);gl_PointSize=(${CELL}.*(1.+.7*busy)+rim*3.)/ww+.02;}`.replace("void main(){int", "float sat1(float x){return clamp(x,0.,1.);}\nvoid main(){int");
+ gl_Position=vec4(s.x/960.,s.y/540.,ww-${(2 * NEAR) / D},ww);gl_PointSize=${SC}.*(${CELL}.*(1.+.7*busy)+rim*3.)/ww+.02;}`.replace("void main(){int", "float sat1(float x){return clamp(x,0.,1.);}\nvoid main(){int");
 const DUST_F = `#version 300 es
 precision highp float; uniform sampler2D A,B; flat in vec2 home; flat in vec2 k; flat in float rim; out vec4 o;
 void main(){vec2 u=(home+(gl_PointCoord-.5)*${CELL}.*(1.-k.y))/vec2(1920.,1080.);vec3 c=mix(texture(A,u).rgb,texture(B,u).rgb,k.x);
@@ -84,7 +84,7 @@ void main(){vec2 u=(home+(gl_PointCoord-.5)*${CELL}.*(1.-k.y))/vec2(1920.,1080.)
 
 const FLAT = {
   // soft dark copy of a shot, as a stage
-  stage: `uniform float lo,fl; void main(){vec2 p=P();vec3 k=vec3(0.);for(int i=0;i<24;i++){float a=float(i)*2.39996,q=sqrt((float(i)+.5)/24.)*330.;k+=textureLod(A,(p+vec2(cos(a),sin(a))*q)/R,5.).rgb/24.;}float r=length((p-R*.5)/vec2(1250.,800.));
+  stage: `uniform float lo,fl; void main(){vec2 p=P();vec3 k=vec3(0.);for(int i=0;i<24;i++){float a=float(i)*2.39996,q=sqrt((float(i)+.5)/24.)*330.;k+=textureLod(A,(p+vec2(cos(a),sin(a))*q)/R,5.+${LOD}).rgb/24.;}float r=length((p-R*.5)/vec2(1250.,800.));
    k=k*.30*(1.-.8*smoothstep(.1,1.,r))+vec3(.004,.004,.006);if(fl>0.){float y=(p.y-fl)/300.;k+=vec3(.016,.017,.022)*exp(-y*y)*(1.-.6*r);}o=vec4(k*lo,1);}`,
   // two katakana (zo, ro: the name on the car) written in nine brush movements; the next shot plays inside the paint
   brush: `uniform float T,fl,dk;
@@ -127,7 +127,7 @@ export async function scenes(gl, { prog, set, full, upload, minify, bmp, mk2d, f
     for (let i = 0; i < 260; i++) { c.fillStyle = `rgba(${rnd(i) > 0.5 ? "90,70,40" : "255,255,255"},.05)`; c.fillRect(rnd(i + 0.3) * 1000, rnd(i + 0.7) * 1650, 10 + rnd(i + 0.1) * 240, 2 + rnd(i + 0.9) * 60); }
     const line = (t, y, px, w, f = "900", x = 500, col = ink) => { c.font = `${f} ${px}px "Times New Roman"`; const m = c.measureText(t).width; c.save(); c.fillStyle = col; c.translate(x, y); c.scale(w / m, 1); c.textAlign = "center"; c.fillText(t, 0, 0); c.restore(); };
     line("WANTED", 305, 300, 900); c.fillStyle = "#0e1b45"; c.fillRect(...WIN);
-    if (photo) c.drawImage(photo, 480, 190, 1180, 945, ...WIN);
+    if (photo) c.drawImage(photo, 480 * SC, 190 * SC, 1180 * SC, 945 * SC, ...WIN);
     else for (const g of [-1, 1]) { // the two eyes
       c.save(); c.translate(WIN[0] + 420 + g * 122, WIN[1] + 262); c.rotate(g * -0.16); c.shadowColor = "#cfe0ff"; c.shadowBlur = 26 * s; c.fillStyle = "#fff";
       c.beginPath(); c.moveTo(-g * 60, 12); c.quadraticCurveTo(0, -34, g * 56, -16); c.quadraticCurveTo(g * 46, 26, -g * 60, 12); c.fill(); c.restore();
@@ -139,7 +139,7 @@ export async function scenes(gl, { prog, set, full, upload, minify, bmp, mk2d, f
     const t = gl.createTexture(); upload(t, c, true); minify(); return t;
   }
   const photos = []; for (const i of [1, 3, 5, 6, 8, 11]) photos.push(await bmp(`/f/setups/${String(i).padStart(4, "0")}.jpg`));
-  const small = photos.map((p) => sheet(0.4, p)), hero = sheet(1.6, null); photos.forEach((p) => p.close());
+  const small = photos.map((p) => sheet(0.4 * SC, p)), hero = sheet(1.6 * SC, null); photos.forEach((p) => p.close());
 
   // where a sheet point lands when the photo window sits on the tracked quad q
   function onWindow(q) {
@@ -184,7 +184,7 @@ export async function scenes(gl, { prog, set, full, upload, minify, bmp, mk2d, f
   const P1 = [["burn", 90, 90, 1500, 990, 0.32, 0.55, 1.25], ["want", 1650, 90, 960, 990, 0.52, 0.52, 1.5], ["swords", 90, 2617, 1000, 1093, 0.62, 0.6, 1.3], ["orbit", 1150, 2617, 1460, 1093, 0.5, 0.5, 1.1]];
   const P2 = [["banner", 90, 90, 2520, 1000, 0.42, 0.5, 1.15], ["cock", 90, 1150, 1500, 1082, 0.5, 0.5, 1.15], ["engine", 1650, 1150, 960, 1082, 0.42, 0.5, 1.3]];
   function pageArt(sfx) {
-    const s = 0.5, c = mk2d(2700 * s, 3800 * s); c.scale(s, s); c.fillStyle = "#ece5d4"; c.fillRect(0, 0, 2700, 3800);
+    const s = 0.5 * SC, c = mk2d(2700 * s, 3800 * s); c.scale(s, s); c.fillStyle = "#ece5d4"; c.fillRect(0, 0, 2700, 3800);
     const g = c.createLinearGradient(0, 0, 420, 0); g.addColorStop(0, "rgba(60,45,25,.55)"); g.addColorStop(1, "rgba(60,45,25,0)"); c.fillStyle = g; c.fillRect(0, 0, 420, 3800);
     const t = gl.createTexture(); upload(t, c, true); minify();
     const l = mk2d(2700 * s, 3800 * s); l.scale(s, s); l.textAlign = "center"; l.lineJoin = "round";

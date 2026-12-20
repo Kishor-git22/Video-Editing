@@ -1,10 +1,10 @@
-// ONE PIECE / KICK STORE, version 2. One frame in, one frame out: every value is a function of the beat.
+// ONE PIECE / KICK STORE, version 3. One frame in, one frame out: every value is a function of the beat.
 // Music: Big Mojo from 28.105 s, 171 BPM; film second = beat * BEAT. The drop is beat 16.
-import { HEAD, F, MESH_V, MESH_F, OUT } from "./shaders.js";
+import { HEAD, F, MESH_V, MESH_F, OUT, SC } from "./shaders.js";
 import { scenes } from "./scenes.js";
-const W = 1920, H = 1080, FPS = 30, BEAT = 60 / 171, END = 130, SUB = 36, SHUTTER = 0.55;
+const W = 1920, H = 1080, OW = W * SC, OH = H * SC, FPS = 30, BEAT = 60 / 171, END = 130, SUB = 36, SHUTTER = 0.55;
 export const FRAMES = Math.round(END * BEAT * FPS);
-const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+const cv = document.createElement("canvas"); cv.width = OW; cv.height = OH;
 const gl = cv.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: true });
 if (!gl || !gl.getExtension("EXT_color_buffer_float")) throw new Error("WebGL2 with float targets is required");
 gl.getExtension("EXT_float_blend");
@@ -88,7 +88,7 @@ const cache = new Map();
 async function tex(url) {
   if (cache.has(url)) { const t = cache.get(url); cache.delete(url); cache.set(url, t); return t; }
   const b = await bmp(url), t = texture(b); b.close(); cache.set(url, t);
-  while (cache.size > 48) { const [k, v] = cache.entries().next().value; gl.deleteTexture(v); cache.delete(k); }
+  while (cache.size > 48 / SC ** 2) { const [k, v] = cache.entries().next().value; gl.deleteTexture(v); cache.delete(k); }
   return t;
 }
 const pad = (n, k = 4) => String(n).padStart(k, "0");
@@ -121,7 +121,9 @@ function hermite(k, x) {
   return (2 * t3 - 3 * t2 + 1) * k[i][1] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * k[i + 1][1] + (t3 - t2) * h * m[i + 1];
 }
 function srcF(name, b) {
-  return Math.min(N[name], Math.max(1, Math.round(hermite(MAP[name], b))));
+  let f = Math.round(hermite(MAP[name], b));
+  if (name === "side-left-day") f = 2 * Math.round((f - 1) / 2) + 1; // the car's cut-out exists on odd frames
+  return Math.min(N[name], Math.max(1, f));
 }
 const shot = (name, b) => tex(`/f/${name}/${pad(srcF(name, b))}.jpg`);
 const setups = [], setup = (i) => setups[i - 1];
@@ -164,7 +166,7 @@ const SHARDS = cutPolys();
 
 // ---------- 2D overlays
 const mk2d = (w = W, h = H) => new OffscreenCanvas(w, h).getContext("2d", { willReadFrequently: true });
-const ov = mk2d(), ovTex = gl.createTexture();
+const ov = mk2d(OW, OH), ovTex = gl.createTexture(), behind = mk2d(OW, OH), behindTex = gl.createTexture();
 function upload(t, c, srgb) {
   gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !srgb);
   gl.texImage2D(gl.TEXTURE_2D, 0, srgb ? gl.SRGB8_ALPHA8 : gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, c.canvas); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
@@ -175,7 +177,7 @@ function arrow(c, x0, y0, x1, y1, x2, y2, p, alpha) {
   if (p <= 0 || alpha <= 0) return;
   const at = (t) => [(1 - t) ** 2 * x0 + 2 * t * (1 - t) * x1 + t * t * x2, (1 - t) ** 2 * y0 + 2 * t * (1 - t) * y1 + t * t * y2];
   const e = io(p), n = 40;
-  c.save(); c.globalAlpha = alpha; c.lineWidth = 9; c.lineCap = c.lineJoin = "round"; c.strokeStyle = YELLOW; c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 14; c.shadowOffsetY = 3;
+  c.save(); c.globalAlpha = alpha; c.lineWidth = 9; c.lineCap = c.lineJoin = "round"; c.strokeStyle = YELLOW; c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 14 * SC; c.shadowOffsetY = 3 * SC;
   c.beginPath();
   for (let i = 0; i <= n; i++) { const q = at((e * i) / n); i ? c.lineTo(...q) : c.moveTo(...q); }
   const a = at(Math.max(0, e - 0.04)), t = at(e), g = Math.atan2(t[1] - a[1], t[0] - a[0]), L = 36 * sat(p * 3);
@@ -205,6 +207,13 @@ function callouts(c, b) {
   arrow(c, 200, 262, 170, 480, TIP_I[0], TIP_I[1], (b - 77.1) / 1.1, a); arrow(c, 1560, 160, 1560, 260, tip[0] + 10, tip[1] - 14, (b - 77.4) / 1.1, a);
   return true;
 }
+function mark(c, b) { // KICK STORE, top left until the end card, as on the THRØNE and AMG One films; bottom left while ONE PIECE fills the top
+  const low = inv(37.2, 37.6, b) * (1 - inv(42.95, 43.35, b)), end = 1 - inv(111.6, 112.1, b);
+  if (end <= 0) return false;
+  font(c, 30, 8.4); c.font = c.font.replace("800", "700"); c.fillStyle = "#fff"; c.shadowColor = "rgba(0,0,0,.9)"; c.shadowBlur = 12 * SC; c.shadowOffsetY = 1.5 * SC;
+  for (const [y, a] of [[62, sat(1 - 2 * low)], [1036, sat(2 * low - 1)]]) { c.globalAlpha = a * end; if (a > 0) c.fillText("KICK STORE", 50, y); }
+  return true;
+}
 function pick(c, b) { // line under the turntable
   const a = inv(101.1, 101.6, b) * (1 - inv(104.9, 105.4, b));
   if (a <= 0) return false;
@@ -225,19 +234,29 @@ function endText(c, b) {
   c.beginPath(); c.rect(1180, 50, 700, 76); c.clip(); c.fillStyle = "#fff"; font(c, 50); c.fillText("WATCH NEXT", 1194, 110 + (1 - q(0)) * 80);
   return true;
 }
-function title(c, b) { // ONE PIECE on the wet road below the car, so nothing ever crosses a letter
-  if (b < 37.9 || b > 42.95) return false;
-  const txt = "ONE PIECE", SP = 26;
-  shade(c, 960, 1010, 1250, 260, 0.6 * inv(37.9, 38.6, b) * (1 - inv(42.2, 42.9, b)));
-  font(c, 236); c.fillStyle = "#fff";
-  const w = [...txt].map((q) => c.measureText(q).width + SP);
-  let x = 960 - (w.reduce((p, q) => p + q, 0) - SP) / 2;
+// The cut-out misses the dark sun strip and the far edge of the rear glass, so both outlines are traced by hand:
+// [cut-out number, x0, y0, x1, y1, ...] in 4K pixels, offset by the corner of the crop they were measured on.
+const FRONT = [[31, 655, 181, 612, 194, 536, 237, 449, 289], [45, 668, 138, 638, 146, 526, 205, 408, 263], [59, 679, 104, 640, 118, 531, 163, 408, 225], [73, 695, 88, 640, 108, 540, 150, 420, 210], [87, 705, 98, 660, 119, 600, 150, 480, 205]];
+const REAR = [[31, 990, 141, 1061, 168, 1150, 207, 1200, 231, 1255, 255], [45, 1020, 110, 1082, 138, 1173, 171, 1291, 212, 1398, 255], [59, 1061, 97, 1082, 107, 1209, 163, 1367, 228, 1515, 279], [73, 1098, 112, 1200, 155, 1350, 222, 1480, 278, 1590, 320], [87, 1100, 140, 1200, 185, 1330, 250, 1430, 300, 1560, 360]];
+const edgeAt = (keys, i, ox) => Array.from({ length: (keys[0].length - 1) / 2 }, (_, j) => [1, 2].map((d) => (hermite(keys.map((k) => [k[0], k[2 * j + d]]), i) + (d === 1 ? ox : 260)) / 2));
+function coverGlass(c, b) {
+  const i = (srcF("side-left-day", b) - 1) / 2, f = edgeAt(FRONT, i, 1100), r = edgeAt(REAR, i, 1500), fe = f[f.length - 1], re = r[r.length - 1];
+  c.globalCompositeOperation = "destination-out";
+  for (const p of [[[f[0][0] + 75, f[0][1] + 4], ...f, [fe[0], fe[1] + 60], [f[0][0] + 75, f[0][1] + 110]], [[r[0][0] - 35, r[0][1] + 5], ...r, [re[0], re[1] + 50], [r[0][0] - 35, r[0][1] + 75]]]) {
+    c.beginPath(); p.forEach((q, k) => (k ? c.lineTo(...q) : c.moveTo(...q))); c.closePath(); c.fill();
+  }
+  c.globalCompositeOperation = "source-over";
+}
+function titleBehind(c, b) { // ONE PIECE at the top of the frame, standing behind the car
+  c.reset(); c.scale(SC, SC); c.beginPath(); c.rect(0, 0, W, 330); c.clip(); font(c, 330); c.fillStyle = "#fff";
+  const txt = "ONE PIECE", k = 1700 / c.measureText(txt).width;
+  let x = 110;
   [...txt].forEach((q, i) => {
-    const p = oe((b - 37.95 - i * 0.1) / 1.4) * (1 - io((b - 42.0 - i * 0.05) / 0.55));
-    c.globalAlpha = sat(p); if (p > 0.002) c.fillText(q, x, 1032 + (1 - p) * 44);
-    x += w[i];
+    const p = oe((b - 37.6 - i * 0.1) / 1.4) * (1 - io((b - 41.6 - i * 0.06) / 0.85)), w = c.measureText(q).width * k;
+    c.save(); c.translate(x, 250 + (1 - p) * 300); c.scale(k, 0.82); if (p > 0.002) c.fillText(q, 0, 0); c.restore();
+    x += w;
   });
-  return true;
+  coverGlass(c, b);
 }
 
 // ---------- WANTED poster for the end card, modelled on the real one on the car's window
@@ -276,34 +295,34 @@ function wall(A, b, jit) {
 }
 
 // ---------- pixel sort (T10): real per-column sorting by brightness, on the CPU
-const sortCtx = mk2d(), sortTex = gl.createTexture();
+const sortCtx = mk2d(OW, OH), sortTex = gl.createTexture();
 const lum = (c) => 0.3 * (c & 255) + 0.59 * ((c >> 8) & 255) + 0.11 * ((c >> 16) & 255);
 function sorted(imgA, imgB, amt, swap) {
-  const a = new Uint32Array(imgA.data.buffer), v = new Uint32Array(imgB.data.buffer), out = sortCtx.createImageData(W, H), o = new Uint32Array(out.data.buffer);
-  for (let x = 0; x < W; x++) {
-    const r = Math.abs(Math.sin((Math.floor(x / 3) + 3) * 91.7) * 4375.5) % 1, n = 0.5 + 0.5 * Math.sin(x / 120) * Math.sin(x / 47 + 1);
-    const s = swap * 1.5 - 0.25 > r * 0.45 + n * 0.55 ? v : a, lo = 150 - 148 * amt, L = Math.floor(1400 * Math.pow(amt, 1.6) * (0.35 + r)) + 1;
+  const a = new Uint32Array(imgA.data.buffer), v = new Uint32Array(imgB.data.buffer), out = sortCtx.createImageData(OW, OH), o = new Uint32Array(out.data.buffer);
+  for (let x = 0; x < OW; x++) {
+    const lx = x / SC, r = Math.abs(Math.sin((Math.floor(lx / 3) + 3) * 91.7) * 4375.5) % 1, n = 0.5 + 0.5 * Math.sin(lx / 120) * Math.sin(lx / 47 + 1);
+    const s = swap * 1.5 - 0.25 > r * 0.45 + n * 0.55 ? v : a, lo = 150 - 148 * amt, L = Math.floor(SC * 1400 * Math.pow(amt, 1.6) * (0.35 + r)) + 1;
     let y = 0;
-    while (y < H) {
-      while (y < H && lum(s[y * W + x]) < lo) { o[y * W + x] = s[y * W + x]; y++; }
+    while (y < OH) {
+      while (y < OH && lum(s[y * OW + x]) < lo) { o[y * OW + x] = s[y * OW + x]; y++; }
       const y0 = y, run = [];
-      while (y < H && y - y0 < L && lum(s[y * W + x]) >= lo) run.push(s[y++ * W + x]);
+      while (y < OH && y - y0 < L && lum(s[y * OW + x]) >= lo) run.push(s[y++ * OW + x]);
       run.sort((p, q) => lum(q) - lum(p));
-      for (let k = 0; k < run.length; k++) o[(y0 + k) * W + x] = run[k];
+      for (let k = 0; k < run.length; k++) o[(y0 + k) * OW + x] = run[k];
     }
   }
   return out;
 }
-const pixels = async (url) => { const b = await bmp(url); sortCtx.drawImage(b, 0, 0); b.close(); return sortCtx.getImageData(0, 0, W, H); };
+const pixels = async (url) => { const b = await bmp(url); sortCtx.drawImage(b, 0, 0); b.close(); return sortCtx.getImageData(0, 0, OW, OH); };
 
 // ---------- the edit: what to draw at a beat. Transition windows in beats; the cut lands inside each.
 const T = { storm: [6.5, 9.95], poster: [12.6, 17.2], cut: [27, 30.4], manga: [34.2, 37.6], tornado: [42.95, 46.05], card: [50.7, 54], brush: [54.9, 58], ink: [63.3, 64.75], sheath: [69.2, 70.95], sort: [75.1, 77], ring: [100, 106.85] };
-let posterQ, SC;
+let posterQ, SCN;
 const STATIC = [0, 0];
 const TRANS = {
   async storm(b) {
     const S = { A: await shot("banner-day", b), B: await shot("wanted-poster", b), plain: PR.plain };
-    return (t, jit) => SC.storm(S, t, jit, posterQ[srcF("wanted-poster", b) - 1]);
+    return (t, jit) => SCN.storm(S, t, jit, posterQ[srcF("wanted-poster", b) - 1]);
   },
   async poster(b) {
     const S = { A: await shot("wanted-poster", b), B: await shot("burnout-side-night", b) }, q = posterQ[srcF("wanted-poster", b) - 1];
@@ -334,23 +353,23 @@ const TRANS = {
   },
   async manga(b) {
     const S = { A: await shot("front-orbit-day", b), B: await shot("side-left-day", b) };
-    return (t, jit) => SC.manga(S, inv(...T.manga, t), jit);
+    return (t, jit) => SCN.manga(S, inv(...T.manga, t), jit);
   },
   async tornado(b) {
     const S = { A: await shot("side-left-day", b), B: await shot("side-right-day", b), cA: WHEEL_A, cB: WHEEL_B };
-    return (t, jit) => SC.tornado(S, inv(...T.tornado, t), jit);
+    return (t, jit) => SCN.tornado(S, inv(...T.tornado, t), jit);
   },
   async card(b) {
     const f = Math.min(226, Math.max(165, srcF("side-right-day", b))), S = { A: await shot("side-right-day", b), M: await tex(`/m/r_${pad(f - 165, 5)}.png`), B: await shot("engine-bay", b) };
-    return (t, jit) => SC.card(S, inv(...T.card, t), jit);
+    return (t, jit) => SCN.card(S, inv(...T.card, t), jit);
   },
   async brush(b) {
     const S = { A: await shot("engine-bay", b), B: await shot("door-open", b) };
-    return (t, jit) => SC.brush(S, inv(...T.brush, t), jit);
+    return (t, jit) => SCN.brush(S, inv(...T.brush, t), jit);
   },
   async ring(b) {
     const O = await shot("burnout-orbit-night", b), pics = [11, 1, 2, 3, 4, 0, 5, 6, 7, 8, 9, 10].map((i) => (i ? setup(i) : O));
-    return (t, jit) => SC.ring(pics, t, jit);
+    return (t, jit) => SCN.ring(pics, t, jit);
   },
   async ink(b) {
     const S = { A: await shot("door-open", b), B: await shot("interior-swords", b) };
@@ -372,7 +391,10 @@ async function plan(b) {
   const p = PLAIN.find(([end]) => b < end);
   if (p) {
     const A = await shot(p[1], b);
-    return { draw: () => full(PR.plain, { A, jit: STATIC }), n: 1 };
+    if (p[1] !== "side-left-day") return { draw: () => full(PR.plain, { A, jit: STATIC }), n: 1 };
+    const C = await tex(`/m/m_${pad((srcF(p[1], b) - 1) / 2, 5)}.png`);
+    titleBehind(behind, b); upload(behindTex, behind, true);
+    return { draw: () => full(PR.behind, { A, C, T: behindTex, jit: STATIC }), n: 1 };
   }
   if (b < 100) {
     const i = setupAt(b), t0 = SETUPS_AT(i);
@@ -386,29 +408,29 @@ async function plan(b) {
 
 // ---------- frame: 36 moments inside an open shutter are averaged in linear light (real motion blur), then encoded to sRGB
 const target = (fmt, depth) => {
-  const t = gl.createTexture(), f = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, fmt, W, H);
+  const t = gl.createTexture(), f = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, fmt, OW, OH);
   for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST);
   gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
-  if (depth) { const d = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, d); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, W, H); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, d); }
+  if (depth) { const d = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, d); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, OW, OH); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, d); }
   return { t, f };
 };
 const ACC = target(gl.RGBA32F), ONE = target(gl.RGBA16F, true), FIN = target(gl.RGBA8);
-gl.viewport(0, 0, W, H);
+gl.viewport(0, 0, OW, OH);
 const halton = (i, q) => { let f = 1, r = 0; while (i > 0) { f /= q; r += f * (i % q); i = Math.floor(i / q); } return r - 0.5; };
 async function frame(n) {
   const b = n / FPS / BEAT, { draw, n: S, open = SHUTTER } = await plan(b), db = 1 / (FPS * BEAT);
   gl.bindFramebuffer(gl.FRAMEBUFFER, ACC.f); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
   for (let i = 0; i < S; i++) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, ONE.f); gl.clearColor(0.004, 0.004, 0.005, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    draw(b + (S > 1 ? ((i + 0.5) / S - 0.5) * open * db : 0), S > 1 ? [halton(i + 1, 2), halton(i + 1, 3)] : STATIC);
+    draw(b + (S > 1 ? ((i + 0.5) / S - 0.5) * open * db : 0), S > 1 ? [halton(i + 1, 2) / SC, halton(i + 1, 3) / SC] : STATIC);
     gl.bindFramebuffer(gl.FRAMEBUFFER, ACC.f); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); full(PR.plain, { A: ONE.t, jit: STATIC }); gl.disable(gl.BLEND);
   }
   let on = false;
-  ov.reset();
-  for (const f of [title, callouts, pick, endText]) { ov.save(); on = f(ov, b) || on; ov.restore(); }
+  ov.reset(); ov.scale(SC, SC);
+  for (const f of [callouts, pick, endText, mark]) { ov.save(); on = f(ov, b) || on; ov.restore(); }
   if (on) upload(ovTex, ov, false);
   gl.bindFramebuffer(gl.FRAMEBUFFER, FIN.f); full(FINAL, { A: ACC.t, T: ovTex, N: S, ov: on ? 1 : 0, fade: 1 });
-  const px = new Uint8Array(W * H * 4); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  const px = new Uint8Array(OW * OH * 4); gl.readPixels(0, 0, OW, OH, gl.RGBA, gl.UNSIGNED_BYTE, px);
   const e = gl.getError();
   if (e) throw new Error("GL error " + e + " at frame " + n);
   return px;
@@ -429,9 +451,9 @@ async function woodTexture() {
     const ff = new FontFace("InterX", "url(/inter.woff2)", { weight: "100 900" }); await ff.load(); document.fonts.add(ff);
     posterQ = await (await fetch("/poster.json")).json();
     for (let i = 1; i <= 11; i++) { const m = await bmp(`/f/setups/${pad(i)}.jpg`); setups.push(texture(m)); m.close(); }
-    upload(ovTex, ov, false); paperHero = paper(0.62); paperSmall = paper(0.3); wallTex = await woodTexture();
+    upload(ovTex, ov, false); paperHero = paper(0.62 * SC); paperSmall = paper(0.3 * SC); wallTex = await woodTexture();
     const image = async (url) => { const m = await bmp(url), t = texture(m); m.close(); return t; };
-    SC = await scenes(gl, { prog, set, full, upload, minify, bmp, mk2d, font, texture, image, wood: wallTex });
+    SCN = await scenes(gl, { prog, set, full, upload, minify, bmp, mk2d, font, texture, image, wood: wallTex });
     for (const n of await (await fetch(`/list?frames=${FRAMES}`)).json()) {
       const r = await fetch(`/out?n=${n}`, { method: "POST", body: await frame(n) });
       if (!r.ok) throw new Error("save failed " + n);

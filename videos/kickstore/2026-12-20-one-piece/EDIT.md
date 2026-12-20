@@ -1,11 +1,14 @@
-# Edit: ONE PIECE, version 2
+# Edit: ONE PIECE, version 3
 
 **User's choices:** Big Mojo; build version 1; transitions and edit unique, trending and advanced, nothing basic. The review page's colour stills, arrows and WANTED poster push drew no objection.
+
+**Version 3 notes:** bring back the version 1 title (ONE PIECE at the top, behind the car) deliver in 4K, and add the hardcoded KICK STORE text the earlier films have. Also a thumbnail and four image cards. Everything else as version 2.
 
 **Version 2 notes:** replace the 1st transition and those at 0:12, 0:15, 0:17, 0:19 and 0:35 ("basic"); 0:35-0:37 looked like a bug; ONE PIECE was half in front of the car and half behind it. The kept transitions drew no comment.
 
 **Build:** `film/` is a WebGL2 renderer (headless Chrome on the GPU). Each transition frame averages 36 moments inside an open shutter in linear light, so the motion blur is real. Nothing comes from a preset pack. `scenes.js` holds the six 3D scenes new in version 2 (own matrices, bending meshes, 230,000 particles). The car cut-out on the card was made in EffectCraft with SAM 2.
 `node film/render.js raw`, then `encode <out>`, then `node film/mix.js <video> <out>`.
+**4K master:** with `SCALE=2`: `node film/render.js upscale`, then `film <out>`, then the same mix. The captures are 1080p, so the footage is upscaled (libplacebo, ewa_lanczossharp); text, posters, card, turntable and particles are drawn at 3840 x 2160.
 
 **Music grid:** 171 BPM, beat 0.3509 s, film starts at music 28.105 s. Quiet build 0-5.6 s, drop on beat 16 (5.61 s), steady after.
 
@@ -17,7 +20,7 @@
 | 8-16 | 0:02.8 | wanted-poster | 1-172 |
 | 16-28 | 0:05.6 | burnout-side-night, fast on the drop then easing | 1-316 |
 | 28-36 | 0:09.8 | front-orbit-day | 8-199 |
-| 36-44 | 0:12.6 | side-left-day, ONE PIECE on the wet road below the car, never crossed by it | 7-217 |
+| 36-44 | 0:12.6 | side-left-day, ONE PIECE at the top, standing behind the car; the sun strip and rear glass are traced by hand because the automatic cut-out missed them | 7-217 |
 | 44-52 | 0:15.4 | side-right-day | 10-220 |
 | 52-56 | 0:18.2 | engine-bay | 1-110 |
 | 56-64 | 0:19.6 | door-open | 12-218 |
@@ -27,6 +30,16 @@
 | 100-106 | 0:35.1 | all 11 setups as whole pictures on a 3D turntable; PICK YOUR SETUP | stills |
 | 106-112 | 0:37.2 | burnout-orbit-night | 1-154 |
 | 112-130 | 0:39.3 | end card: the shot becomes the photo on a WANTED poster; WATCH NEXT | |
+
+**KICK STORE text:** white Inter Bold, 30 px at 1080p, top left from the first frame to the end card, as on THRØNE and AMG One. It moves to the bottom left while ONE PIECE fills the top (0:13 to 0:15).
+
+## Stills
+
+`stills/cards.js` builds them from the film's own graded frames; the car is only cropped.
+
+- **Thumbnail:** WANTED / ONE PIECE. The car drives out of a burnt WANTED poster, with a red ray panel, tyre smoke from the burnout clip and the night city behind. Chosen by the user from three options, then rebuilt after "I need something more". The car is the film's frame 65, cut out; the tyres, lip, diffuser and far mirror are traced by hand because the automatic cut-out missed them.
+- **Cards**, in the thumbnail's look (burnt poster paper, worn ink, night city, smoke, embers), without the store name or a title: (1) the night burnout, (2) the car's other side driving out of a poster on gold rays, (3) the interior through the open door, (4) four small posters: WANTED poster, katana gear lever, swords, windshield banner.
+- First versions had 11 SPOILERS on the thumbnail and small grids of every spoiler and interior; the user did not like them. The next cards carried KICK STORE; the user asked for it to be removed.
 
 ## Transitions
 

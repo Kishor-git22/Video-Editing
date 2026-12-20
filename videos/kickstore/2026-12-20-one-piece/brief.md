@@ -39,7 +39,7 @@ To confirm with the user: is 11 the full set; which windshield banner is final (
 
 - Platform: YouTube
 - Frame: full width
-- Resolution: 1080p until the user approves the video and asks for 4K
+- Resolution: 4K master, asked for by the user on version 3 (1080p before that)
 - Length: 45.6 s
 - Music: five options offered; picked: Big Mojo
 - End card: generic, 6.3 s, WATCH NEXT with two video frames, no handle and no subscribe text
