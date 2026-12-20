@@ -14,19 +14,18 @@ const BEAT = 60 / 171, M0 = 28.105, LEN = 1368 / 30, DROP = 16 * BEAT, FADE = 2,
 const SWAPS = Array.from({ length: 10 }, (_, i) => ["whoosh-airy.wav", 80.35 + i * 2, 0.22]);
 // [effect, beat, volume]
 const CUES = [
-  ["whoosh-airy.wav", 8, 0.4], ["sparkle.mp3", 7.6, 0.12],                                          // liquid glass
+  ["flashback-whoosh.mp3", 7.0, 0.4], ["whoosh-cinematic.mp3", 7.9, 0.45], ["low-impact.mp3", 8, 0.4], ["whoosh-fast.wav", 8.7, 0.25], ["wipe-whoosh.mp3", 9.4, 0.25], // poster storm, the eyes, landing
   ["riser-3s.wav", 15.6, 0.4], ["whoosh-deep.wav", 15.5, 0.6], ["sub-impact-massive.wav", 16, 0.6], ["taiko-hit.mp3", 16, 0.5], // through the poster, drop
   ["katana-slash.wav", 27.08, 0.55], ["katana-slash.wav", 27.41, 0.55], ["katana-slash.wav", 27.75, 0.6], ["sub-impact-deep.wav", 28, 0.5], ["metal-impact.mp3", 28, 0.25], // three cuts, break
-  ["wipe-whoosh.mp3", 36, 0.4],                                                                     // fluted glass
-  ["whoosh-cinematic.mp3", 44, 0.45], ["metal-impact.mp3", 44.95, 0.2],                             // dial
-  ["whoosh-deep.wav", 52, 0.5],                                                                     // slit scan
-  ["whoosh-fast.wav", 56.2, 0.45], ["low-impact.mp3", 57, 0.3],                                     // door
+  ["whoosh-airy.wav", 34.8, 0.35], ["wipe-whoosh.mp3", 35.9, 0.5], ["whoosh-fast.wav", 37.1, 0.4], ["low-impact.mp3", 37.5, 0.3], // manga page: pull back, page turn, dive
+  ["whoosh-deep.wav", 44.0, 0.55], ["flashback-whoosh.mp3", 44.6, 0.35], ["sub-impact-deep.wav", 45.9, 0.4], // tornado, car rebuilt
+  ["whoosh-fast.wav", 51.5, 0.35], ["sparkle.mp3", 51.2, 0.14], ["whoosh-fast.wav", 52.3, 0.35], ["sparkle.mp3", 52.8, 0.12], ["whoosh-cinematic.mp3", 53.6, 0.4], // card spins, dive
+  ["sword-swing.mp3", 55.3, 0.4], ["sword-swing.mp3", 56.1, 0.35], ["sword-swing.mp3", 56.6, 0.35], ["whoosh-deep.wav", 57.5, 0.5], // brush strokes, flood
   ["whoosh-airy.wav", 64.2, 0.45],                                                                  // ink match
   ["sword-unsheathe.mp3", 69.9, 0.6], ["whoosh-fast.wav", 70.5, 0.35],                              // unsheathe
   ["glitch-1.mp3", 75.9, 0.3], ["sub-impact-deep.wav", 76.6, 0.4],                                  // pixel sort
   ...SWAPS,
-  ["wipe-whoosh.mp3", 100.6, 0.35], ["wipe-whoosh.mp3", 103.4, 0.35],                               // slices flip
-  ["whoosh-deep.wav", 106.4, 0.5], ["sub-impact-deep.wav", 106, 0.4],                               // slices fall
+  ["whoosh-cinematic.mp3", 100.8, 0.45], ["sub-impact-deep.wav", 101.6, 0.35], ["whoosh-airy.wav", 103, 0.3], ["whoosh-deep.wav", 106, 0.5], // turntable: pull back, turn, dive
   ["whoosh-cinematic.mp3", 112.4, 0.45], ["taiko-hit.mp3", 114, 0.45],                              // poster wall
 ].map(([name, beat, vol]) => [name, beat * BEAT, vol]);
 

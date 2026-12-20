@@ -4,7 +4,7 @@
 //        node render.js encode <out.mp4>                     h264_vulkan in 120-frame chunks, each checked against the raw frames
 const http = require("http"), fs = require("fs"), path = require("path"), { spawn, spawnSync, execFileSync } = require("child_process");
 const W = 1920, H = 1080, FPS = 30, BEAT = 60 / 171, WORK = "F:/claude-render/onepiece", RAW = `${WORK}/raw`, SIZE = W * H * 4, QP = "16", MIN_PSNR = 38;
-const MATTE = `${WORK}/matte-png`; // SAM 2 cut-out of the car in side-left-day, odd frames
+const MATTE = `${WORK}/matte-png`; // SAM 2 cut-out (EffectCraft Object Matte) of the car in side-right-day, frames 165-226
 const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".jpg": "image/jpeg", ".png": "image/png", ".woff2": "font/woff2" };
 const [, , cmd, a1, a2] = process.argv;
@@ -17,8 +17,8 @@ function ff(args, input, cwd) {
 // Only these paths are served, and only to this machine.
 function file(p) {
   if (/^\/(f\/[\w-]+\/\d+\.jpg|poster\.json|inter\.woff2)$/.test(p)) return WORK + p;
-  if (/^\/m\/m_\d+\.png$/.test(p)) return `${MATTE}/${path.basename(p)}`;
-  if (/^\/(film\.html|film\.js|shaders\.js)$/.test(p)) return __dirname + p;
+  if (/^\/m\/r_\d+\.png$/.test(p)) return `${MATTE}/${path.basename(p)}`;
+  if (/^\/(film\.html|film\.js|scenes\.js|shaders\.js)$/.test(p)) return __dirname + p;
   return null;
 }
 function run(pick, save) {
