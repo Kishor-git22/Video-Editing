@@ -104,7 +104,7 @@ export async function build(K) {
     const A = await shot("c10", Math.min(b, 151.5)), Rr = 2900;
     return {
       n: K.SUB, draw: (t, jit) => {
-        const u = io(inv(150.5, 154.5, t)), spin = -0.06 * Math.pow(Math.max(0, t - 151), 1.3), lo = 1 - 0.75 * inv(155, 157, t);
+        const u = io(inv(150.5, 154.5, t)), spin = -0.06 * Math.pow(Math.max(0, t - 151), 1.3), lo = 1 - 0.9 * inv(155, 157, t);
         full("bg", { mode: 4, t, lo: Math.max(u, 0.0) });
         depth(true);
         RING.forEach((T, i) => {
