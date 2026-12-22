@@ -1,12 +1,12 @@
 # EDIT: IGRIS (KICK STORE)
 
-YouTube showcase, 16:9 full width, about 70 s, 1080p while iterating. Brief: [brief.md](brief.md). Issue #42.
+YouTube showcase, 16:9 full width, 72.9 s at 60 fps, 1080p while iterating. Brief: [brief.md](brief.md). Issue #42.
 
 ## Five-pillar review (approved 2026-12-22)
 
 - **Music:** Kevin MacLeod, "Unholy Knight" (incompetech.com, CC BY 4.0, credit in the description), picked by Claude at the user's request. 139.9 BPM, beat 0.429 s, bar 1.715 s. Sections (music time): build 3.48-29.20, **drop 1 at 29.20** (a near-silent gap at 29.0 just before it), heavy to 58.33, break 58.33-90.91, **drop 2 at 90.91**, heavy to 120.05, outro after.
   - The preview sample put its hit at 27.96 s, three beats early (snapped to a per-second loudness rise, not to the bar). The build places every cue on the measured `beatTimes`.
-- **Music edit:** music 20.68-58.33 (film 0-37.65), then a bar-aligned jump to 87.48-120.05 (film 37.65-70.22), hidden by the gate dive and its whoosh. Drop 1 lands at film 8.52 s, drop 2 at film 41.08 s. Fade over the last bar.
+- **Music edit:** music 20.68-58.33 (film 0-37.65), then a bar-aligned jump to 87.48-120.05 (film 37.65-70.22), hidden by the gate dive and its whoosh. Drop 1 lands at film 8.52 s, drop 2 at film 41.08 s. Music runs into its outro under the 6 s end card and fades over the last two bars.
 - **Look:** three LUT groups from `grade-lut.js` (ONE PIECE method: balance near-neutral pixels only, so the paint, livery and LEDs keep their hue), applied with libplacebo on the GPU:
   - `blue` (water scenes: 01, 05, 06, 14, 15, 16, 17, 18): cast measured on the silver roof (183/204/244), balanced by half.
   - `street` (02, 08, 09, 11, 12): cast from the grey street (86/86/91).
@@ -56,7 +56,7 @@ Film beats from 0 (b = 0.429 s; the build uses the measured beat times). Clip nu
 | 130-138 | 55.8-59.2 | Details | 08 0.0-5.2, 1.5x: interior lighting | `1-speed-ramp-match-cut` | whoosh-deep |
 | 138-146 | 59.2-62.6 | LEDs | 09 0.0-4.48, 1.3x: LED sill, door | beat kicks | lighton-fluorescent |
 | 146-156 | 62.6-66.9 | Hero | 02 2.6-4.69 then 12 2.0-3.58: side profile, burnout | T3 slash variant on b146 | katana-slash, sub-impact-deep |
-| 156-164 | 66.9-70.2 | End card | KICK STORE end card on the last bar, music fades | | taiko-hit, tail |
+| 156-170 | 66.9-72.9 | End card (6 s, GATE G9) | KICK STORE end card on the last bar, music fades | | taiko-hit, tail |
 
 ## Checks before showing v1 (GATE.md)
 
