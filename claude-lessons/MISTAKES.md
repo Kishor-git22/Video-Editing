@@ -11,7 +11,7 @@ Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Gei
 | M5 | Picture quality lost by my own processing | Geisha, Whey Doctor, THRØNE, AMG One |
 | M6 | Edit not locked to the music | Geisha, Whey Doctor |
 | M7 | Over-graded, or copying someone else's colours | Geisha, Whey Doctor, BUSINESS_MLO_02 |
-| M8 | Stock-looking or too few transitions, picked for the user | Geisha, THRØNE, AMG One, ONE PIECE |
+| M8 | Stock-looking or too few transitions, picked for the user | Geisha, THRØNE, AMG One, ONE PIECE, IGRIS |
 | M9 | Delivery format missed | Geisha, THRØNE, AMG One |
 | M10 | Waiting, CPU instead of GPU, "no sound" | Geisha, Whey Doctor, THRØNE |
 | M11 | Corrupt frames shipped: checks sampled the video instead of comparing every frame | BUSINESS_MLO_02 |
@@ -140,6 +140,7 @@ Found by reading every chat log and `docs/ITERATIONS.md` for Pyro "Aventador Gei
 - Geisha v7: "only a few transitions, why no new ones?"
 - THRØNE v1: "give me a list of transitions along with their preview so I will choose", then "I need real preview to select".
 - ONE PIECE v1: six custom shader wipes (glass, fluted, dial, slit-scan, door, slices): "these are basic things". Custom code is not enough: a filter or wipe over two flat shots still reads as basic.
+- IGRIS v1: six EffectCraft layer-stack transitions (matte glow, panels, gate, flares, slash): "all the transitions are shit", with a sword slash on a car that has no sword, beat-synced shakes and tilts, and clips shown twice.
 
 **Root cause:** Claude chose the transitions itself, and fell back on whole-frame moves and stock flashes. Once the user picked 12 from a menu of real previews, those 12 were "very good".
 
