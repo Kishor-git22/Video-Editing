@@ -14,7 +14,7 @@ if (!/^[2-6]$/.test(ver || "") || !video || !out) throw new Error("usage: node m
 const ROOT = path.resolve(__dirname, "../../../../..").replace(/\\/g, "/");
 const MUSIC = `${ROOT}/videos/kickstore/2026-12-22-igris/raw/music/unholy-knight.mp3`;
 const SFX = `${ROOT}/library/sounds`;
-const P = 0.42858, beat = (k) => k * P, END = 170, LEN = beat(END), TARGET_LUFS = -14, SHARE_QP = "25";
+const P = 0.42858, beat = (k) => k * P, TARGET_LUFS = -14, SHARE_QP = "25";
 const track = (k) => 0.066 + k * P;
 
 // [start, end, file] for each transition, read from the version's source (T list); PARTS likewise
@@ -26,7 +26,7 @@ function fromSource(src, name) {
 
 // version extras: [file, film beat, volume]
 const EXTRA = {
-  4: [["whoosh-airy.wav", 2, 0.35], ["whoosh-cinematic.mp3", 7.6, 0.6], ["impact-bass-1.mp3", 96, 0.45]],
+  4: [["whoosh-airy.wav", 2, 0.35], ["whoosh-cinematic.mp3", 7.6, 0.6], ["metal-impact.mp3", 47.9, 0.4], ["sparkle.mp3", 48.1, 0.3], ["lighton-neon.wav", 81.6, 0.3], ["sub-impact-deep.wav", 131.6, 0.6], ["rin-gong.mp3", 132.4, 0.35]],
 };
 const SWAP_SOUND = { 4: ["zap-short.wav", 0.26] };
 const WHOOSH = ["whoosh-fast.wav", "whoosh-airy.wav", "whoosh-deep.wav", "wipe-whoosh.mp3", "flashback-whoosh.mp3"];
@@ -44,8 +44,8 @@ function peakTime(file) {
 
 (async () => {
   const v = await import(pathToFileURL(`${__dirname}/v${ver}.js`).href), src = fs.readFileSync(`${__dirname}/v${ver}.js`, "utf8");
-  const { parts, drops } = v.MUSIC;
-  if (parts.reduce((s, [a, b]) => s + b - a, 0) !== END) throw new Error("music parts must add up to 170 beats");
+  const { parts, drops } = v.MUSIC, END = v.END ?? 170, LEN = beat(END);
+  if (parts.reduce((s, [a, b]) => s + b - a, 0) !== END) throw new Error(`music parts must add up to ${END} beats`);
   const T = fromSource(src, "T").filter(([a, z]) => a > 0 && z < END), PARTS = fromSource(src, "PARTS");
   const joins = []; parts.reduce((s, [a, b]) => { if (s > 0) joins.push(s); return s + b - a; }, 0);
 
@@ -63,7 +63,7 @@ function peakTime(file) {
   let film = 0;
   parts.forEach(([a, b], i) => {
     const len = beat(b - a), last = i === parts.length - 1;
-    const fades = `${i ? ",afade=t=in:d=0.03" : ""}${last ? `,afade=t=out:st=${(beat(162 - film)).toFixed(4)}:d=${beat(8).toFixed(4)}` : `,afade=t=out:st=${(len - 0.03).toFixed(4)}:d=0.03`}`;
+    const fades = `${i ? ",afade=t=in:d=0.03" : ""}${last ? `,afade=t=out:st=${(beat(END - 8 - film)).toFixed(4)}:d=${beat(8).toFixed(4)}` : `,afade=t=out:st=${(len - 0.03).toFixed(4)}:d=0.03`}`;
     graphParts.push(`[m${i}]atrim=${track(a).toFixed(4)}:${(track(a) + len).toFixed(4)},asetpts=N/SR/TB${fades}[p${i}]`);
     film += b - a;
   });

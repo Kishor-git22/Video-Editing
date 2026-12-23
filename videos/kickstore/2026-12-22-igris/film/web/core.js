@@ -2,8 +2,8 @@
 // The engine of the ONE PIECE film (WebGL2, 3D scenes, 16 moments per transition frame at 60 fps averaged in linear light).
 // film.html?v=N loads vN.js, which holds that version's edit, scenes and titles.
 import { HEAD, F, GRID_V, GRID_F, TILE_V, TILE_F, VOX_V, VOX_F, DUST_V, DUST_F, OUT, CELL, D } from "./fx.js";
-const W = 1920, H = 1080, FPS = 60, P = 0.42858, END = 170, SUB = 16, SHUTTER = 0.5;
-export const FRAMES = Math.round(END * P * FPS);
+const W = 1920, H = 1080, FPS = 60, P = 0.42858, SUB = 16, SHUTTER = 0.5;
+let END = 170; // film length in beats; a version may set its own (export const END)
 const VER = Number(new URLSearchParams(location.search).get("v"));
 const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
 const gl = cv.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: true });
@@ -215,6 +215,8 @@ K.plain = (name) => async (b) => { const A = await shot(name, b); return { draw:
     SHOTS = mod.SHOTS;
     VERSION = await mod.build(K);
     VERSION.MARK = mod.MARK;
+    END = mod.END ?? END;
+    const FRAMES = Math.round(END * P * FPS);
     for (const n of await (await fetch(`/list?frames=${FRAMES}`)).json()) {
       const r = await fetch(`/out?n=${n}`, { method: "POST", body: await frame(n) });
       if (!r.ok) throw new Error("save failed " + n);

@@ -95,9 +95,9 @@ async function check() {
   const herm = new Function("return " + core.match(/export function hermite[\s\S]*?\n\}/)[0].replace("export ", ""))();
   const used = {}; let bad = 0;
   for (const [name, [b0, b1]] of Object.entries(v.USE)) {
-    const [clip, k] = v.SHOTS[name], s0 = herm(k, b0), s1 = herm(k, b1);
-    let minSp = 99;
-    for (let b = b0; b < b1; b += 0.05) minSp = Math.min(minSp, (herm(k, b + 0.05) - herm(k, b)) / (0.05 * P));
+    const [clip, k] = v.SHOTS[name], e0 = herm(k, b0), e1 = herm(k, b1), s0 = Math.min(e0, e1), s1 = Math.max(e0, e1);
+    let minSp = 99; // a shot may play reversed on purpose; its speed is still at least 1x
+    for (let b = b0; b < b1; b += 0.05) minSp = Math.min(minSp, Math.abs(herm(k, b + 0.05) - herm(k, b)) / (0.05 * P));
     const len = N[clip] / 60, ok = s0 >= -0.001 && s1 <= len + 0.001 && minSp >= 0.98;
     if (!ok) bad++;
     console.log(`${ok ? "ok " : "BAD"} ${name.padEnd(8)} ${clip} beats ${b0}-${b1} src ${s0.toFixed(2)}-${s1.toFixed(2)} of ${len.toFixed(2)}, slowest ${minSp.toFixed(2)}x`);

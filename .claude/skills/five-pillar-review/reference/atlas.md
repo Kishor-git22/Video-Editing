@@ -1585,7 +1585,7 @@ Iris Box, Iris Cross, Iris Diamond, Iris Round. Retro but useful for reveals.
 **Watch:** [Iris Cross Transition In Premiere Pro (90 s)](https://www.youtube.com/watch?v=6bq2C9IkkGs) · [How to Create an IRIS CIRCLE WIPE Transition in Adobe Premiere Pro (78 s)](https://www.youtube.com/watch?v=147D4vgpvyY) · [search](https://www.youtube.com/results?search_query=Premiere%20Pro%20iris%20transition)
 
 ### Page Peel and 3D Motion
-*Best*  
+*Best* · **Page Peel and Page Turn: Basic** (user note, IGRIS v4 2026-12-23: a page turn between two flat shots read as basic; don't use it as a hero transition)  
 Page Peel, Page Turn, Cube Spin, Flip Over.  
 **How:** Premiere Pro › Effects › Video Transitions › Page Peel / 3D Motion.  
 **Watch:** [Cube Spin Logo Reveal - Premiere Pro Templates (29 s)](https://www.youtube.com/shorts/-KbL7dctqRM) · [Flip and Rotate Videos in Adobe Premiere Pro (2023) (81 s)](https://www.youtube.com/watch?v=5hGzEcWfibM) · [search](https://www.youtube.com/results?search_query=Premiere%20Pro%20cube%20spin%20transition)
