@@ -26,13 +26,9 @@ function fromSource(src, name) {
 
 // version extras: [file, film beat, volume]
 const EXTRA = {
-  2: [3.2, 4.4, 5.6, 6.8, 8.0].map((b) => ["glitch-1.mp3", b, 0.16]).concat([["lighton-neon.wav", 0.8, 0.35], ["whoosh-cinematic.mp3", 19.6, 0.7]]),
-  3: [["whoosh-deep.wav", 4, 0.4], ["spark-reverb.wav", 31.6, 0.5], ["sparkle.mp3", 26.5, 0.3]],
   4: [["whoosh-airy.wav", 2, 0.35], ["whoosh-cinematic.mp3", 7.6, 0.6], ["impact-bass-1.mp3", 96, 0.45]],
-  5: [4.6, 5.8, 6.7, 7.3].map((b) => ["zap-short.wav", b, 0.32]).concat([["whoosh-deep.wav", 1.6, 0.45], ["rin-gong.mp3", 8, 0.35], ["sparkle.mp3", 8, 0.3], ["whoosh-cinematic.mp3", 10.6, 0.6]]),
-  6: [["lighton-neon.wav", 3.2, 0.4], ["whoosh-airy.wav", 4.8, 0.45]],
 };
-const SWAP_SOUND = { 2: ["glitch.wav", 0.28], 3: ["zap-short.wav", 0.26], 4: ["zap-short.wav", 0.26], 5: ["zap-short.wav", 0.28], 6: ["zap-short.wav", 0.26] };
+const SWAP_SOUND = { 4: ["zap-short.wav", 0.26] };
 const WHOOSH = ["whoosh-fast.wav", "whoosh-airy.wav", "whoosh-deep.wav", "wipe-whoosh.mp3", "flashback-whoosh.mp3"];
 
 const duration = (f) => Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], { encoding: "utf8" }));
