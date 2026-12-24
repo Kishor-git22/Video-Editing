@@ -1,32 +1,28 @@
-// IGRIS menu 3 for Kishor (not a film). Kishor kept from menu 2: 02 webtoon scroll (opening), 03 smoke swallow (0:08),
-// 07 speed lines (0:16), 12 shadow particles (0:32), 15 panels drop in (0:38), 31 webtoon page (end). This menu offers new
-// options (none from menus 1 or 2) for the other joins, plus effects and edits, in the v7 WEBTOON style. Silent.
+// IGRIS menu 4 for Kishor (not a film). Kept from menu 2: 02 webtoon scroll (opening), 03 smoke swallow (0:08), 07 speed lines
+// (0:16), 12 shadow particles (0:32), 15 panels drop in (0:38), 31 webtoon page (end). Kept from menu 3: 01 webtoon scroll cut
+// (0:13), 07 counter scroll (0:41), 10 manga page slide (0:44). This menu offers new options (none from menus 1-3) for the five
+// joins still open, plus effects and edits, in the v7 WEBTOON style. Silent (item 17 shows its sound edit on screen).
 // Render: node render.js film 5 <out.mp4>
 const P = 0.42858;
 // [id, title, join text, len, t0, t1, A, B]
 const SPEC = [
-  ["2C", "WEBTOON SCROLL CUT", "0:13 side → drift", 8, 2.5, 5.5, ["c02", 4.67], ["c12", 0]],
-  ["2D", "PAPER TEAR", "0:13 side → drift", 8, 2.5, 5.5, ["c02", 4.67], ["c12", 0]],
-  ["4C", "FOCUS-LINE PUSH", "0:20 orbit → spoilers", 8, 2.5, 5.5, ["c01", 4.37], ["c14", 0]],
-  ["4D", "THREE PANELS", "0:20 orbit → spoilers", 8, 2.5, 6.0, ["c01", 4.37], ["c14", 0]],
-  ["6C", "LED LIGHT SLIT", "0:35 door logo → LEDs", 8, 2.5, 5.5, ["c07", 1.85], ["c09", 0.2]],
-  ["6D", "INK DRIP", "0:35 door logo → LEDs", 8, 2.5, 5.5, ["c07", 1.85], ["c09", 0.2]],
-  ["8C", "COUNTER SCROLL", "0:41 headlights → roof", 8, 2.5, 5.5, "s1", "s2"],
-  ["8D", "SCREENTONE DOTS", "0:41 headlights → roof", 8, 2.5, 5.5, "s1", "s2"],
-  ["9C", "SOLO PARTICLES", "0:44 roof → engine", 8, 2.0, 6.0, "s2", ["c05", 0.2]],
-  ["9D", "MANGA PAGE SLIDE", "0:44 roof → engine", 8, 2.5, 5.5, "s2", ["c05", 0.2]],
-  ["10C", "PUDDLE RIPPLE", "0:47 engine → trunk", 8, 2.5, 5.5, ["c05", 4.4], ["c06", 0.15]],
-  ["10D", "ORBIT LINES", "0:47 engine → trunk", 8, 2.5, 5.5, ["c05", 4.4], ["c06", 0.15]],
-  ["11C", "TRUNK SHADOW", "0:51 trunk → cabin", 8, 2.5, 5.5, ["c06", 4.3], ["c08", 0.3]],
-  ["11D", "THREE CABIN PANELS", "0:51 trunk → cabin", 8, 2.5, 6.0, ["c06", 4.3], ["c08", 0.3]],
-  ["12C", "SMOKE ROLLS IN", "0:55 cabin → burnout", 8, 2.5, 5.5, ["c08", 5.1], ["c13", 6.88]],
-  ["12D", "SCROLL UP TO THE BURNOUT", "0:55 cabin → burnout", 8, 2.5, 5.5, ["c08", 5.1], ["c13", 6.88]],
-  ["FXA", "HALFTONE SHADOWS (look)", "effect · whole film", 8, 0, 8, null, ["c02", 0.5]],
-  ["FXB", "SOUND-EFFECT LETTERING", "effect · headlights fire", 8, 0, 8, null, "fx1"],
-  ["FXC", "SPEED LINES ON THE DRIFT", "effect · 0:13 drift", 8, 0, 8, null, ["c12", 0.3]],
-  ["EDA", "ACCELERATING CUTS", "edit · spoiler types", 8, 0, 8, null, ["c14", 0]],
-  ["EDB", "SPEED RAMP INTO DROP 1", "edit · title burnout", 8, 0, 8, null, ["c13", 0.8]],
-  ["EDC", "PAPER BEAT BEFORE DROP 2", "edit · headlights", 8, 0, 8, null, "fx1"],
+  ["01", "RAIN FREEZE", "0:20 orbit → spoilers", 8, 2.0, 6.0, ["c01", 4.37], ["c14", 0]],
+  ["02", "PAGE FLURRY", "0:20 orbit → spoilers", 8, 2.0, 6.0, ["c01", 4.37], ["c14", 0]],
+  ["03", "LED FLOOD", "0:35 door logo → LEDs", 8, 1.8, 4.3, ["c07", 1.85], ["c09", 0.2]],
+  ["04", "DIAGONAL SCROLL", "0:35 door logo → LEDs", 8, 1.8, 4.3, ["c07", 1.85], ["c09", 0.2]],
+  ["05", "PUDDLE DIVE", "0:47 engine → trunk", 8, 2.0, 6.0, ["c05", 4.4], ["c06", 0.15]],
+  ["06", "ENGINE HEAT", "0:47 engine → trunk", 8, 2.0, 6.0, ["c05", 4.4], ["c06", 0.15]],
+  ["07", "GLASS REFLECTION", "0:51 trunk → cabin", 8, 2.0, 6.0, ["c06", 4.3], ["c08", 0.3]],
+  ["08", "RAIN-STREAK WIPE", "0:51 trunk → cabin", 8, 1.5, 6.5, ["c06", 4.3], ["c08", 0.3]],
+  ["09", "RUBBER SPRAY", "0:55 cabin → burnout", 8, 2.0, 6.0, ["c08", 5.1], ["c13", 6.88]],
+  ["10", "OUT OF THE PANEL", "0:55 cabin → burnout", 8, 1.5, 6.5, ["c08", 5.1], ["c13", 6.88]],
+  ["11", "WHEEL + INTERIOR COLOUR", "effect · 0:31", 8, 0, 8, null, "w11"],
+  ["12", "NIGHT RAIN", "effect · night shots", 8, 0, 8, null, ["c10", 0.3]],
+  ["13", "CHROME LETTERING", "effect · text style", 8, 0, 8, null, ["c02", 0.5]],
+  ["14", "VIOLET MANHWA TITLE", "effect · text style", 8, 0, 8, null, ["c16", 0.1]],
+  ["15", "HEADLIGHT DOUBLE HIT", "edit · drop 2 headlights", 8, 0, 8, null, "dh"],
+  ["16", "STUTTER REPLAY", "edit · burnout before the freeze", 8, 0, 8, null, null],
+  ["17", "SILENT BEAT", "edit · cabin (sound, shown on screen)", 8, 0, 8, null, ["c08", 0.3]],
 ];
 let at = 0;
 export const ITEMS = SPEC.map(([id, title, join, len, t0, t1, A, B]) => { const s = at; at += len; return { id, title, join, len, t0, t1, A, B, s }; });
@@ -41,172 +37,236 @@ for (const it of ITEMS) {
   const fwdStart = (c, st) => [c, [[s + t0, st], [s + len, st + (len - t0) * P]]];
   if (Array.isArray(A)) SHOTS[`a${it.id}`] = fwdEnd(A[0], A[1]);
   if (Array.isArray(B)) SHOTS[`b${it.id}`] = fwdStart(B[0], B[1]);
-  if (A === "s1") { SHOTS[`aL${it.id}`] = fwdEnd("c10", 3.75); SHOTS[`aR${it.id}`] = ["c11", [[s, t1 * P], [s + t1, 0]]]; }
-  if (A === "s2") { SHOTS[`aL${it.id}`] = fwdEnd("c03", 3.22); SHOTS[`aR${it.id}`] = fwdEnd("c04", 3.22); }
-  if (B === "s2") { SHOTS[`bL${it.id}`] = fwdStart("c03", 0.05); SHOTS[`bR${it.id}`] = fwdStart("c04", 0.05); }
-  if (B === "fx1") { SHOTS[`bL${it.id}`] = ["c10", [[s, 1.0], [s + len, 1.0 + len * P]]]; SHOTS[`bR${it.id}`] = ["c11", [[s, 2.95], [s + len, 2.95 - len * P * 0.75]]]; }
+  if (B === "w11") { SHOTS[`bL${it.id}`] = ["c18", [[s, 0.6], [s + len, 0.6 + len * P]]]; SHOTS[`bR${it.id}`] = ["c15", [[s, 1.5], [s + len, 1.5 + len * P]]]; }
+  // the day clip plays reversed (as in v7) but starts one beat earlier in its source, so its lamps fire one beat after the night lamps
+  if (B === "dh") { const r0 = 2.95 + P * 0.75; SHOTS[`bL${it.id}`] = ["c10", [[s, 1.0], [s + len, 1.0 + len * P]]]; SHOTS[`bR${it.id}`] = ["c11", [[s, r0], [s + len, r0 - len * P * 0.75]]]; }
 }
-// accelerating cuts through the spoiler types: [item beat, source second] jumps (EDA)
-const EDA_CUTS = [[0, 0.0], [1, 0.633], [2, 1.45], [3, 2.1], [3.5, 2.85], [4, 3.5], [4.5, 4.083], [4.75, 4.733], [5, 5.4]];
-const CX = { c10: [[0.5, 1160], [2.5, 1075], [3.8, 1070]], c11: [[0.2, 1185], [3.4, 990], [3.8, 985]], c03: [[0.1, 870], [1.6, 920], [3.2, 960]], c04: [[0.1, 600], [1.6, 980], [3.2, 900]] };
+// stutter replay: the burnout snaps back 6 frames on beats 3, 3.5 and 4, then freezes on beat 6 (item beats -> source second)
+const stutter = (l) => { const ll = Math.min(l, 6); let src = 5.6 + ll * P; for (const k of [3, 3.5, 4]) if (ll >= k) src -= 0.1; return src; };
+const CX = { c10: [[0.5, 1160], [2.5, 1075], [3.8, 1070]], c11: [[0.2, 1185], [3.4, 990], [3.8, 985]] };
 const track = (keys, x) => { if (x <= keys[0][0]) return keys[0].slice(1); for (let i = 0; i < keys.length - 1; i++) if (x <= keys[i + 1][0]) { const [a, ...p] = keys[i], [z, ...q] = keys[i + 1], t = (x - a) / (z - a); return p.map((v, j) => v + (q[j] - v) * t); } return keys[keys.length - 1].slice(1); };
-const YELLOW = "#f5c518", RED = "#d0102a", INKC = "#0b0a0c", KR = '"Malgun Gothic"';
+const YELLOW = "#f5c518", INKC = "#0b0a0c", NAVY = "#081030";
+// measured on the frames: c18 front wheel x 720 y 735; c15 cabin (through the windscreen) x 700 y 400; c09 sill LED line y 700, x 530-1320
+const W11 = { oA: [280, 0], oB: [-750, 0], wheel: [440, 735], cabin: [1450, 400] };
 
 export async function build(K) {
-  const { sat, mix, inv, io, oe, ss, rnd, chain, move, rz, grid, full, dust, blend, into, MASK, SCR, shot, srcSec, mk2d, textPoints, gl, I4 } = K;
+  const { sat, mix, inv, io, oe, ss, rnd, chain, move, scale, rx, ry, rz, grid, full, into, MASK, SCR, shot, srcSec, mk2d } = K;
   const AF = new FontFace("AnimeH", "local('Kozuka Gothic Pro H'), local('KozGoPro-Heavy')", { weight: "900" });
   await AF.load(); document.fonts.add(AF);
-  const INK = [0.006, 0.005, 0.007], FULL = [-960, -540, 1920, 1080];
+  const INK = [0.006, 0.005, 0.007], PAPER = [0.62, 0.58, 0.5], FULL = [-960, -540, 1920, 1080];
   const prog = (s) => K.prog(s);
   const MIR = prog(`void main(){vec2 p=P();o=vec4(tA(vec2(R.x-p.x,p.y)),1);}`);
   const SPLIT = prog(`uniform vec2 oA,oB; uniform float cut,g;
    void main(){vec2 p=P();float d=p.x-cut;vec3 k=d<0.?tA(p+oA):tB(p+oB);float e=abs(d);
     k=mix(vec3(.010,.009,.012),k,smoothstep(g,g+1.5,e));k=mix(vec3(.86,.84,.80),k,smoothstep(g-5.,g-3.5,e));o=vec4(k,1);}`);
-  // two torn halves fly apart along a jagged diagonal, white paper fibres on the torn edges
-  const TEAR = prog(`uniform float u;
-   float s0(vec2 p){vec2 n=normalize(vec2(1.,.62));float d=dot(p-vec2(980.,540.),n);float t=dot(p,vec2(-n.y,n.x));return d+(fbm(vec2(t/60.,1.3))-.5)*90.+(fbm(vec2(t/14.,7.))-.5)*22.;}
-   void main(){vec2 p=P();float e=io(u);vec2 o1=vec2(-900.,-520.)*e,o2=vec2(900.,520.)*e;float a1=-.35*e,a2=.3*e;
-    vec2 q1=rot(-a1)*(p-o1-vec2(500.,300.))+vec2(500.,300.),q2=rot(-a2)*(p-o2-vec2(1500.,800.))+vec2(1500.,800.);
-    vec3 k=tB(p);
-    float d2=s0(q2);if(d2>0.&&q2.x>-5.&&q2.y>-5.&&q2.x<1925.&&q2.y<1085.){k=tA(q2);k=mix(k,vec3(.95,.94,.9),smoothstep(14.+12.*fbm(q2/9.),2.,d2));}
-    float d1=s0(q1);if(d1<0.&&q1.x>-5.&&q1.y>-5.&&q1.x<1925.&&q1.y<1085.){k=tA(q1);k=mix(k,vec3(.95,.94,.9),smoothstep(14.+12.*fbm(q1/9.),2.,-d1));}
+  // 01 raindrops stop in mid-air; each holds the next shot (refracted, inverted while small), they grow until they cover the frame, then fall
+  const RAINFREEZE = prog(`uniform float u,t;
+   void main(){vec2 p=P();float g=io(sat(u/.15))*(1.-.4*sat((u-.6)/.4));float fall=sat((u-.55)/.45);fall*=fall;
+    float sw=smoothstep(-.08,.08,fbm(p/230.)*.7+io(sat((u-.3)/.3))*1.5-.85);vec3 k=mix(tA(p),tB(p),sw)*(1.-.22*sat(u/.25)*(1.-sw));float best=9.;vec3 dk=k;
+    for(int i=-1;i<=1;i++){float col=floor(p.x/110.)+float(i);float F=fall*(1300.+900.*h1(col*3.1+.7));vec2 q=vec2(p.x,p.y-F);
+     for(int j=-1;j<=1;j++){vec2 cell=vec2(col,floor(q.y/110.)+float(j));float hh=h2(cell);
+      vec2 c=(cell+.2+.6*vec2(h2(cell+3.7),h2(cell+9.1)))*110.;float r=(8.+34.*hh*hh)*g;
+      float d=length(q-c)/max(r,1.);
+      if(d<1.&&d<best){best=d;vec2 off=(q-c)/max(r,1.);vec2 sp=c+vec2(0.,F)-off*r*1.5;
+       vec3 b=tB(sp)*(1.-.25*pow(d,4.));b+=vec3(.55,.7,1.)*smoothstep(.8,1.,d)*.35;b+=vec3(1.)*exp(-length(off-vec2(-.35,-.38))*14.)*.9;dk=b;}}}
+    if(best<1.)k=dk;o=vec4(k,1);}`);
+  // 03 the sill LED's light pours out along the floor from the right, then drains back into the LED line of the next shot
+  const LEDFLOOD = prog(`uniform float u,t;
+   float segd(vec2 p,vec2 a,vec2 b){vec2 pa=p-a,ba=b-a;float h=sat(dot(pa,ba)/dot(ba,ba));return length(pa-ba*h);}
+   void main(){vec2 p=P();float n=fbm(p/140.+vec2(t*.6,0.))*.6+fbm(p/38.-vec2(0.,t))*.25;vec3 led=vec3(.30,.55,1.);
+    float iw=.5*abs(u-.5)*2.;float st=fbm(p/vec2(420.,46.)+vec2(t*1.8,0.));float caus=.08+1.6*pow(smoothstep(.35,.85,st),2.)+.5*exp(-abs(fract(p.y/90.+st)-.5)*30.)*st;vec3 k;
+    if(u<.5){float r=length((p-vec2(1960.,560.))*vec2(1.,1.6));float front=io(sat(u/.5))*3300.;float e=front*(.8+n*.5)-r;
+     vec3 a=tA(p);k=mix(a,a*iw+led*caus,smoothstep(0.,50.,e))+led*exp(-abs(e)/14.)*1.4*step(1.,front);}
+    else{float d=segd(p,vec2(530.,700.),vec2(1320.,700.));float rad=(1.-io(sat((u-.5)/.5)))*2400.;float e=rad*(.8+n*.5)-d;
+     vec3 b=tB(p);k=mix(b,b*iw+led*caus,smoothstep(0.,50.,e))+led*exp(-abs(e)/14.)*1.4*step(1.,rad)+led*exp(-d/7.)*.8*(1.-u)*2.;}
     o=vec4(k,1);}`);
-  const RADIAL = prog(`uniform vec2 c; uniform float z,amt;
-   void main(){vec2 p=P();vec3 acc=vec3(0.);for(int i=0;i<14;i++){float f=1.-amt*float(i)/13.;acc+=tA(c+(p-c)/z*f);}o=vec4(acc/14.,1);}`);
-  const SLIT = prog(`uniform float u; uniform vec2 l0; uniform float sl;
-   void main(){vec2 p=P();float yl=l0.y+(p.x-l0.x)*sl;float dy=abs(p.y-yl);float xl=mix(-200.,2120.,io(sat(u/.45)));float h=pow(io(sat((u-.4)/.6)),1.3)*1250.;
-    float drawn=smoothstep(xl+30.,xl-30.,p.x);vec3 a=tA(p)*(1.-.45*sat(u*3.)),b=tB(p);vec3 k=mix(a,b,smoothstep(h,h-24.,dy)*step(.4,u));
-    float line=exp(-dy/(3.+h*.02))*drawn;float head=exp(-length(vec2(p.x-xl,p.y-yl))/40.)*step(u,.47);
-    k+=vec3(.75,.85,1.)*(line*1.6*(1.-sat((u-.75)*4.))+head*2.)+vec3(.4,.6,1.)*exp(-abs(dy-h)/18.)*step(.4,u)*(1.-u)*1.2;o=vec4(k,1);}`);
-  const DRIP = prog(`uniform float u;
-   void main(){vec2 p=P();float col=floor(p.x/38.);float r=h1(col+.5);float fall=io(sat(u/.5));
-    float L=fall*(1400.*(.55+.75*r))-120.+60.*sin(p.x/23.);float head=(fract(p.x/38.)-.5)*38.;
-    float cov=smoothstep(L+10.,L-6.,p.y+head*head*.04)*step(.001,fall);cov=max(cov,smoothstep(.35,.5,u));
-    float wash=smoothstep(0.,.15,(1.-p.y/1080.)*.6+fbm(p/180.)*.6-mix(1.3,-.3,io(sat((u-.5)/.5))));
-    float m=u<.5?cov:wash;vec3 base=u<.5?tA(p):tB(p);vec3 ink=vec3(.012,.011,.014)+vec3(.06,.03,.12)*pow(fbm(p/90.),3.);
-    o=vec4(mix(base,ink,m),1);}`);
-  const DOTS = prog(`uniform float u;
-   void main(){vec2 p=P();vec2 q=mat2(.7071,.7071,-.7071,.7071)*p/22.;vec2 cc=floor(q)+.5;vec2 cp=mat2(.7071,-.7071,.7071,.7071)*(cc*22.);
-    bool first=u<.5;vec3 c=first?tA(cp):tB(cp);float l=lum(c);float g=first?1.-io(sat(u/.5)):io(sat((u-.5)/.5));
-    float rad=mix(.16,.62,g)*(.55+.45*sqrt(l));float d=length(fract(q)-.5);vec3 paper=vec3(.86,.84,.80);
-    vec3 dotted=mix(paper,c,smoothstep(rad+.04,rad-.04,d));float keep=first?1.-io(sat(u/.18)):io(sat((u-.82)/.18));
-    o=vec4(mix(dotted,first?tA(p):tB(p),keep),1);}`);
-  const RIPPLE = prog(`uniform float u,t; uniform vec2 c;
-   void main(){vec2 p=P();vec2 d=p-c;float r=length(d);vec2 dir=d/max(r,1.);float front=io(u)*2600.;
-    float env=exp(-max(r-front,0.)/120.)*(1.-sat((u-.8)*5.));float w=sin(r/34.-t*14.)*30.*env*sat(r/max(front,1.)*1.2);
-    vec2 s=p+dir*w;float m=smoothstep(front*.82,front*.82-160.,r);vec3 k=mix(tA(s),tB(s),m);k*=1.+.06*sin(r/34.-t*14.)*env;o=vec4(k,1);}`);
-  const ORBIT = prog(`uniform float u;
-   void main(){vec2 p=P();vec2 c=vec2(960.,600.);float s=sin(3.14159*u);float sp=(u<.5?1.:-1.)*.18*s;vec3 acc=vec3(0.);
-    for(int i=0;i<12;i++){float a=sp*(float(i)/11.-.5)+(u<.5?.12*io(u/.5):-.12*(1.-io((u-.5)/.5)));vec2 q=c+rot(a)*(p-c);acc+=u<.5?tA(q):tB(q);}acc/=12.;
-    vec2 d=p-c;float r=length(d);vec2 dn=d/max(r,1.);float arcs=step(.72,fbm(vec2(r/26.,0.)+dn*3.+vec2(0.,u*9.)))*smoothstep(.2,.8,s)*smoothstep(120.,380.,r);
-    vec3 k=mix(acc,vec3(.86,.84,.80),smoothstep(.7,1.,s)*.3);k=mix(k,vec3(.01),arcs*.85);o=vec4(k,1);}`);
-  const SHADOWSPREAD = prog(`uniform float u,t; uniform vec2 c,c2;
-   void main(){vec2 p=P();float n=fbm(p/160.+vec2(t*.2,-t*.3))*.5+fbm(p/40.)*.2;vec3 a=tA(p),b=tB(p);
-    float r=length(p-c),grow=io(sat(u/.5))*2400.;float e1=grow*(.75+n*.6)-r+(1.-lum(a))*300.;float cov=smoothstep(0.,60.,e1);
-    float r2=length(p-c2),open=io(sat((u-.5)/.5))*2500.;float e2=open*(.75+n*.6)-r2;float clr=smoothstep(0.,60.,e2);
-    vec3 sh=vec3(.004,.002,.008)+vec3(.06,.02,.14)*pow(fbm(p/120.+vec2(0.,t*.4)),3.)*1.5;
-    vec3 k=u<.5?mix(a,sh,cov):mix(sh,b,clr);k+=vec3(.4,.15,.9)*exp(-abs(u<.5?e1:e2)/12.)*.5;o=vec4(k,1);}`);
-  const SMOKEIN = prog(`uniform float u,t,sh;
-   float smk(vec3 a){float mx=max(a.r,max(a.g,a.b)),mn=min(a.r,min(a.g,a.b));return lum(a)*(1.-sat((mx-mn)*3.));}
-   void main(){vec2 p=P();vec2 q=p+vec2(sh,0.);vec3 bs=tB(q);float n=fbm(p/200.+vec2(-t*.5,0.));
-    float m=smoothstep(.05,.2,smk(bs)*1.6+n*.5-.35+.9*io(sat((u-.35)/.4)))*step(0.,q.x);
-    vec3 k=mix(tA(p),bs,m);k=mix(k,tB(p),io(sat((u-.75)/.25)));o=vec4(k,1);}`);
-  const HALFTONE = prog(`uniform float amt;
-   void main(){vec2 p=P();vec3 a=tA(p);float l=lum(a);vec2 q=mat2(.7071,.7071,-.7071,.7071)*p/9.;float d=length(fract(q)-.5);
-    float shade=smoothstep(.32,.08,l);float dots=smoothstep(.36,.28,d)*shade;o=vec4(mix(a,a*.18,dots*amt),1);}`);
+  // 05 the water line of the wet floor rises up the frame; under water the shot changes; the water drains away down the frame
+  const DIVE = prog(`uniform float u,t;
+   void main(){vec2 p=P();float L=u<.5?mix(1160.,-120.,io(sat(u/.45))):mix(-120.,1160.,io(sat((u-.55)/.45)));
+    float Ly=L+sin(p.x/70.+t*5.)*10.+sin(p.x/23.-t*8.)*4.+(fbm(vec2(p.x/120.,t))-.5)*30.;
+    vec3 k;float murk=exp(-pow((u-.5)/.07,2.));vec3 water=vec3(.01,.05,.12);
+    if(p.y>Ly){vec2 d=vec2(fbm(p/90.+vec2(0.,t*.8))-.5,fbm(p/90.+vec2(5.,t*.7))-.5)*36.;vec3 c=u<.5?tA(p+d):tB(p+d);
+     float dep=sat((p.y-Ly)/600.);c=mix(c*vec3(.55,.8,1.),water,.25+.35*dep);c=mix(c,water*1.3,murk*.8);
+     c+=vec3(.2,.45,.7)*pow(fbm(p/90.+vec2(t*.6,-t*.4)),4.)*.35*(1.-murk);
+     vec2 q=p+vec2(0.,t*220.);vec2 cell=floor(q/90.);vec2 cc=(cell+.5+.7*(vec2(h2(cell),h2(cell+1.3))-.5))*90.;float rr=3.+9.*h2(cell+2.);float bd=length(q-cc);
+     c+=vec3(.7,.85,1.)*smoothstep(rr,rr-1.5,bd)*smoothstep(rr-4.,rr-1.,bd)*.7*step(h2(cell+5.),.06+murk*.22);k=c;}
+    else{k=u<.5?tA(p):tB(p);float ref=sat(1.-(Ly-p.y)/50.);k=mix(k,(u<.5?tA(vec2(p.x,2.*Ly-p.y)):tB(vec2(p.x,2.*Ly-p.y)))*vec3(.6,.75,.9),ref*.35);}
+    k+=vec3(.7,.85,1.)*exp(-abs(p.y-Ly)/3.)*.9;o=vec4(k,1);}`);
+  // 06 heat shimmer rises from the engine bay, warps the frame and carries the next shot up from the bottom
+  const HEAT = prog(`uniform float u,t;
+   void main(){vec2 p=P();float s=sin(3.14159*u);vec2 fl=p/vec2(70.,110.)+vec2(0.,t*2.2);
+    vec2 d=vec2(fbm(fl)-.5,fbm(fl+vec2(7.3,2.1))-.5)*34.*s*(.4+.6*sat(p.y/1080.));
+    float n=fbm(p/vec2(160.,260.)+vec2(0.,t*1.4));float th=mix(1.35,-.45,io(u));float v=(p.y/1080.)*.55+n*.7-th;
+    vec3 k=mix(tA(p+d),tB(p+d*.8),smoothstep(-.16,.16,v));k+=vec3(.9,.45,.12)*exp(-abs(v)/.08)*.10*s;k*=1.+vec3(.08,.04,.0)*s;o=vec4(k,1);}`);
+  // 07 a glossy band sweeps across like light on paint and glass; inside it the cabin shows as a warped reflection, then takes over
+  const GLASS = prog(`uniform float u,t;
+   void main(){vec2 p=P();float sx=p.x+p.y*.5;float c=mix(-700.,3200.,io(u)),w=mix(60.,1100.,io(u));
+    float lead=c+w*.5,tail=c-w*.5;float behind=smoothstep(tail+40.,tail-40.,sx);float band=smoothstep(lead+30.,lead-30.,sx)*(1.-behind);
+    float x=sat((sx-tail)/max(w,1.));vec2 par=vec2((1.-u)*240.+(x-.5)*160.*(1.-behind),0.);
+    vec3 a=tA(p),b=tB(p+par*(1.-behind*io(u)));vec3 refl=1.-(1.-a*.7)*(1.-b*.9);
+    vec3 k=mix(a,refl,band);k=mix(k,b,behind);k+=vec3(.9,.95,1.)*(exp(-abs(sx-lead)/6.)*.8+exp(-abs(sx-lead)/60.)*.12)*step(.001,band+behind)*(1.-sat((u-.85)*6.));
+    o=vec4(k,1);}`);
+  // 08 the glass mists over; rain runs down it in rivulets that wipe the mist away and leave the next shot; they widen until they meet
+  const STREAK = prog(`uniform float u,t;
+   void main(){vec2 p=P();float fog=io(sat(u/.3));vec3 a=tA(p);vec3 mist=mix(a,vec3(.42,.47,.55)*(.7+.3*fbm(p/30.))+a*.35,.6*fog);
+    float tr=0.,hl=0.;
+    for(int i=-3;i<=3;i++){float col=floor(p.x/26.)+float(i);float h=h1(col*1.7+.3);float st=.25+.5*h1(col*3.3+.1);float v=1.+1.2*h1(col*5.1+.2);
+     float head=(u-st)*v*2600.-100.;float cx=(col+.5)*26.+sin(p.y/60.+col)*6.*h;float wid=(3.+5.*h)*(1.+8.*sat((u-.6)/.4));
+     float dx=abs(p.x-cx);float inT=smoothstep(wid,wid-2.,dx)*step(p.y,head);float bd=length(vec2(p.x-cx,(p.y-head)*.8));
+     inT=max(inT,smoothstep(wid*1.6,wid*1.6-2.,bd)*step(-200.,head));tr=max(tr,inT);hl=max(hl,exp(-abs(dx-wid*.8)/2.)*step(p.y,head)*step(.001,head+100.));}
+    vec3 b=tB(p+vec2(sin(p.y/9.)*2.*(1.-u),0.));vec3 k=mix(mist,b,tr)+vec3(.8,.9,1.)*hl*.25*(1.-tr*.5)*(1.-sat((u-.8)*5.));
+    k=mix(k,b,io(sat((u-.85)/.15)));o=vec4(k,1);}`);
+  // 09 tyre-rubber flecks and sparks spray across from the right until the frame is rubber-black, then blow off onto the burnout
+  const SPRAY = prog(`uniform float u,t;
+   void main(){vec2 p=P();float dens=u<.5?io(sat(u/.5)):1.-io(sat((u-.5)/.5));vec3 base=u<.5?tA(p):tB(p);float cov=0.;vec3 add=vec3(0.);
+    for(int L=0;L<3;L++){float fl=float(L);float sz=8.+fl*9.;float sp=2200.+fl*900.;vec2 q=p+vec2(t*sp,t*sp*.18*(fl-1.));
+     vec2 cs=vec2(sz*4.,sz);vec2 cell=floor(q/cs);vec2 f=fract(q/cs)-.5-.5*(vec2(h2(cell+5.),h2(cell+7.))-.5);float h=h2(cell+fl*13.);
+     float r=(.18+.2*h2(cell+3.))*(.8+.4*fbm(f*6.+cell));float blob=smoothstep(r,r-.08,length(f*vec2(1.,1.6)))*step(h,dens*1.05);
+     if(h2(cell+21.)<.006){float sk=smoothstep(.06,0.,abs(f.y))*smoothstep(.5,.1,abs(f.x))*step(h,dens*1.05);add+=vec3(1.,.55,.2)*sk*1.6;}else cov=max(cov,blob);}
+    float murk=smoothstep(.55,.85,dens+(fbm(p/200.+vec2(t*2.,0.))-.5)*.3);
+    vec3 k=mix(base,vec3(.012,.010,.010),max(cov*.95,murk))+add*(1.-murk*.6);o=vec4(k,1);}`);
+  // 10 the cabin tilts into a slanted comic panel on paper; the burnout lands in it and its smoke bursts out through the border
+  const OOB = prog(`uniform float u,t,s,a,bo;
+   float smk(vec3 x){float mx=max(x.r,max(x.g,x.b)),mn=min(x.r,min(x.g,x.b));return lum(x)*(1.-sat((mx-mn)*1.2));}
+   void main(){vec2 p=P();vec2 q=rot(-a)*(p-vec2(960.,540.))/s+vec2(960.,540.);
+    float de=min(min(q.x,q.y),min(R.x-q.x,R.y-q.y))*s;vec3 paper=vec3(.80,.77,.71)*(.92+.08*fbm(p/7.));
+    vec3 k=de>0.?(u<.42?tA(q):tB(q)):paper;k=mix(k,vec3(.010,.009,.012),smoothstep(1.,-1.,abs(de+5.)-5.)*bo);
+    if(u>.45){float gr=io(sat((u-.45)/.25));vec3 b=tB(q);float n=fbm(p/150.+vec2(-t*.6,0.));
+     float m=smoothstep(.0,.15,smk(b)*2.2+n*.5-.4)*smoothstep(1000.,700.,q.x)*smoothstep(-460.*gr,-60.*gr,de)*step(de,0.)*gr;k=mix(k,b,m);}
+    o=vec4(k,1);}`);
+  // 12 rain on a night shot: falling streaks, drops on the lens and small splashes on the wet floor
+  const RAIN = prog(`uniform float t;
+   void main(){vec2 p=P();vec3 k=tA(p);
+    vec2 cell=floor(p/150.);vec2 c=(cell+.2+.6*vec2(h2(cell+1.1),h2(cell+2.3)))*150.;float r=10.+30.*h2(cell+3.7);float d=length(p-c)/r;
+    if(d<1.&&h2(cell+4.9)<.4){vec2 off=(p-c)/r;k=tA(c-off*r*1.3)*(1.-.3*pow(d,3.))+vec3(.6,.7,.9)*smoothstep(.75,1.,d)*.25;}
+    for(int L=0;L<2;L++){float fl=float(L);vec2 q=rot(.18)*p;q.y-=t*(1800.+fl*900.);vec2 cs=vec2(18.+fl*10.,140.+fl*60.);vec2 ce=floor(q/cs);vec2 f=q/cs-ce;float h=h2(ce+fl*7.);
+     k+=vec3(.55,.62,.75)*smoothstep(.07,0.,abs(f.x-.5-(h-.5)*.6))*smoothstep(0.,.3,f.y)*smoothstep(1.,.6,f.y)*step(h2(ce+7.3),.2)*(.25+.15*fl);}
+    if(p.y>700.){vec2 sc=floor(p/vec2(90.,40.));float ph=fract(t*2.+h2(sc));vec2 cc=(sc+.5)*vec2(90.,40.);float rr=length((p-cc)*vec2(1.,2.8));
+     k+=vec3(.6,.7,.85)*exp(-abs(rr-ph*16.)/1.5)*(1.-ph)*.5*step(h2(sc+9.),.25);}
+    o=vec4(k,1);}`);
   const mirrored = (A, T = SCR) => into(T, () => full(MIR, { A }));
-  const paper = (() => { const c = mk2d(512, 512); c.fillStyle = "#e9e4da"; c.fillRect(0, 0, 512, 512); for (let i = 0; i < 400; i++) { c.fillStyle = `rgba(${rnd(i) > 0.5 ? "120,100,70" : "255,255,255"},.05)`; c.fillRect(rnd(i + 0.1) * 512, rnd(i + 0.2) * 512, 3 + rnd(i + 0.3) * 60, 2 + rnd(i + 0.4) * 10); } return K.texture(c.canvas, gl.REPEAT); })();
+  const paper = (() => { const c = mk2d(512, 512); c.fillStyle = "#e9e4da"; c.fillRect(0, 0, 512, 512); for (let i = 0; i < 400; i++) { c.fillStyle = `rgba(${rnd(i) > 0.5 ? "120,100,70" : "255,255,255"},.05)`; c.fillRect(rnd(i + 0.1) * 512, rnd(i + 0.2) * 512, 3 + rnd(i + 0.3) * 60, 2 + rnd(i + 0.4) * 10); } return K.texture(c.canvas, K.gl.REPEAT); })();
   const paperBg = (V, jit, dim = 0.8) => grid(paper, chain(V, move(0, 0, 2)), [-9000, -9000, 18000, 18000], { uvr: [0, 0, 36, 36], jit, dim });
   async function splitPair(b, L, R, kL, kR) { const A = await shot(kL, b), B = await shot(kR, b), sA = srcSec(kL, b), sB = srcSec(kR, b); return { A, B, oA: [track(CX[L], sA)[0] - 480, 0], oB: [track(CX[R], sB)[0] - 1440, 0] }; }
   const drawSplit = (s, jit) => full(SPLIT, { A: s.A, B: s.B, oA: s.oA, oB: s.oB, cut: 960, g: 10, jit });
-  const SOLO = textPoints((c) => { c.font = "900 520px AnimeH"; c.textAlign = "center"; c.fillStyle = "#fff"; c.fillText("SOLO", 960, 730); });
-  // three panels showing crops of the next shot (crop centres in the shot, measured on its first seconds)
-  const PANELS3 = { "4D": [[0.5, 0.55], [0.28, 0.72], [0.62, 0.62]], "11D": [[0.46, 0.55], [0.56, 0.82], [0.72, 0.42]] };
-  const RECTS = [[-940, -520, 600, 1040], [-300, -520, 600, 1040], [340, -520, 600, 1040]];
-  function threePanels(x, A, B, u, jit) {
-    full("plain", { A: u < 0.62 ? A : B, jit });
-    RECTS.forEach(([rx_, ry_, w, h], i) => {
-      const inP = oe(inv(i * 0.12, i * 0.12 + 0.3, u)), outP = io(inv(0.62 + i * 0.05, 0.92 + i * 0.05, u)), dir = i % 2 ? 1 : -1;
-      if (outP >= 1) return;
-      const hh = 0.78, ww = (hh * (w / h) * 1080) / 1920, [cx, cy] = PANELS3[x.id][i], uvr = [cx - ww / 2, cy - hh / 2, ww, hh];
-      const V = move((i - 1) * 2100 * outP, dir * 1300 * (1 - inP), 0);
-      grid(paper, V, [rx_ - 10, ry_ - 10, w + 20, h + 20], { dim: 0.95, jit });
-      grid(B, V, [rx_, ry_, w, h], { uvr, bord: 8, edge: INK, jit });
-    });
+  // 02: 28 pages of the next shot blow in from the right and land as a 7 x 4 tiling of the frame
+  const PAGES = [];
+  for (let cy = 0; cy < 4; cy++) for (let cx = 0; cx < 7; cx++) {
+    const i = cy * 7 + cx, w = 1920 / 7, h = 270, x0 = -960 + cx * w, y0 = -540 + cy * h;
+    PAGES.push({ L: 0.35 + 0.45 * rnd(i * 1.3 + 0.2), c: [x0 + w / 2, y0 + h / 2], rc: [x0, y0, w, h], uvr: [cx / 7, cy / 4, 1 / 7, 1 / 4], o: [2300 + 800 * rnd(i + 0.5), -500 + 1000 * rnd(i + 0.7), -200 + 400 * rnd(i + 0.9)], r: (rnd(i + 0.11) - 0.5) * 5, x: (rnd(i + 0.13) - 0.5) * 4, y: (rnd(i + 0.17) - 0.5) * 3, ph: rnd(i + 0.19) * 6 });
   }
-  function scrollCut(A, B, u, jit, up) {
-    const gut = 70, y = mix(0, 1080 + gut, io(u)) * (up ? -1 : 1), V = move(0, -y, 0);
-    paperBg(V, jit); grid(A, V, FULL, { bord: 9, edge: INK, jit }); grid(B, chain(V, move(0, (up ? -1 : 1) * (1080 + gut), 0)), FULL, { bord: 9, edge: INK, jit });
+  PAGES.sort((a, b) => a.L - b.L);
+  function flurry(A, B, u, t, jit) {
+    full("plain", { A, jit });
+    for (const pg of PAGES) {
+      const f = oe(inv(pg.L - 0.32, pg.L, u)); if (f <= 0) continue;
+      const k = 1 - f, [px, py] = pg.c, ox = pg.o[0] * k + Math.sin(k * 6 + pg.ph) * 90 * k, oy = pg.o[1] * k + Math.cos(k * 5 + pg.ph) * 70 * k;
+      const V = chain(move(px + ox, py + oy, pg.o[2] * k), rz(pg.r * k), rx(pg.x * k), ry(pg.y * k), move(-px, -py, 0));
+      grid(B, V, pg.rc, { uvr: pg.uvr, kind: 1, bp: [0.012, 0.004, t * 6 + pg.ph, 40 * k], back: PAPER, bord: 5 * (1 - inv(0.85, 1, u)), edge: INK, lit: 0.6 * k, jit });
+    }
+  }
+  function diagScroll(A, B, u, jit) {
+    const gut = 70, y = io(u) * (1080 + gut), sw = Math.sin(Math.PI * u), V = chain(scale(1 - 0.14 * sw), rz(-0.21 * sw), move(0, -y, 0));
+    paperBg(V, jit); grid(A, V, FULL, { bord: 9, edge: INK, jit }); grid(B, chain(V, move(0, 1080 + gut, 0)), FULL, { bord: 9, edge: INK, jit });
   }
 
   const D_ = {
-    "2C": (x) => (t, jit) => scrollCut(x.A, x.B, x.u(t), jit, false),
-    "2D": (x) => (t, jit) => full(TEAR, { A: x.A, B: x.B, u: x.u(t), jit }),
-    "4C": (x) => (t, jit) => { const u = x.u(t), s = Math.sin(Math.PI * u); if (u < 0.5) full(RADIAL, { A: x.A, c: [714, 396], z: 1 + 0.15 * io(u / 0.5), amt: 0.22 * s, jit }); else full(RADIAL, { A: x.B, c: [960, 600], z: 1.15 - 0.15 * io((u - 0.5) / 0.5), amt: 0.22 * s, jit }); },
-    "4D": (x) => (t, jit) => threePanels(x, x.A, x.B, x.u(t), jit),
-    "6C": (x) => (t, jit) => full(SLIT, { A: x.A, B: x.B, u: x.u(t), l0: [690, 704], sl: 0.02, jit }),
-    "6D": (x) => (t, jit) => full(DRIP, { A: x.A, B: x.B, u: x.u(t), jit }),
-    "8C": (x) => (t, jit) => {
-      const u = x.u(t), e = io(u), g = 1080 + 60; into(MASK, () => drawSplit(x.SA, jit)); into(SCR, () => drawSplit(x.SB, jit));
-      paperBg(I4, jit);
-      grid(MASK.t, move(0, -g * e, 0), [-960, -540, 960, 1080], { uvr: [0, 0, 0.5, 1], bord: 8, edge: INK, jit }); grid(SCR.t, move(0, g * (1 - e), 0), [-960, -540, 960, 1080], { uvr: [0, 0, 0.5, 1], bord: 8, edge: INK, jit });
-      grid(MASK.t, move(0, g * e, 0), [0, -540, 960, 1080], { uvr: [0.5, 0, 0.5, 1], bord: 8, edge: INK, jit }); grid(SCR.t, move(0, -g * (1 - e), 0), [0, -540, 960, 1080], { uvr: [0.5, 0, 0.5, 1], bord: 8, edge: INK, jit });
+    "01": (x) => (t, jit) => full(RAINFREEZE, { A: x.A, B: x.B, u: x.u(t), t: t * P, jit }),
+    "02": (x) => (t, jit) => flurry(x.A, x.B, x.u(t), t * P, jit),
+    "03": (x) => (t, jit) => full(LEDFLOOD, { A: x.A, B: x.B, u: x.u(t), t: t * P, jit }),
+    "04": (x) => (t, jit) => diagScroll(x.A, x.B, x.u(t), jit),
+    "05": (x) => (t, jit) => { const M = mirrored(x.B); full(DIVE, { A: x.A, B: M, u: x.u(t), t: t * P, jit }); },
+    "06": (x) => (t, jit) => { const M = mirrored(x.B); full(HEAT, { A: x.A, B: M, u: x.u(t), t: t * P, jit }); },
+    "07": (x) => (t, jit) => { const M = mirrored(x.A); full(GLASS, { A: M, B: x.B, u: x.u(t), t: t * P, jit }); },
+    "08": (x) => (t, jit) => { const M = mirrored(x.A); full(STREAK, { A: M, B: x.B, u: x.u(t), t: t * P, jit }); },
+    "09": (x) => (t, jit) => full(SPRAY, { A: x.A, B: x.B, u: x.u(t), t: t * P, jit }),
+    "10": (x) => (t, jit) => {
+      const u = x.u(t), dn = io(inv(0, 0.3, u)), up = io(inv(0.75, 1, u)), s = 1 - 0.28 * dn + 0.28 * up, a = -0.07 * dn * (1 - up);
+      full(OOB, { A: x.A, B: x.B, u, t: t * P, s, a, bo: sat((1 - s) / 0.1), jit });
     },
-    "8D": (x) => (t, jit) => { into(MASK, () => drawSplit(x.SA, jit)); into(SCR, () => drawSplit(x.SB, jit)); full(DOTS, { A: MASK.t, B: SCR.t, u: x.u(t), jit }); },
-    "9C": (x) => (t, jit) => {
-      const u = x.u(t); into(SCR, () => drawSplit(x.SA, jit));
-      full("plain", { A: SCR.t, jit }); full("bg", { mode: 1, t, lo: 1, jit });
-      dust({ A: SCR.t, B: x.B, TP: SOLO.t, np: SOLO.n, T: u, mode: 1, ph: [0.0, 0.4, 0.55, 0.95], jit });
-    },
-    "9D": (x) => (t, jit) => { const u = x.u(t), e = io(u), g = 1920 + 70, V = move(-g * e, 0, 0); into(SCR, () => drawSplit(x.SA, jit)); paperBg(V, jit); grid(SCR.t, chain(V, rz(0.03 * Math.sin(Math.PI * u))), FULL, { bord: 9, edge: INK, jit }); grid(x.B, chain(V, move(g, 0, 0), rz(-0.03 * Math.sin(Math.PI * u))), FULL, { bord: 9, edge: INK, jit }); },
-    "10C": (x) => (t, jit) => { const M = mirrored(x.B); full(RIPPLE, { A: x.A, B: M, u: x.u(t), t: t * P, c: [300, 960], jit }); },
-    "10D": (x) => (t, jit) => { const M = mirrored(x.B); full(ORBIT, { A: x.A, B: M, u: x.u(t), jit }); },
-    "11C": (x) => (t, jit) => { const M = mirrored(x.A); full(SHADOWSPREAD, { A: M, B: x.B, u: x.u(t), t: t * P, c: [760, 380], c2: [900, 560], jit }); },
-    "11D": (x) => (t, jit) => { const M = mirrored(x.A, MASK); threePanels(x, M, x.B, x.u(t), jit); },
-    "12C": (x) => (t, jit) => { const u = x.u(t); full(SMOKEIN, { A: x.A, B: x.B, u, t: t * P, sh: -1500 * (1 - io(inv(0, 0.7, u))), jit }); },
-    "12D": (x) => (t, jit) => scrollCut(x.A, x.B, x.u(t), jit, true),
-    FXA: (x) => (t, jit) => { const l = t - x.s; full(HALFTONE, { A: x.B, amt: ss(inv(1, 2.5, l)), jit }); },
-    FXB: (x) => (t, jit) => drawSplit(x.SB, jit),
-    FXC: (x) => (t, jit) => full("plain", { A: x.B, jit }),
-    EDC: (x) => (t, jit) => { const l = t - x.s; if (l >= 2.6 && l < 3.0) full("bg", { mode: 2, t, lo: 1, jit }); else drawSplit(x.SB, jit); },
+    "11": (x) => (t, jit) => drawSplit(x.S11, jit),
+    "12": (x) => (t, jit) => full(RAIN, { A: x.B, t: t * P, jit }),
+    "13": (x) => (t, jit) => full("plain", { A: x.B, jit }),
+    "14": (x) => (t, jit) => full("plain", { A: x.B, jit }),
+    "15": (x) => (t, jit) => drawSplit(x.SB, jit),
+    "17": (x) => (t, jit) => full("plain", { A: x.B, jit }),
   };
 
   async function plan(b) {
     const x = ITEMS.find((it) => b >= it.s && b < it.s + it.len) || ITEMS[ITEMS.length - 1], l = b - x.s;
     const ctx = { ...x, u: (t) => inv(x.s + x.t0, x.s + x.t1, t) };
-    const frame = async (clip, sec) => K.tex(`/f/${clip}/${String(K.frameOf(clip, sec)).padStart(4, "0")}.jpg`);
-    if (x.id === "EDA") { const c = [...EDA_CUTS].reverse().find(([bb]) => l >= bb), A = await frame("c14", c[1] + (l - c[0]) * P); return { n: 1, draw: (t, jit) => full("plain", { A, jit }) }; }
-    if (x.id === "EDB") { const ramp = l < 4.5 ? l : 4.5 + (l - 4.5) * (1 + 0.7 * ss((l - 4.5) / 2.5)), A = await frame("c13", 0.8 + ramp * P); return { n: 1, draw: (t, jit) => full("plain", { A, jit }) }; }
+    if (x.id === "16") { const A = await K.tex(`/f/c13/${String(K.frameOf("c13", stutter(l))).padStart(4, "0")}.jpg`); return { n: 1, draw: (t, jit) => full("plain", { A, jit }) }; }
     if (Array.isArray(x.A)) ctx.A = await shot(`a${x.id}`, Math.min(b, x.s + x.t1));
     if (Array.isArray(x.B)) ctx.B = await shot(`b${x.id}`, Math.max(b, x.s + x.t0));
-    if (x.A === "s1") ctx.SA = await splitPair(Math.min(b, x.s + x.t1), "c10", "c11", `aL${x.id}`, `aR${x.id}`);
-    if (x.A === "s2") ctx.SA = await splitPair(Math.min(b, x.s + x.t1), "c03", "c04", `aL${x.id}`, `aR${x.id}`);
-    if (x.B === "s2") ctx.SB = await splitPair(Math.max(b, x.s + x.t0), "c03", "c04", `bL${x.id}`, `bR${x.id}`);
-    if (x.B === "fx1") ctx.SB = await splitPair(b, "c10", "c11", `bL${x.id}`, `bR${x.id}`);
-    const u = ctx.u(b), mirB = Array.isArray(x.B) && x.B[0] === "c06", mirA = Array.isArray(x.A) && x.A[0] === "c06", trans = !/^(FX|ED)/.test(x.id);
-    if (trans && u <= 0) { if (ctx.SA) return { n: 1, draw: (t, jit) => drawSplit(ctx.SA, jit) }; return { n: 1, draw: (t, jit) => full(mirA ? MIR : "plain", { A: ctx.A, jit }) }; }
-    if (trans && u >= 1) { if (ctx.SB) return { n: 1, draw: (t, jit) => drawSplit(ctx.SB, jit) }; return { n: 1, draw: (t, jit) => full(mirB ? MIR : "plain", { A: ctx.B, jit }) }; }
+    if (x.B === "w11") ctx.S11 = { A: await shot(`bL${x.id}`, b), B: await shot(`bR${x.id}`, b), oA: W11.oA, oB: W11.oB };
+    if (x.B === "dh") ctx.SB = await splitPair(b, "c10", "c11", `bL${x.id}`, `bR${x.id}`);
+    const u = ctx.u(b), mirB = Array.isArray(x.B) && x.B[0] === "c06", mirA = Array.isArray(x.A) && x.A[0] === "c06", trans = Array.isArray(x.A);
+    if (trans && u <= 0) return { n: 1, draw: (t, jit) => full(mirA ? MIR : "plain", { A: ctx.A, jit }) };
+    if (trans && u >= 1) return { n: 1, draw: (t, jit) => full(mirB ? MIR : "plain", { A: ctx.B, jit }) };
     return { n: trans ? 4 : 1, draw: D_[x.id](ctx) };
   }
 
-  // ---------- overlay: label in the v7 comic style, plus item text
+  // ---------- overlay: item label in the v7 comic style, plus the two text styles and the on-screen notes for 11, 15 and 17
   const afont = (c, px, sp = 0) => { c.font = `900 ${px}px AnimeH`; c.letterSpacing = `${sp}px`; c.textBaseline = "alphabetic"; };
   const tw = (c, text, px, sp = 0) => { afont(c, px, sp); return c.measureText(text).width; };
   function ink(c, text, x, y, px, { fill = "#fff", out = INKC, ow = px * 0.16, sp = 0, align = "left", shear = -0.16 } = {}) { c.save(); c.translate(x, y); c.transform(1, 0, shear, 1, 0, 0); afont(c, px, sp); c.textAlign = align; c.lineJoin = "round"; if (ow) { c.lineWidth = ow; c.strokeStyle = out; c.strokeText(text, 0, 0); } c.fillStyle = fill; c.fillText(text, 0, 0); c.restore(); }
   function slab(c, x, y, w, h, fill, { sk = 14, line = 5, shadow = 9, stroke = INKC } = {}) { const path = () => { c.beginPath(); c.moveTo(x + sk, y); c.lineTo(x + w + sk, y); c.lineTo(x + w - sk, y + h); c.lineTo(x - sk, y + h); c.closePath(); }; if (shadow) { c.save(); c.translate(shadow, shadow); path(); c.fillStyle = INKC; c.fill(); c.restore(); } path(); c.fillStyle = fill; c.fill(); if (line) { c.lineWidth = line; c.strokeStyle = stroke; c.stroke(); } }
-  function focusLines(c, cx, cy, rIn, a, col, n = 150, seed = 3) { if (a <= 0) return; c.save(); c.globalAlpha = a; c.fillStyle = col; for (let i = 0; i < n; i++) { const ang = rnd(seed + i) * 6.283, w = 0.004 + rnd(seed + i + 0.5) * 0.012, r0 = rIn * (0.9 + rnd(seed + i + 0.7) * 0.55); c.beginPath(); c.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0 * 0.62); c.lineTo(cx + Math.cos(ang - w) * 2600, cy + Math.sin(ang - w) * 1700); c.lineTo(cx + Math.cos(ang + w) * 2600, cy + Math.sin(ang + w) * 1700); c.closePath(); c.fill(); } c.restore(); }
-  function sfx(c, word, x, y, px, rot, a, scl = 1) { if (a <= 0) return; c.save(); c.globalAlpha = a; c.translate(x, y); c.rotate(rot); c.scale(scl, scl); c.font = `700 ${px}px ${KR}`; c.textAlign = "center"; c.lineJoin = "round"; c.lineWidth = px * 0.15; c.strokeStyle = INKC; c.strokeText(word, 0, 0); c.lineWidth = px * 0.065; c.strokeStyle = "#fff"; c.strokeText(word, 0, 0); c.fillStyle = YELLOW; c.fillText(word, 0, 0); c.restore(); }
-  function hLines(c, a, l) { c.save(); c.globalAlpha = a; c.fillStyle = "#fff"; for (let i = 0; i < 70; i++) { const y = rnd(i + 0.2) * 1080, w = 300 + rnd(i + 0.4) * 900, x = ((rnd(i) * 3000 - l * (900 + rnd(i + 0.9) * 700)) % 3000 + 3000) % 3000 - 600, h = 1 + rnd(i + 0.6) * 4; c.fillRect(x, y, w, h); } c.restore(); }
+  // chrome: the silver-blue of the paint, navy outline, a sheen that runs across (sheen 0-1, or -1 for none)
+  const tmp = mk2d();
+  function chrome(c, text, x, y, px, { align = "left", sp = 4, sheen = -1, a = 1 } = {}) {
+    if (a <= 0) return;
+    const t = tmp; t.setTransform(1, 0, 0, 1, 0, 0); t.clearRect(0, 0, 1920, 1080);
+    t.save(); t.translate(x, y); afont(t, px, sp); t.textAlign = align; t.lineJoin = "round";
+    t.lineWidth = px * 0.16; t.strokeStyle = NAVY; t.strokeText(text, 0, 0);
+    const g = t.createLinearGradient(0, -px * 0.75, 0, px * 0.05);
+    [[0, "#f4f8ff"], [0.42, "#a9c2ee"], [0.5, "#1d2a52"], [0.6, "#5f82c8"], [1, "#e6efff"]].forEach(([o, col]) => g.addColorStop(o, col));
+    t.fillStyle = g; t.fillText(text, 0, 0); t.lineWidth = Math.max(1.5, px * 0.02); t.strokeStyle = "rgba(255,255,255,.8)"; t.strokeText(text, 0, 0); t.restore();
+    if (sheen >= 0) { t.save(); t.globalCompositeOperation = "source-atop"; const sx = -300 + sheen * 2600, sg = t.createLinearGradient(sx - 160, 0, sx + 160, 320); sg.addColorStop(0, "rgba(255,255,255,0)"); sg.addColorStop(0.5, "rgba(255,255,255,.85)"); sg.addColorStop(1, "rgba(255,255,255,0)"); t.fillStyle = sg; t.fillRect(0, 0, 1920, 1080); t.restore(); }
+    c.save(); c.globalAlpha = a; c.drawImage(t.canvas, 0, 0); c.restore();
+  }
+  // violet manhwa: slanted, the livery's purple-to-blue, white inner line, thick ink outline and a drop block
+  function violet(c, text, x, y, px, { sp = 3, a = 1 } = {}) {
+    if (a <= 0) return;
+    c.save(); c.globalAlpha = a; c.translate(x, y); c.transform(1, 0, -0.18, 1, 0, 0); afont(c, px, sp); c.lineJoin = "round";
+    c.save(); c.translate(px * 0.06, px * 0.06); c.lineWidth = px * 0.3; c.strokeStyle = INKC; c.strokeText(text, 0, 0); c.restore();
+    c.lineWidth = px * 0.22; c.strokeStyle = INKC; c.strokeText(text, 0, 0); c.lineWidth = px * 0.09; c.strokeStyle = "#fff"; c.strokeText(text, 0, 0);
+    const g = c.createLinearGradient(0, -px * 0.75, 0, 0); g.addColorStop(0, "#c08cff"); g.addColorStop(0.5, "#7b3cff"); g.addColorStop(1, "#2f6bff");
+    c.fillStyle = g; c.fillText(text, 0, 0); c.restore();
+  }
+  function arrow(c, x0, y0, x1, y1, p) {
+    if (p <= 0) return;
+    const xe = x0 + (x1 - x0) * p, ye = y0 + (y1 - y0) * p, ang = Math.atan2(ye - y0, xe - x0);
+    const head = () => { c.beginPath(); c.moveTo(xe, ye); c.lineTo(xe - 34 * Math.cos(ang - 0.45), ye - 34 * Math.sin(ang - 0.45)); c.lineTo(xe - 34 * Math.cos(ang + 0.45), ye - 34 * Math.sin(ang + 0.45)); c.closePath(); };
+    c.save(); c.lineCap = "round"; c.lineJoin = "round";
+    c.strokeStyle = NAVY; c.lineWidth = 16; c.beginPath(); c.moveTo(x0, y0); c.lineTo(xe, ye); c.stroke(); head(); c.stroke();
+    c.strokeStyle = "#dfe9ff"; c.lineWidth = 7; c.beginPath(); c.moveTo(x0, y0); c.lineTo(xe, ye); c.stroke(); head(); c.fillStyle = "#dfe9ff"; c.fill(); c.restore();
+  }
   function overlay(c, b) {
-    const x = ITEMS.find((it) => b >= it.s && b < it.s + it.len) || ITEMS[ITEMS.length - 1], l = b - x.s, u = inv(x.t0, x.t1, l);
-    const lab = `${String(ITEMS.indexOf(x) + 1).padStart(2, "0")} · ${x.title}`, w = tw(c, lab, 34, 2) + 60, X = 1880 - w;
+    const x = ITEMS.find((it) => b >= it.s && b < it.s + it.len) || ITEMS[ITEMS.length - 1], l = b - x.s;
+    const lab = `${x.id} · ${x.title}`, w = tw(c, lab, 34, 2) + 60, X = 1880 - w;
     slab(c, X, 34, w, 58, YELLOW, { sk: 12, line: 5, shadow: 8 }); ink(c, lab, X + 30, 76, 34, { fill: INKC, ow: 0, sp: 2 });
     const jw = tw(c, x.join, 26, 2) + 40; slab(c, 1880 - jw, 104, jw, 42, INKC, { sk: 10, line: 0, shadow: 0 }); ink(c, x.join, 1880 - jw + 20, 135, 26, { fill: "#fff", ow: 0, sp: 2 });
-    if (x.id === "4C") focusLines(c, u < 0.5 ? 714 : 960, u < 0.5 ? 396 : 600, 300, 0.75 * Math.sin(Math.PI * u), INKC, 170, 4);
-    if (x.id === "FXB") { const s = srcSec(`bL${x.id}`, b); sfx(c, "번쩍!", 560, 430, 200, -0.12, s > 2.2 ? 1 - inv(3.0, 3.4, s) : 0, 1 + 0.3 * Math.exp(-(s - 2.2) * 12)); sfx(c, "번쩍!", 1500, 400, 160, 0.1, s > 2.25 ? 1 - inv(3.0, 3.4, s) : 0, 1 + 0.3 * Math.exp(-(s - 2.25) * 12)); }
-    if (x.id === "FXC") hLines(c, 0.75, l);
-    if (x.id === "EDB" && l > 7) { const p = oe((l - 7) / 0.6); c.save(); c.translate(140, 770); c.scale(1.3 - 0.3 * p, 1.3 - 0.3 * p); ink(c, "IGRIS", 16, 16, 260, { fill: RED, out: RED, ow: 30, sp: 6 }); ink(c, "IGRIS", 0, 0, 260, { fill: "#fff", ow: 36, sp: 6 }); c.restore(); }
-    if (x.id === "EDC" && l >= 2.6 && l < 3.0) sfx(c, "...!", 960, 640, 300, -0.05, 1);
+    if (x.id === "11") {
+      const a = oe(inv(0.3, 0.9, l)), cap = "WHEEL + INTERIOR COLOUR", cw = tw(c, cap, 56, 4);
+      c.save(); c.globalAlpha = a * 0.6; c.fillStyle = "#060a1c"; c.fillRect(960 - cw / 2 - 30, 196, cw + 60, 84); c.restore();
+      chrome(c, cap, 960, 262, 56, { align: "center", sheen: inv(1, 3, l), a });
+      arrow(c, 780, 290, W11.wheel[0] + 30, W11.wheel[1] - 70, oe(inv(0.7, 1.5, l))); arrow(c, 1150, 290, W11.cabin[0] - 30, W11.cabin[1] - 50, oe(inv(0.9, 1.7, l)));
+    }
+    if (x.id === "13" || x.id === "14") {
+      const a1 = oe(inv(0.3, 1.0, l)), a2 = oe(inv(1.0, 1.7, l)), a3 = oe(inv(1.5, 2.2, l)), dx = (1 - a1) * -60;
+      if (x.id === "13") { chrome(c, "IGRIS", 110 + dx, 330, 210, { sp: 14, sheen: inv(1.5, 4, l), a: a1 }); chrome(c, "HEADLIGHT ANIMATION", 116, 450, 62, { a: a2, sheen: inv(2.5, 5, l) }); chrome(c, "WHEEL + INTERIOR COLOUR", 116, 530, 46, { a: a3 }); }
+      else { violet(c, "IGRIS", 130 + dx, 330, 210, { sp: 12, a: a1 }); violet(c, "HEADLIGHT ANIMATION", 130, 450, 62, { a: a2 }); violet(c, "WHEEL + INTERIOR COLOUR", 130, 530, 46, { a: a3 }); }
+    }
+    if (x.id === "15") {
+      const s = srcSec(`bL${x.id}`, b), fire = s >= 2.2 ? (s - 2.2) / P : -1;
+      if (fire >= 0) chrome(c, "1", 480, 980, 120, { align: "center", a: 1 - inv(1.6, 2.2, fire) });
+      if (fire >= 1) chrome(c, "2", 1440, 980, 120, { align: "center", a: 1 - inv(2.6, 3.2, fire) });
+    }
+    if (x.id === "17") {
+      const off = l >= 3 && l < 4, hit = l >= 4 && l < 4.7;
+      c.save(); for (let i = 0; i < 28; i++) { const h = off ? 4 : 14 + 70 * Math.abs(Math.sin(l * 7.3 + i * 1.7)) * (0.5 + 0.5 * Math.exp(-((l % 1) * 5))); c.fillStyle = NAVY; c.fillRect(108 + i * 17, 1000 - h - 2, 14, h + 4); c.fillStyle = "#dfe9ff"; c.fillRect(110 + i * 17, 1000 - h, 10, h); } c.restore();
+      chrome(c, off ? "SILENCE · ONE BEAT" : hit ? "HIT!" : "MUSIC", 110, 930, 44, { sp: 3 });
+    }
     return true;
   }
   return { plan, overlay };
