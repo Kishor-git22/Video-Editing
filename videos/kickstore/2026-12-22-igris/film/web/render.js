@@ -7,7 +7,7 @@ const http = require("http"), fs = require("fs"), path = require("path"), { spaw
 const { pathToFileURL } = require("url");
 const W = 1920, H = 1080, FPS = 60, P = 0.42858, WORK = "F:/claude-render/igris", BATCH = 120, SIZE = W * H * 4, QP = "16", MIN_PSNR = 38;
 const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".jpg": "image/jpeg", ".woff2": "font/woff2" };
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".ttf": "font/ttf" };
 const [, , cmd, ver, a1, a2] = process.argv;
 if (!/^[2-6]$/.test(ver || "")) throw new Error("version must be 2-6");
 const RAW = `${WORK}/raw-v${ver}`, CH = `${WORK}/v${ver}`;
@@ -21,6 +21,7 @@ function ff(args, input, cwd) {
 function file(p) {
   if (/^\/f\/c\d\d\/\d{4}\.jpg$/.test(p)) return WORK + p;
   if (/^\/inter-\d00\.woff2$/.test(p)) return WORK + p;
+  if (/^\/fonts\/(blackhansans|orbitron|chakrapetch)\.ttf$/.test(p)) return WORK + p;
   if (/^\/(film\.html|core\.js|fx\.js|v[2-6]\.js)$/.test(p)) return __dirname + p;
   return null;
 }
