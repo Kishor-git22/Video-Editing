@@ -1,20 +1,20 @@
-// Sound for IGRIS versions 2-6: Kevin MacLeod "Unholy Knight" (incompetech.com, CC BY 4.0) cut to each version's
+// Sound for IGRIS versions 2-8: Kevin MacLeod "Unholy Knight" (incompetech.com, CC BY 4.0) cut to each version's
 // MUSIC.parts (track beats, beat k at 0.066 + 0.42858 k s), effects from library/sounds placed so each one's loudest
 // moment lands on its film beat. Cues come from the version itself: its transitions (T), drops, music joins and the
 // part swaps of its labels (PARTS). No blade or sword sounds: the car has no sword.
 // Target -14 LUFS integrated, true peak at or below -1 dBTP (measured after the mix).
-// The picture (QP 16 master) is re-encoded on the GPU (Vulkan decode, h264_vulkan) at QP 25 for the share copy.
+// The picture (QP 16 master) is re-encoded on the GPU (Vulkan decode, h264_vulkan) at QP 22 for the share copy (25 softened fine grain past the 15 % limit).
 // usage: node mix.js <v> <picture.mp4> <out.mp4>
 const path = require("path"), fs = require("fs");
 const { execFileSync, spawnSync } = require("child_process");
 const { pathToFileURL } = require("url");
 
 const [, , ver, video, out] = process.argv;
-if (!/^[2-6]$/.test(ver || "") || !video || !out) throw new Error("usage: node mix.js <v 2-6> <picture.mp4> <out.mp4>");
+if (!/^[2-68]$/.test(ver || "") || !video || !out) throw new Error("usage: node mix.js <v 2-6 or 8> <picture.mp4> <out.mp4>");
 const ROOT = path.resolve(__dirname, "../../../../..").replace(/\\/g, "/");
 const MUSIC = `${ROOT}/videos/kickstore/2026-12-22-igris/raw/music/unholy-knight.mp3`;
 const SFX = `${ROOT}/library/sounds`;
-const P = 0.42858, beat = (k) => k * P, TARGET_LUFS = -14, SHARE_QP = "25";
+const P = 0.42858, beat = (k) => k * P, TARGET_LUFS = -14, SHARE_QP = "22";
 const track = (k) => 0.066 + k * P;
 
 // [start, end, file] for each transition, read from the version's source (T list); PARTS likewise
@@ -27,8 +27,9 @@ function fromSource(src, name) {
 // version extras: [file, film beat, volume]
 const EXTRA = {
   4: [["whoosh-airy.wav", 2, 0.35], ["whoosh-cinematic.mp3", 7.6, 0.6], ["metal-impact.mp3", 47.9, 0.4], ["sparkle.mp3", 48.1, 0.3], ["lighton-neon.wav", 81.6, 0.3], ["sub-impact-deep.wav", 131.6, 0.6], ["rin-gong.mp3", 132.4, 0.35]],
+  8: [["whoosh-airy.wav", 2.4, 0.35], ["whoosh-cinematic.mp3", 5.2, 0.45], ["whoosh-airy.wav", 75.1, 0.35], ["sparkle.mp3", 80.4, 0.4], ["lighton-neon.wav", 82.9, 0.3], ["lighton-fluorescent.wav", 92, 0.3], ["metal-impact.mp3", 123.8, 0.35], ["sub-impact-deep.wav", 128, 0.6], ["whoosh-deep.wav", 132, 0.4], ["rin-gong.mp3", 134.2, 0.3]],
 };
-const SWAP_SOUND = { 4: ["zap-short.wav", 0.26] };
+const SWAP_SOUND = { 4: ["zap-short.wav", 0.26], 8: ["zap-short.wav", 0.24] };
 const WHOOSH = ["whoosh-fast.wav", "whoosh-airy.wav", "whoosh-deep.wav", "wipe-whoosh.mp3", "flashback-whoosh.mp3"];
 
 const duration = (f) => Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], { encoding: "utf8" }));

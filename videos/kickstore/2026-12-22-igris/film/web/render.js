@@ -9,7 +9,7 @@ const W = 1920, H = 1080, FPS = 60, P = 0.42858, WORK = "F:/claude-render/igris"
 const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".ttf": "font/ttf" };
 const [, , cmd, ver, a1, a2] = process.argv;
-if (!/^[2-6]$/.test(ver || "")) throw new Error("version must be 2-6");
+if (!/^[2-68]$/.test(ver || "")) throw new Error("version must be 2-6 or 8");
 const RAW = `${WORK}/raw-v${ver}`, CH = `${WORK}/v${ver}`;
 const rawFile = (n) => `${RAW}/${String(n).padStart(5, "0")}.rgba`, have = (n) => fs.existsSync(rawFile(n)) && fs.statSync(rawFile(n)).size === SIZE;
 const RGBA = ["-f", "rawvideo", "-pix_fmt", "rgba", "-s", `${W}x${H}`, "-r", String(FPS), "-i", "-"];
@@ -22,7 +22,7 @@ function file(p) {
   if (/^\/f\/c\d\d\/\d{4}\.jpg$/.test(p)) return WORK + p;
   if (/^\/inter-\d00\.woff2$/.test(p)) return WORK + p;
   if (/^\/fonts\/(blackhansans|orbitron|chakrapetch)\.ttf$/.test(p)) return WORK + p;
-  if (/^\/(film\.html|core\.js|fx\.js|v[2-6]\.js)$/.test(p)) return __dirname + p;
+  if (/^\/(film\.html|core\.js|fx\.js|v[2-68]\.js)$/.test(p)) return __dirname + p;
   return null;
 }
 function run(pick, save) {

@@ -1,4 +1,4 @@
-// IGRIS / KICK STORE films, versions 2-6. One frame in, one frame out: every value is a function of the film beat.
+// IGRIS / KICK STORE films, versions 2-8. One frame in, one frame out: every value is a function of the film beat.
 // The engine of the ONE PIECE film (WebGL2, 3D scenes, 16 moments per transition frame at 60 fps averaged in linear light).
 // film.html?v=N loads vN.js, which holds that version's edit, scenes and titles.
 import { HEAD, F, GRID_V, GRID_F, TILE_V, TILE_F, VOX_V, VOX_F, DUST_V, DUST_F, OUT, CELL, D } from "./fx.js";
@@ -124,7 +124,7 @@ function textPoints(draw) {
 }
 
 // ---------- shots: [clip, [[beat, source second], ...]] joined by a monotone curve; clips are 60 fps
-const FRAMES_IN = { c01: 263, c02: 281, c03: 207, c04: 196, c05: 270, c06: 268, c07: 112, c08: 312, c09: 269, c10: 228, c11: 225, c12: 214, c13: 531, c14: 361, c15: 306, c16: 302, c17: 151, c18: 244 };
+const FRAMES_IN = { c01: 263, c02: 281, c03: 207, c04: 196, c05: 270, c06: 268, c07: 112, c08: 312, c09: 269, c10: 228, c11: 225, c12: 214, c13: 531, c14: 361, c15: 372, c16: 302, c17: 151, c18: 244 };
 export function hermite(k, x) {
   const n = k.length;
   if (x <= k[0][0]) return k[0][1] + (x - k[0][0]) * (k[1][1] - k[0][1]) / (k[1][0] - k[0][0]);
