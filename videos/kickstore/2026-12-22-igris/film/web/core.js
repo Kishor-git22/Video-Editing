@@ -1,11 +1,11 @@
 // IGRIS / KICK STORE films, versions 2-9. One frame in, one frame out: every value is a function of the film beat.
 // The engine of the ONE PIECE film (WebGL2, 3D scenes, 16 moments per transition frame at 60 fps averaged in linear light).
 // film.html?v=N loads vN.js, which holds that version's edit, scenes and titles.
-import { HEAD, F, GRID_V, GRID_F, TILE_V, TILE_F, VOX_V, VOX_F, DUST_V, DUST_F, OUT, CELL, D } from "./fx.js";
-const W = 1920, H = 1080, FPS = 60, P = 0.42858, SUB = 16, SHUTTER = 0.5;
+import { HEAD, F, GRID_V, GRID_F, TILE_V, TILE_F, VOX_V, VOX_F, DUST_V, DUST_F, OUT, CELL, D, SC } from "./fx.js";
+const W = 1920, H = 1080, OW = W * SC, OH = H * SC, FPS = 60, P = 0.42858, SUB = 16, SHUTTER = 0.5;
 let END = 170; // film length in beats; a version may set its own (export const END)
 const VER = Number(new URLSearchParams(location.search).get("v"));
-const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+const cv = document.createElement("canvas"); cv.width = OW; cv.height = OH;
 const gl = cv.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: true });
 if (!gl || !gl.getExtension("EXT_color_buffer_float")) throw new Error("WebGL2 with float targets is required");
 gl.getExtension("EXT_float_blend");
@@ -97,7 +97,7 @@ const cache = new Map();
 async function tex(url) {
   if (cache.has(url)) { const t = cache.get(url); cache.delete(url); cache.set(url, t); return t; }
   const b = await bmp(url), t = texture(b); b.close(); cache.set(url, t);
-  while (cache.size > 40) { const [k, v] = cache.entries().next().value; gl.deleteTexture(v); cache.delete(k); }
+  while (cache.size > 40 / SC ** 2) { const [k, v] = cache.entries().next().value; gl.deleteTexture(v); cache.delete(k); }
   return t;
 }
 const kept = new Map();
@@ -143,11 +143,11 @@ const srcSec = (name, b) => hermite(SHOTS[name][1], b);
 const shot = (name, b) => tex(`/f/${SHOTS[name][0]}/${pad(frameOf(SHOTS[name][0], srcSec(name, b)))}.jpg`);
 
 // ---------- overlay: KICK STORE mark top left (Inter Bold 30 px, x 50, baseline 62, 8.4 px tracking) until the end card
-const ov = mk2d(), ovTex = gl.createTexture();
+const ov = mk2d(OW, OH), ovTex = gl.createTexture();
 function mark(c, b, [from, to]) {
   const a = inv(from, from + 0.5, b) * (1 - inv(to - 0.5, to, b));
   if (a <= 0) return false;
-  font(c, 30, 700, 8.4); c.fillStyle = "#fff"; c.shadowColor = "rgba(0,0,0,.9)"; c.shadowBlur = 12; c.shadowOffsetY = 1.5; c.globalAlpha = a; c.fillText("KICK STORE", 50, 62);
+  font(c, 30, 700, 8.4); c.fillStyle = "#fff"; c.shadowColor = "rgba(0,0,0,.9)"; c.shadowBlur = 12 * SC; c.shadowOffsetY = 1.5 * SC; c.globalAlpha = a; c.fillText("KICK STORE", 50, 62);
   return true;
 }
 // End card on YouTube's element grid: two WATCH NEXT frames on the right, the KICK STORE wordmark on the left. Generic, no handle.
@@ -168,14 +168,14 @@ function endCard(c, b, b0, accent = "#f5c518") {
 
 // ---------- frame: SUB moments inside an open shutter averaged in linear light, then encoded to sRGB
 const target = (fmt, dep) => {
-  const t = gl.createTexture(), f = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, fmt, W, H);
+  const t = gl.createTexture(), f = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, fmt, OW, OH);
   for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, fmt === gl.RGBA32F ? gl.NEAREST : gl.LINEAR); // 32-bit float is not filterable
   gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
-  if (dep) { const d = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, d); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, W, H); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, d); }
+  if (dep) { const d = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, d); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, OW, OH); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, d); }
   return { t, f };
 };
 const ACC = target(gl.RGBA32F), ONE = target(gl.RGBA16F, true), MASK = target(gl.RGBA16F, true), SCR = target(gl.RGBA16F, true), FIN = target(gl.RGBA8);
-gl.viewport(0, 0, W, H);
+gl.viewport(0, 0, OW, OH);
 // draw fn into a side target (cleared to clear), then return to the frame being built
 function into(T, fn, clear = [0, 0, 0, 0]) {
   gl.bindFramebuffer(gl.FRAMEBUFFER, T.f); gl.clearColor(...clear); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); fn();
@@ -188,22 +188,22 @@ async function frame(n) {
   gl.bindFramebuffer(gl.FRAMEBUFFER, ACC.f); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
   for (let i = 0; i < S; i++) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, ONE.f); gl.clearColor(0.004, 0.004, 0.005, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    draw(b + (S > 1 ? ((i + 0.5) / S - 0.5) * open * db : 0), S > 1 ? [halton(i + 1, 2), halton(i + 1, 3)] : [0, 0]);
+    draw(b + (S > 1 ? ((i + 0.5) / S - 0.5) * open * db : 0), S > 1 ? [halton(i + 1, 2) / SC, halton(i + 1, 3) / SC] : [0, 0]);
     gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
     gl.bindFramebuffer(gl.FRAMEBUFFER, ACC.f); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); full("plain", { A: ONE.t }); gl.disable(gl.BLEND);
   }
   let on = false;
-  ov.reset();
+  ov.reset(); ov.scale(SC, SC);
   for (const f of [(c) => VERSION.overlay(c, b), (c) => mark(c, b, VERSION.MARK)]) { ov.save(); on = f(ov) || on; ov.restore(); }
   if (on) upload(ovTex, ov, false);
   gl.bindFramebuffer(gl.FRAMEBUFFER, FIN.f); full(FINAL, { A: ACC.t, T: ovTex, N: S, ov: on ? 1 : 0 });
-  const px = new Uint8Array(W * H * 4); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  const px = new Uint8Array(OW * OH * 4); gl.readPixels(0, 0, OW, OH, gl.RGBA, gl.UNSIGNED_BYTE, px);
   const e = gl.getError();
   if (e) throw new Error("GL error " + e + " at frame " + n);
   return px;
 }
 
-const K = { W, H, P, D, SUB, sat, mix, inv, io, oe, ss, rnd, mul, move, scale, rx, ry, rz, chain, I4, full, grid, tiles, vox, dust, depth, blend, into, MASK, SCR, ONE,
+const K = { W, H, SC, P, D, SUB, sat, mix, inv, io, oe, ss, rnd, mul, move, scale, rx, ry, rz, chain, I4, full, grid, tiles, vox, dust, depth, blend, into, MASK, SCR, ONE,
   tex, still, shot, srcSec, frameOf, mk2d, upload, canvasTex, font, textPoints, endCard, texture, bmp, gl };
 K.prog = (fs) => prog(HEAD + fs);
 K.plain = (name) => async (b) => { const A = await shot(name, b); return { draw: () => full("plain", { A }), n: 1 }; };

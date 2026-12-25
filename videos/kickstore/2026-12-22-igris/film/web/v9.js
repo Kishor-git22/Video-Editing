@@ -63,7 +63,7 @@ const PLATE = [[5, 1010.5, 706, 1048.5, 655, 10], [15, 1018, 719, 1058.5, 665, 1
 const G04 = 220; // paper gutter of the lettering scroll, in page pixels
 
 export async function build(K) {
-  const { sat, mix, inv, io, oe, ss, rnd, chain, move, rz, scale, grid, full, dust, depth, into, MASK, SCR, shot, still, srcSec, mk2d, canvasTex, gl, I4 } = K;
+  const { SC, sat, mix, inv, io, oe, ss, rnd, chain, move, rz, scale, grid, full, dust, depth, into, MASK, SCR, shot, still, srcSec, mk2d, canvasTex, gl, I4 } = K;
   for (const [fam, file, w] of [["Metal", "url(/fonts/metalmania.ttf)", "400"], ["Barlow", "url(/fonts/barlowcondensed.ttf)", "600"], ["BlackHan", "url(/fonts/blackhansans.ttf)", "400"]]) { const f = new FontFace(fam, file, { weight: w }); await f.load(); document.fonts.add(f); }
   const INK = [0.006, 0.005, 0.007], FULL = [-960, -540, 1920, 1080];
   const prog = (s) => K.prog(s);
@@ -71,7 +71,7 @@ export async function build(K) {
   const PLATEMIR = prog(`uniform vec2 pl,pr; uniform float hh;
    void main(){vec2 p=P();vec2 s=vec2(R.x-p.x,p.y);vec3 k=tA(s);vec2 d=pr-pl;float t=(s.x-pl.x)/d.x,v=s.y-mix(pl.y,pr.y,t);
     float w=smoothstep(-.035,.0,t)*smoothstep(1.035,1.,t)*smoothstep(hh+3.,hh,abs(v));
-    if(w>0.){vec3 a=vec3(0.);float n=0.;for(int i=0;i<9;i++)for(int j=0;j<5;j++){float g=clamp(t+(float(i)/8.-.5)*.9,.04,.96),h=(float(j)/4.-.5)*1.5*hh;a+=textureLod(A,vec2(mix(pl.x,pr.x,g),mix(pl.y,pr.y,g)+h)/R,2.).rgb;n+=1.;}k=mix(k,a/n,w);}
+    if(w>0.){vec3 a=vec3(0.);float n=0.;for(int i=0;i<9;i++)for(int j=0;j<5;j++){float g=clamp(t+(float(i)/8.-.5)*.9,.04,.96),h=(float(j)/4.-.5)*1.5*hh;a+=textureLod(A,vec2(mix(pl.x,pr.x,g),mix(pl.y,pr.y,g)+h)/R,${1 + SC}.).rgb;n+=1.;}k=mix(k,a/n,w);}
     o=vec4(k,1);}`);
   const SPLIT = prog(`uniform vec2 oA,oB; uniform float cut,g;
    void main(){vec2 p=P();float d=p.x-cut;vec3 k=d<0.?tA(p+oA):tB(p+oB);float e=abs(d);
@@ -109,7 +109,7 @@ export async function build(K) {
   const paper = (() => { const c = mk2d(512, 512); c.fillStyle = "#e9e4da"; c.fillRect(0, 0, 512, 512); for (let i = 0; i < 400; i++) { c.fillStyle = `rgba(${rnd(i) > 0.5 ? "120,100,70" : "255,255,255"},.05)`; c.fillRect(rnd(i + 0.1) * 512, rnd(i + 0.2) * 512, 3 + rnd(i + 0.3) * 60, 2 + rnd(i + 0.4) * 10); } return K.texture(c.canvas, gl.REPEAT); })();
   const paperBg = (V, jit, dim = 0.8) => grid(paper, chain(V, move(0, 0, 2)), [-9000, -9000, 18000, 18000], { uvr: [0, 0, 36, 36], jit, dim });
   const sfxPanel = (h, word) => {
-    const c = mk2d(1920, h); c.fillStyle = "#e9e4da"; c.fillRect(0, 0, 1920, h); c.strokeStyle = "rgba(10,10,12,.85)";
+    const c = mk2d(1920 * SC, h * SC); c.scale(SC, SC); c.fillStyle = "#e9e4da"; c.fillRect(0, 0, 1920, h); c.strokeStyle = "rgba(10,10,12,.85)";
     for (let i = 0; i < 160; i++) { const a = rnd(i) * 6.283, r0 = 260 + rnd(i + 0.3) * 260; c.lineWidth = 1 + rnd(i + 0.6) * 5; c.beginPath(); c.moveTo(960 + Math.cos(a) * r0, h / 2 + Math.sin(a) * r0 * 0.6); c.lineTo(960 + Math.cos(a) * 1500, h / 2 + Math.sin(a) * 1000); c.stroke(); }
     c.save(); c.translate(960, h / 2 + h * 0.18); c.rotate(-0.08); c.font = `700 ${Math.round(h * 0.55)}px ${KR}`; c.textAlign = "center"; c.lineJoin = "round";
     c.lineWidth = h * 0.09; c.strokeStyle = "#fff"; c.strokeText(word, 0, 0); c.lineWidth = h * 0.035; c.strokeStyle = INKC; c.strokeText(word, 0, 0); c.fillStyle = INKC; c.fillText(word, 0, 0); c.restore(); return canvasTex(c);
@@ -234,9 +234,9 @@ export async function build(K) {
     if (p <= 0) return;
     const m = 160, key = [w, h, seed].map(Math.round).join();
     if (!slashCache[key]) {
-      const s = mk2d(Math.ceil(w + m * 2), Math.ceil(h + m * 2)); let n = seed * 100;
+      const s = mk2d(Math.ceil(w + m * 2) * SC, Math.ceil(h + m * 2) * SC); let n = seed * 100;
       const r = () => rnd(n++);
-      s.translate(m + w / 2, m + h / 2); s.rotate(ang);
+      s.scale(SC, SC); s.translate(m + w / 2, m + h / 2); s.rotate(ang);
       for (const [col, count, k] of [[INKC, 5, 1.08], [CRIMSON, 5, 1], [MAROON, 3, 0.7]]) for (let i = 0; i < count; i++) {
         const L = w * (0.55 + r() * 0.5) * k, T = h * (0.2 + r() * 0.3) * k, sx = (r() - 0.5) * w * 0.3, sy = (r() - 0.5) * h * 0.85;
         s.fillStyle = col; s.beginPath();
@@ -246,7 +246,7 @@ export async function build(K) {
       slashCache[key] = s.canvas;
     }
     const e = x - m + (w + m * 2 + 90) * oe(p);
-    c.save(); c.beginPath(); c.moveTo(x - m, y - m); c.lineTo(e, y - m); c.lineTo(e - 90, y + h + m); c.lineTo(x - m, y + h + m); c.clip(); c.drawImage(slashCache[key], x - m, y - m); c.restore();
+    c.save(); c.beginPath(); c.moveTo(x - m, y - m); c.lineTo(e, y - m); c.lineTo(e - 90, y + h + m); c.lineTo(x - m, y + h + m); c.clip(); c.drawImage(slashCache[key], x - m, y - m, slashCache[key].width / SC, slashCache[key].height / SC); c.restore();
   }
   const letters = (c, str, px) => { c.font = `400 ${px}px Metal`; c.letterSpacing = "0px"; return [...str].map((q) => c.measureText(q).width + px * 0.03); };
   const spikyWidth = (c, str, px) => letters(c, str, px).reduce((s, w) => s + w, 0);

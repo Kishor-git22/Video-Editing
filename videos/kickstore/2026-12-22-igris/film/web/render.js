@@ -1,16 +1,18 @@
 // Renders an IGRIS version on the GPU: serves the page and the graded frames to headless Chrome (WebGL2) and saves raw frames,
 // then encodes them with h264_vulkan in chunks, each checked frame by frame against the raw frames (PSNR).
+// Set SCALE=2 for 4K; stills and film follow it.
 // usage: node render.js stills <v> <beat,beat,...> <outDir>   full-size JPGs
 //        node render.js film <v> <out.mp4> [frame,frame]      whole film (with frames: redo only the batches holding them)
+//        node render.js upscale                               4K copies of the graded frames (libplacebo on the GPU), for the 4K master
 //        node render.js check <v>                             edit checks: no clip range twice, no shot below 1x, inside each clip
 const http = require("http"), fs = require("fs"), path = require("path"), { spawn, spawnSync, execFileSync } = require("child_process");
 const { pathToFileURL } = require("url");
-const W = 1920, H = 1080, FPS = 60, P = 0.42858, WORK = "F:/claude-render/igris", BATCH = 120, SIZE = W * H * 4, QP = "16", MIN_PSNR = 38;
+const SCALE = process.env.SCALE === "2" ? 2 : 1, W = 1920 * SCALE, H = 1080 * SCALE, FPS = 60, P = 0.42858, WORK = "F:/claude-render/igris", BATCH = 120, CHUNK = BATCH / SCALE ** 2, SRC = SCALE === 2 ? "f4k" : "f", SIZE = W * H * 4, QP = SCALE === 2 ? "18" : "16", MIN_PSNR = 38;
 const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".jpg": "image/jpeg", ".png": "image/png", ".woff2": "font/woff2", ".ttf": "font/ttf" };
 const [, , cmd, ver, a1, a2] = process.argv;
-if (!/^[2-689]$/.test(ver || "")) throw new Error("version must be 2-6, 8 or 9");
-const RAW = `${WORK}/raw-v${ver}`, CH = `${WORK}/v${ver}`;
+if (cmd !== "upscale" && !/^[2-689]$/.test(ver || "")) throw new Error("version must be 2-6, 8 or 9");
+const RAW = `${WORK}/raw-v${ver}${SCALE === 2 ? "-4k" : ""}`, CH = `${WORK}/v${ver}${SCALE === 2 ? "-4k" : ""}`;
 const rawFile = (n) => `${RAW}/${String(n).padStart(5, "0")}.rgba`, have = (n) => fs.existsSync(rawFile(n)) && fs.statSync(rawFile(n)).size === SIZE;
 const RGBA = ["-f", "rawvideo", "-pix_fmt", "rgba", "-s", `${W}x${H}`, "-r", String(FPS), "-i", "-"];
 function ff(args, input, cwd) {
@@ -19,7 +21,7 @@ function ff(args, input, cwd) {
 }
 // Only these paths are served, and only to this machine.
 function file(p) {
-  if (/^\/f\/c\d\d\/\d{4}\.jpg$/.test(p)) return WORK + p;
+  if (/^\/f\/c\d\d\/\d{4}\.jpg$/.test(p)) return `${WORK}/${SRC}${p.slice(2)}`;
   if (/^\/inter-\d00\.woff2$/.test(p)) return WORK + p;
   if (/^\/fonts\/(blackhansans|orbitron|chakrapetch|metalmania|barlowcondensed)\.ttf$/.test(p)) return WORK + p;
   if (p === "/igris-wordmark.png") return WORK + p;
@@ -49,7 +51,7 @@ function run(pick, save) {
       if (!m || !fs.existsSync(m)) { s.statusCode = 404; return s.end(); }
       s.setHeader("content-type", TYPES[path.extname(m)]); s.setHeader("cache-control", "no-store"); fs.createReadStream(m).pipe(s);
     }).listen(0, "127.0.0.1", () => {
-      chrome = spawn(CHROME, ["--headless=new", "--use-angle=d3d11", "--enable-gpu", "--disable-background-timer-throttling", "--no-first-run", `--user-data-dir=${WORK}/prof-${cmd}-${ver}`, `http://127.0.0.1:${srv.address().port}/film.html?v=${ver}`], { stdio: "ignore" });
+      chrome = spawn(CHROME, ["--headless=new", "--use-angle=d3d11", "--enable-gpu", "--disable-background-timer-throttling", "--no-first-run", `--user-data-dir=${WORK}/prof-${cmd}-${ver}-${SCALE}`, `http://127.0.0.1:${srv.address().port}/film.html?v=${ver}&s=${SCALE}`], { stdio: "ignore" });
     });
   });
 }
@@ -58,7 +60,7 @@ async function stills() {
   const m = new Map(a1.split(",").map((b) => [Math.round(Number(b) * P * FPS), Number(b)]));
   await run(() => [...m.keys()], (n, d) => ff([...RGBA, "-frames:v", "1", "-pix_fmt", "yuvj444p", "-q:v", "2", `${a2}/b${m.get(n).toFixed(2).padStart(6, "0")}.jpg`], d));
 }
-const chunkFile = (i) => `c${String(i).padStart(2, "0")}.mp4`;
+const chunkFile = (i) => `c${String(i).padStart(SCALE === 2 ? 3 : 2, "0")}.mp4`;
 function chunk(i, start, k) {
   const buf = Buffer.concat(Array.from({ length: k }, (_, j) => fs.readFileSync(rawFile(start + j)))), out = `${CH}/${chunkFile(i)}`, log = `c${i}.log`;
   for (let t = 1; t <= 10; t++) {
@@ -81,15 +83,25 @@ async function film() {
   const list = [], redo = a2 && a2.split(",").map((n) => Math.floor(Number(n) / BATCH));
   let total = redo ? Number(fs.readFileSync(`${CH}/total.txt`, "utf8")) : 1;
   for (let s = 0; s < total; s += BATCH) {
-    if (redo && !redo.includes(s / BATCH)) { list.push(`file '${chunkFile(s / BATCH)}'`); continue; }
+    if (redo && !redo.includes(s / BATCH)) { for (let k = s; k < Math.min(total, s + BATCH); k += CHUNK) list.push(`file '${chunkFile(k / CHUNK)}'`); continue; }
     await run((t) => { total = t; return Array.from({ length: Math.min(BATCH, t - s) }, (_, i) => s + i).filter((n) => !have(n)); }, (n, d) => { if (d.length !== SIZE) throw new Error("short frame " + n); fs.writeFileSync(rawFile(n), d); });
     const end = Math.min(total, s + BATCH);
-    list.push(`file '${chunk(s / BATCH, s, end - s)}'`);
+    for (let k = s; k < end; k += CHUNK) list.push(`file '${chunk(k / CHUNK, k, Math.min(CHUNK, end - k))}'`);
     for (let n = s; n < end; n++) fs.rmSync(rawFile(n));
     console.log(`BATCH-DONE ${end} / ${total}`);
   }
   fs.writeFileSync(`${CH}/total.txt`, String(total));
   join(list, a1);
+}
+// four clips at a time; a clip whose 4K frames are all there is skipped
+async function upscale() {
+  const count = (d) => (fs.existsSync(d) ? fs.readdirSync(d).length : 0), todo = fs.readdirSync(`${WORK}/f`).filter((d) => count(`${WORK}/f4k/${d}`) !== count(`${WORK}/f/${d}`));
+  const one = (d) => new Promise((ok, no) => {
+    fs.mkdirSync(`${WORK}/f4k/${d}`, { recursive: true });
+    spawn("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-init_hw_device", "vulkan=vk:0", "-filter_hw_device", "vk", "-start_number", "0", "-i", `${WORK}/f/${d}/%04d.jpg`, "-vf", "libplacebo=w=3840:h=2160:upscaler=ewa_lanczossharp:antiringing=0.7:format=yuvj444p", "-q:v", "2", "-start_number", "0", `${WORK}/f4k/${d}/%04d.jpg`], { stdio: "inherit" })
+      .on("close", (code) => (code || count(`${WORK}/f4k/${d}`) !== count(`${WORK}/f/${d}`) ? no(new Error("upscale failed: " + d)) : (console.log(d, count(`${WORK}/f4k/${d}`)), ok())));
+  });
+  await Promise.all([0, 1, 2, 3].map(async () => { while (todo.length) await one(todo.shift()); }));
 }
 async function check() {
   const v = await import(pathToFileURL(`${__dirname}/v${ver}.js`).href), core = fs.readFileSync(`${__dirname}/core.js`, "utf8");
@@ -113,5 +125,6 @@ async function check() {
   if (cmd === "film") return film();
   if (cmd === "stills") return stills();
   if (cmd === "check") return check();
-  throw new Error("usage: node render.js stills|film|check <v> ...");
+  if (cmd === "upscale") return upscale();
+  throw new Error("usage: node render.js stills|film|check <v> ... or upscale");
 })().catch((e) => { console.error(e.message); process.exit(1); });

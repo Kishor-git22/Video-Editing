@@ -1,6 +1,6 @@
 // Sound for IGRIS versions 2-9: Kevin MacLeod "Unholy Knight" (incompetech.com, CC BY 4.0) cut to each version's
 // MUSIC.parts (track beats, beat k at 0.066 + 0.42858 k s), effects from library/sounds placed so each one's loudest
-// moment lands on its film beat. Cues come from the version itself: its transitions (T), drops, music joins and the
+// moment lands on its film beat. SCALE=2 makes the 4K master. Cues come from the version itself: its transitions (T), drops, music joins and the
 // part swaps of its labels (PARTS). No blade or sword sounds: the car has no sword.
 // Target -14 LUFS integrated, true peak at or below -1 dBTP (measured after the mix).
 // The picture (QP 16 master) is re-encoded on the GPU (Vulkan decode, h264_vulkan) at QP 22 for the share copy (25 softened fine grain past the 15 % limit).
@@ -15,6 +15,7 @@ const ROOT = path.resolve(__dirname, "../../../../..").replace(/\\/g, "/");
 const MUSIC = `${ROOT}/videos/kickstore/2026-12-22-igris/raw/music/unholy-knight.mp3`;
 const SFX = `${ROOT}/library/sounds`;
 const P = 0.42858, beat = (k) => k * P, TARGET_LUFS = -14, SHARE_QP = "22";
+const MASTER = process.env.SCALE === "2"; // the 4K master keeps the checked picture as it is; the 1080p share copy is encoded again
 const track = (k) => 0.066 + k * P;
 
 // [start, end, file] for each transition, read from the version's source (T list); PARTS likewise
@@ -98,9 +99,9 @@ function peakTime(file) {
   if (fin.tp > -1) throw new Error(`true peak ${fin.tp} dBTP is above -1`);
   if (Math.abs(fin.i - TARGET_LUFS) > 0.7) throw new Error(`integrated ${fin.i} LUFS is not near ${TARGET_LUFS}`);
   const shifted = `${graph}${master}[a]`.replace(/\[(\d+):a\]/g, (_, n) => `[${Number(n) + 1}:a]`);
-  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-init_hw_device", "vulkan=vk:0", "-hwaccel", "vulkan", "-hwaccel_device", "vk", "-hwaccel_output_format", "vulkan",
+  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", ...(MASTER ? [] : ["-init_hw_device", "vulkan=vk:0", "-hwaccel", "vulkan", "-hwaccel_device", "vk", "-hwaccel_output_format", "vulkan"]),
     "-i", video, ...inputs, "-filter_complex", shifted, "-map", "0:v:0", "-map", "[a]",
-    "-c:v", "h264_vulkan", "-rc_mode", "cqp", "-qp", SHARE_QP, "-g", "60", "-tune", "hq", "-usage", "record", "-content", "rendered", "-profile", "high",
+    ...(MASTER ? ["-c:v", "copy"] : ["-c:v", "h264_vulkan", "-rc_mode", "cqp", "-qp", SHARE_QP, "-g", "60", "-tune", "hq", "-usage", "record", "-content", "rendered", "-profile", "high"]),
     "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
     "-c:a", "aac", "-b:a", "384k", "-ar", "48000", "-t", LEN.toFixed(4), "-movflags", "+faststart", out], { stdio: "inherit" });
   console.log(`-> ${out}`);

@@ -1,6 +1,8 @@
 // GLSL for the IGRIS films, built on the ONE PIECE engine. Pixels on a 1920 x 1080 frame, y down, linear light.
 // World units are pixels; the camera sits at z = -D looking at the frame plane z = 0 (z grows away from the camera).
 export const D = 1700, NEAR = 60;
+// SC = output pixels per layout pixel: 1 for 1080p, 2 for 4K (film.html?s=2); LOD keeps the blur radius of mip reads the same
+export const SC = Number(new URLSearchParams(location.search).get("s")) === 2 ? 2 : 1, LOD = Math.log2(SC).toFixed(1);
 export const HEAD = `#version 300 es
 precision highp float;
 out vec4 o; uniform sampler2D A, B, C; uniform vec2 jit;
@@ -13,7 +15,7 @@ float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
 float lum(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
-vec2 P(){return gl_FragCoord.xy+jit;}
+vec2 P(){return gl_FragCoord.xy/${SC}.+jit;}
 `;
 
 export const F = {
@@ -90,11 +92,11 @@ export const F = {
 
   // letters seen through: M = mask target (r fill, g outline), A behind, B inside
   maskmix: `uniform sampler2D M; uniform float ink;
-  void main(){vec2 p=P();vec4 m=texture(M,gl_FragCoord.xy/R);vec3 k=mix(tA(p),tB(p),m.r);
+  void main(){vec2 p=P();vec4 m=texture(M,gl_FragCoord.xy/${SC}./R);vec3 k=mix(tA(p),tB(p),m.r);
    k=mix(k,vec3(.97),m.g*(1.-m.r)*ink);o=vec4(k,1);}`,
 
   // B over A where the mask is set (draw-order mask for 3D shapes)
-  cover: `uniform sampler2D M; void main(){vec2 p=P();float m=texture(M,gl_FragCoord.xy/R).r;o=vec4(mix(tA(p),tB(p),m),1);}`,
+  cover: `uniform sampler2D M; void main(){vec2 p=P();float m=texture(M,gl_FragCoord.xy/${SC}./R).r;o=vec4(mix(tA(p),tB(p),m),1);}`,
 };
 
 // textured grid in 3D. kind 0 flat (zoff), 1 wavy, 2 bent page around x = 0, 3 quad corners q0-q3
@@ -117,7 +119,7 @@ precision highp float; in vec2 uv,tuv; in vec3 nrm,vp; out vec4 o;
 uniform sampler2D A, M; uniform vec4 rc; uniform vec3 back, edge, add;
 uniform float rad, useM, mg, dim, lit, foil, bord, alpha, bias, refl, spec, text, two, scr, glow;
 float sat01(float x){return clamp(x,0.,1.);}
-float lum(vec2 u,float l){vec3 c=pow(max(textureLod(A,u,l).rgb,0.),vec3(.4545));return dot(c,vec3(.3,.59,.11));}
+float lum(vec2 u,float l){vec3 c=pow(max(textureLod(A,u,l+${LOD}).rgb,0.),vec3(.4545));return dot(c,vec3(.3,.59,.11));}
 vec3 manga(vec2 u){vec2 R=vec2(1920.,1080.);vec2 e=2.6/R;float g=lum(u,1.5);
  float gx=lum(u+vec2(e.x,0),1.)-lum(u-vec2(e.x,0),1.),gy=lum(u+vec2(0,e.y),1.)-lum(u-vec2(0,e.y),1.);
  float ln=smoothstep(.10,.22,length(vec2(gx,gy)));float tone=smoothstep(.12,.60,g);
@@ -130,7 +132,7 @@ void main(){
  vec4 mm=texture(M,tuv);if(useM>.5&&mm.a<.5)discard;
  vec3 n=normalize(nrm);float f=dot(n,vp+vec3(0.,0.,${D}.));if(two>2.5){if(f<0.)discard;}else if(two>1.5){if(f>0.)discard;f=-f;}else if(two>.5)f=abs(f);
  if(text>.5){if(f<0.&&two<.5)discard;vec4 t=texture(A,tuv);o=vec4(t.rgb*dim,t.a)*alpha;return;}
- vec3 k;vec2 su=scr>.5?gl_FragCoord.xy/vec2(1920.,1080.):tuv;
+ vec3 k;vec2 su=scr>.5?gl_FragCoord.xy/${SC}./vec2(1920.,1080.):tuv;
  if(f<0.){k=back;}
  else{k=texture(A,su,bias).rgb;if(mg>0.)k=mix(k,manga(su),mg);}
  k*=mix(1.,.30+.70*pow(abs(n.z),1.4),lit);
@@ -188,7 +190,7 @@ const int IDX[36]=int[36](0,1,2,0,2,3, 4,6,5,4,7,6, 0,4,5,0,5,1, 1,5,6,1,6,2, 2,
 void main(){float i=float(gl_InstanceID);float cx=mod(i,cnt.x),cy=floor(i/cnt.x);vec2 c=(vec2(cx,cy)+.5)*cs;
  int vi=IDX[gl_VertexID];vec3 v=vec3(float(vi==1||vi==2||vi==5||vi==6),float(vi==2||vi==3||vi==6||vi==7),float(vi>=4));
  wv=smoothstep(0.,1.,clamp((T-.25-(c.x/1920.)*.35-(c.y/1080.)*.1-h(i)*.05)/.3,0.,1.));
- vec3 ca=textureLod(A,c/vec2(1920.,1080.),3.).rgb,cb=textureLod(B,c/vec2(1920.,1080.),3.).rgb;col=mix(ca,cb,wv);
+ vec3 ca=textureLod(A,c/vec2(1920.,1080.),3.+${LOD}).rgb,cb=textureLod(B,c/vec2(1920.,1080.),3.+${LOD}).rgb;col=mix(ca,cb,wv);
  float l=dot(pow(col,vec3(.4545)),vec3(.3,.59,.11));float H=env*(30.+520.*l*l)*(1.+.25*h(i+5.));
  float gap=mix(1.,.86,sat(env*3.));vec2 xy=c+(v.xy-.5)*cs*gap;sp=c+(v.xy-.5)*cs;
  vec3 p=vec3(xy,-v.z*H);face=gl_VertexID<6?0.:(gl_VertexID<12?1.:2.);
@@ -229,7 +231,7 @@ void main(){int id=gl_VertexID;int NX=${1920 / CELL};vec2 c=vec2(float(id%NX),fl
    p=mix(mix(vec3(home,0.),mid,go),mix(mid,tw,go),go);busy=go;kc=mix(ca,vec3(1.),s3((T-.5)/.4));}
  }
  sz=busy;float ww=(${D}.+p.z)/${D}.;vec2 s=p.xy-jit-vec2(960.,540.);
- gl_Position=vec4(s.x/960.,s.y/540.,ww-${(2 * NEAR) / D},ww);gl_PointSize=(${CELL}.*(1.+.7*busy))/ww+.02;}`.replace("void main(){int", "float sat(float x){return clamp(x,0.,1.);}\nvoid main(){int");
+ gl_Position=vec4(s.x/960.,s.y/540.,ww-${(2 * NEAR) / D},ww);gl_PointSize=${SC}.*(${CELL}.*(1.+.7*busy))/ww+.02;}`.replace("void main(){int", "float sat(float x){return clamp(x,0.,1.);}\nvoid main(){int");
 export const DUST_F = `#version 300 es
 precision highp float; flat in vec3 kc; flat in float sz; out vec4 o; void main(){o=vec4(kc,1.);}`;
 
