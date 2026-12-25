@@ -1,4 +1,4 @@
-// IGRIS / KICK STORE films, versions 2-8. One frame in, one frame out: every value is a function of the film beat.
+// IGRIS / KICK STORE films, versions 2-9. One frame in, one frame out: every value is a function of the film beat.
 // The engine of the ONE PIECE film (WebGL2, 3D scenes, 16 moments per transition frame at 60 fps averaged in linear light).
 // film.html?v=N loads vN.js, which holds that version's edit, scenes and titles.
 import { HEAD, F, GRID_V, GRID_F, TILE_V, TILE_F, VOX_V, VOX_F, DUST_V, DUST_F, OUT, CELL, D } from "./fx.js";
