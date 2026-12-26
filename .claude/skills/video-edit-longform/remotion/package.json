@@ -6,10 +6,10 @@
     "render": "remotion render src/index.ts EditedVideo out.mp4"
   },
   "dependencies": {
-    "@remotion/bundler": "^4.0.0",
+    "@remotion/bundler": "^4.0.550",
     "@remotion/captions": "^4.0.0",
-    "@remotion/cli": "^4.0.0",
-    "@remotion/google-fonts": "^4.0.486",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/google-fonts": "^4.0.550",
     "@remotion/renderer": "^4.0.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
