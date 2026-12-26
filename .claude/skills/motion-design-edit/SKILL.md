@@ -20,10 +20,13 @@ A voiceover recording (any ffmpeg-readable audio: m4a, wav, mp3). If they only h
 **1. Build a blank base video with the VO muxed in.** The render pipeline (borrowed from `video-edit`, which expects a video file) needs *something* to treat as the source — a black frame is fine since `pr_*` beats cover the whole frame anyway.
 
 ```bash
-ffmpeg -y -f lavfi -i "color=c=black:s=1080x1920:r=30" -i "<vo.m4a>" \
-  -t <exact audio duration from ffprobe> -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 192k \
-  "<workdir>/base.mp4"
+ffmpeg -y -init_hw_device vulkan=vk -filter_hw_device vk \
+  -f lavfi -i "color=c=black:s=1080x1920:r=30" -i "<vo.m4a>" \
+  -t <exact audio duration from ffprobe> -vf "format=nv12,hwupload" -c:v h264_vulkan -qp 25 \
+  -c:a aac -b:a 192k "<workdir>/base.mp4"
 ```
+
+Encode on the GPU only. On a Mac, drop the two `vulkan`/`vk` device options and the `-vf`, and use `-c:v h264_videotoolbox -pix_fmt yuv420p`.
 
 Get the exact duration first with `ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1 <vo.m4a>` and pass it to `-t` explicitly — don't rely on `-shortest` with an infinite lavfi source, it overshoots.
 
