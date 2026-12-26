@@ -1,20 +1,35 @@
 name: Release
 
-# A video tag (<brand>/<slug>/v<N>) gets a draft release with notes from its PRs.
-# The render is attached from the editing PC (renders are not in git), then the release is published.
+# Every release tag is <brand>/<slug>/vX.Y.Z or studio/vX.Y.Z; any other tag fails here.
+# A valid tag gets a draft release with notes from its PRs. The render is attached from the
+# editing PC (renders are not in git), then the release is published.
 on:
   push:
-    tags: ["*/*/v*"]
+    tags: ["**"]
 
-permissions:
-  contents: write
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   draft:
     name: Draft release
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: write # create the draft release
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: bash .github/scripts/check-release-tag.sh "$TAG"
+
       - name: Create the draft unless a release already exists
         env:
           GH_TOKEN: ${{ github.token }}
@@ -25,6 +40,6 @@ jobs:
             echo "Release $TAG already exists; nothing to do."
             exit 0
           fi
-          brand="${TAG%%/*}"; rest="${TAG#*/}"; slug="${rest%%/*}"; version="${TAG##*/}"
-          gh release create "$TAG" --verify-tag --draft --generate-notes --title "${brand}: ${slug} ${version}"
+          name="${TAG%/*}"; version="${TAG##*/v}"
+          gh release create "$TAG" --verify-tag --draft --generate-notes --title "${name/\//: } ${version}"
           echo "Draft release $TAG created. Attach the 1080p render with: gh release upload $TAG <file>"

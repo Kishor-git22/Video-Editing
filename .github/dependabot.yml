@@ -1,0 +1,38 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    assignees: ["Kishor-git22"]
+    labels: ["type:tooling", "area:ci"]
+    commit-message:
+      prefix: "chore(ci)"
+
+  - package-ecosystem: npm
+    directories:
+      - /.claude/skills/motion-design-edit/remotion
+      - /.claude/skills/video-edit/remotion
+      - /.claude/skills/video-edit-longform/remotion
+      - /tools/higgsfield
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      npm-minor:
+        applies-to: version-updates
+        update-types: [minor, patch]
+    open-pull-requests-limit: 5
+    assignees: ["Kishor-git22"]
+    labels: ["type:tooling", "area:pipeline"]
+    commit-message:
+      prefix: "chore(pipeline)"
