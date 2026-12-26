@@ -32,6 +32,7 @@ $MaxStillWidth = 3840
 $SheetTiles = 40
 $SheetColumns = 5
 $MinShotGap = 0.5
+$MinPsnr = 30
 $Invariant = [Globalization.CultureInfo]::InvariantCulture
 
 $dropDir = Resolve-DropPath $Path
@@ -117,14 +118,36 @@ if (-not (Test-Path $fontFile)) {
 $label = if (Test-Path $fontFile) { ",drawtext=fontfile=sheet-font.ttf:text='{0}':x=8:y=8:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.6:boxborderw=6" } else { "" }
 
 function Invoke-ConformClip($Item, [string]$Output) {
-  $vf = "fps=$Fps,scale=-2:'min($MaxClipHeight,ih)':flags=lanczos,format=yuv420p"
+  # GPU only: NVIDIA decode, libplacebo scale, Vulkan encode.
+  $vf = "fps=$Fps,format=nv12,hwupload,libplacebo=w='round(iw*min(1,$MaxClipHeight/ih)/2)*2':h='trunc(min($MaxClipHeight,ih)/2)*2':downscaler=lanczos:format=nv12"
   $gop = [int]($Fps / 2)
   $src = $Item.File.FullName
-  Invoke-Native {
-    ffmpeg -hide_banner -loglevel error -y -i $src -map 0:v:0 -map "0:a:0?" -vf $vf -fps_mode cfr `
-      -c:v libx264 -preset fast -crf 16 -g $gop -keyint_min $gop -sc_threshold 0 `
-      -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart $Output
-  } "Conforming $($Item.Source)"
+  try {
+    Invoke-Native {
+      ffmpeg -hide_banner -loglevel error -y -init_hw_device vulkan=vk -filter_hw_device vk -hwaccel cuda `
+        -i $src -map 0:v:0 -map "0:a:0?" -vf $vf -fps_mode cfr `
+        -c:v h264_vulkan -qp 16 -g $gop -content rendered `
+        -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart $Output
+    } "Conforming $($Item.Source)"
+    Assert-ClipMatchesSource $src $Output
+  } catch {
+    # A leftover file would look up to date on the next run.
+    if (Test-Path $Output) { Remove-Item $Output -Force }
+    throw
+  }
+}
+
+function Assert-ClipMatchesSource([string]$Source, [string]$Clip) {
+  # h264_vulkan can write a broken picture without an error (about 10 dB), so compare every frame.
+  $size = Get-MediaInfo $Clip
+  $graph = "[0:v:0]fps=$Fps,scale=$($size.Width):$($size.Height):flags=lanczos,format=yuv420p[a];[1:v:0]format=yuv420p[b];[a][b]psnr=shortest=1"
+  $log = Invoke-Native {
+    ffmpeg -hide_banner -nostats -hwaccel cuda -i $Source -hwaccel cuda -i $Clip -lavfi $graph -f null - 2>&1
+  } "Checking $Clip"
+  if (($log -join "`n") -notmatch 'PSNR.* min:(inf|[0-9.]+)') { throw "No quality result for $Clip." }
+  if ($Matches[1] -ne "inf" -and [double]::Parse($Matches[1], $Invariant) -lt $MinPsnr) {
+    throw "$Clip doesn't match its source (PSNR $($Matches[1]) dB, need $MinPsnr)."
+  }
 }
 
 function Get-Shots([string]$Clip, [double]$Duration) {

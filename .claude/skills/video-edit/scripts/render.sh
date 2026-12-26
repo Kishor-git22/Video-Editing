@@ -177,8 +177,8 @@ DURATION=$(ffprobe -v error -show_entries format=duration -of default=nk=1:nw=1 
 echo "Source: ${WIDTH}x${HEIGHT} @ ${FPS}fps  ${DURATION}s"
 
 # ── QUALITY mode (preview-by-default for fast iteration) ───────────────
-# preview = 720p comp + 720p source proxy + no audio score + CRF 26 fast preset
-# final   = source-res comp + full source + full audio score + CRF 20 medium preset
+# preview = 720p comp + 720p source proxy + no audio score + 4 Mbit/s
+# final   = source-res comp + full source + full audio score + 16 Mbit/s
 # Defined here (before asset staging) because the source proxy depends on it.
 QUALITY="${QUALITY:-preview}"
 case "$QUALITY" in
@@ -188,8 +188,7 @@ case "$QUALITY" in
     else
       RENDER_W=720; RENDER_H=1280
     fi
-    RENDER_CRF=26
-    RENDER_PRESET=fast
+    RENDER_BITRATE=4M
     # Audio score skipped in preview for fast iteration (~10-30s saved per
     # render). Final mode always scores. Override with SCORE=1 to force
     # music on a preview render when you want to QA the audio bed too.
@@ -206,8 +205,7 @@ case "$QUALITY" in
     else
       RENDER_W=1080; RENDER_H=1920
     fi
-    RENDER_CRF=20
-    RENDER_PRESET=medium
+    RENDER_BITRATE=16M
     DO_SCORE=1
     OUT_SUFFIX="enhanced"
     ;;
@@ -216,7 +214,7 @@ case "$QUALITY" in
     exit 1
     ;;
 esac
-echo "==> QUALITY=$QUALITY  comp=${RENDER_W}x${RENDER_H}  crf=$RENDER_CRF  preset=$RENDER_PRESET  score=$DO_SCORE"
+echo "==> QUALITY=$QUALITY  comp=${RENDER_W}x${RENDER_H}  bitrate=$RENDER_BITRATE  score=$DO_SCORE"
 
 # Stage assets in remotion/public/<job>/ using hardlinks
 JOB_HASH=$(echo -n "${VIDEO_PATH}|${VARIANT}" | shasum | cut -c1-8)
@@ -254,11 +252,32 @@ if [ "$SRC_SHORT" -gt "$PROXY_SHORT" ]; then
     rm -f "$PROXY_SRC"
     # scale -2 keeps aspect ratio; scale to PROXY_SHORT on the short side.
     SCALE_EXPR="$([ "$WIDTH" -lt "$HEIGHT" ] && echo "${PROXY_SHORT}:-2" || echo "-2:${PROXY_SHORT}")"
-    ffmpeg -y -i "$VIDEO_PATH" \
-      -vf "scale=${SCALE_EXPR}" \
-      -c:v h264 -crf 22 -preset veryfast \
+    # GPU only: NVIDIA decode and Vulkan scale/encode on the PC, VideoToolbox on a Mac.
+    if [ "$(uname -s)" = "Darwin" ]; then
+      GPU_INPUT=(-hwaccel videotoolbox)
+      GPU_OUTPUT=(-vf "scale=${SCALE_EXPR}" -c:v h264_videotoolbox -b:v 16M)
+    else
+      GPU_SCALE="$([ "$WIDTH" -lt "$HEIGHT" ] \
+        && echo "w=${PROXY_SHORT}:h=round(ih*${PROXY_SHORT}/iw/2)*2" \
+        || echo "w=round(iw*${PROXY_SHORT}/ih/2)*2:h=${PROXY_SHORT}")"
+      GPU_INPUT=(-init_hw_device vulkan=vk -filter_hw_device vk -hwaccel cuda)
+      GPU_OUTPUT=(-vf "format=nv12,hwupload,libplacebo=${GPU_SCALE}:downscaler=lanczos:format=nv12"
+        -c:v h264_vulkan -qp 19 -g 60)
+    fi
+    ffmpeg -y "${GPU_INPUT[@]}" -i "$VIDEO_PATH" \
+      "${GPU_OUTPUT[@]}" \
       -c:a copy \
       "$PROXY_SRC" 2>&1 | grep -E "frame=|^Output" | tail -1
+    # h264_vulkan can write a broken picture without an error (about 10 dB), so
+    # compare one frame per second with the source before trusting the proxy.
+    PROXY_PSNR="$(ffmpeg -hide_banner -nostats "${GPU_INPUT[@]}" -i "$VIDEO_PATH" -i "$PROXY_SRC" -lavfi \
+      "[0:v:0]fps=1,scale=${SCALE_EXPR}:flags=lanczos,format=yuv420p[a];[1:v:0]fps=1,format=yuv420p[b];[a][b]psnr=shortest=1" \
+      -f null - 2>&1 | sed -n 's/.*PSNR.* min:\([0-9.inf]*\).*/\1/p' || true)"
+    if ! awk -v v="$PROXY_PSNR" 'BEGIN { exit !(v == "inf" || v + 0 >= 30) }'; then
+      rm -f "$PROXY_SRC"
+      echo "[fail] the downscaled source doesn't match the original (PSNR ${PROXY_PSNR:-unknown} dB, need 30)."
+      exit 1
+    fi
   fi
   EFFECTIVE_VIDEO="$PROXY_SRC"
 fi
@@ -856,7 +875,7 @@ RENDER_FP=$(
     find "$REMOTION_DIR/src" \( -name '*.tsx' -o -name '*.ts' \) -print0 2>/dev/null \
       | sort -z | xargs -0 cat 2>/dev/null
     date -r "$VIDEO_PATH" +%s 2>/dev/null
-    echo "$QUALITY|$RENDER_W|$RENDER_H|$RENDER_CRF|$RENDER_PRESET|${SCORE:-$DO_SCORE}"
+    echo "$QUALITY|$RENDER_W|$RENDER_H|gpu-$RENDER_BITRATE|${SCORE:-$DO_SCORE}"
   } | shasum | cut -c1-16
 )
 FP_FILE="$WORKDIR/.render.fp.$(echo -n "${VARIANT:-_}|$OUT_SUFFIX" | shasum | cut -c1-8)"
@@ -872,8 +891,8 @@ RENDER_CONCURRENCY=$([ "$QUALITY" = "preview" ] && echo 4 || echo 2)
 (cd "$REMOTION_DIR" && npx --no-install remotion render src/index.ts EditedVideo "$OUT_PATH" \
   --concurrency="$RENDER_CONCURRENCY" \
   --codec=h264 \
-  --crf="$RENDER_CRF" \
-  --x264-preset="$RENDER_PRESET" \
+  --hardware-acceleration=required \
+  --video-bitrate="$RENDER_BITRATE" \
   --timeout=120000)
 
 echo "==> Done (video): $OUT_PATH"

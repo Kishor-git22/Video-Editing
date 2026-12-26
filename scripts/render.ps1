@@ -59,12 +59,13 @@ function Get-Duration([string]$File) {
 function Join-WithBumpers([string]$Intro, [string]$Main, [string]$Outro, [string]$OutFile) {
   # Silent clips get a generated silent track of the same length so all three concat cleanly.
   $inputs = @($Intro, $Main, $Outro)
-  $ffArgs = @("-hide_banner", "-loglevel", "error", "-y")
-  foreach ($f in $inputs) { $ffArgs += @("-i", $f) }
+  $gpuInputs = @()
+  foreach ($f in $inputs) { $gpuInputs += @("-hwaccel", "cuda", "-i", $f) }
   $filters = @()
+  $videoFilters = @()
   $pairs = ""
   for ($i = 0; $i -lt 3; $i++) {
-    $filters += "[${i}:v]scale=1920:1080,fps=30,format=yuv420p,setsar=1[v$i]"
+    $videoFilters += "[${i}:v]fps=30,format=nv12,hwupload,libplacebo=w=1920:h=1080:downscaler=lanczos:format=nv12,hwdownload,format=nv12,setsar=1[v$i]"
     if (Test-HasAudio $inputs[$i]) {
       $filters += "[${i}:a]aresample=48000,aformat=channel_layouts=stereo[a$i]"
     } else {
@@ -73,10 +74,28 @@ function Join-WithBumpers([string]$Intro, [string]$Main, [string]$Outro, [string
     }
     $pairs += "[v$i][a$i]"
   }
-  $filters += "${pairs}concat=n=3:v=1:a=1[v][a]"
-  $ffArgs += @("-filter_complex", ($filters -join ";"), "-map", "[v]", "-map", "[a]",
-    "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-c:a", "aac", "-b:a", "192k", $OutFile)
-  Invoke-Native { ffmpeg @ffArgs } "Joining bumpers"
+  # GPU only: NVIDIA decode, libplacebo scale, Vulkan encode.
+  $gpuDevice = @("-init_hw_device", "vulkan=vk", "-filter_hw_device", "vk")
+  $joinGraph = ($videoFilters + $filters + "${pairs}concat=n=3:v=1:a=1[joined][a]" + "[joined]hwupload[v]") -join ";"
+  $ffArgs = @("-hide_banner", "-loglevel", "error", "-y") + $gpuDevice + $gpuInputs +
+    @("-filter_complex", $joinGraph, "-map", "[v]", "-map", "[a]",
+      "-c:v", "h264_vulkan", "-qp", "16", "-g", "60", "-content", "rendered", "-c:a", "aac", "-b:a", "192k", $OutFile)
+  # h264_vulkan can write a broken picture without an error (about 10 dB), so compare every frame.
+  $checkGraph = ($videoFilters + "[v0][v1][v2]concat=n=3:v=1:a=0,format=yuv420p[a]" +
+    "[3:v]format=yuv420p[b]" + "[a][b]psnr=shortest=1") -join ";"
+  $checkArgs = @("-hide_banner", "-nostats") + $gpuDevice + $gpuInputs +
+    @("-hwaccel", "cuda", "-i", $OutFile, "-lavfi", $checkGraph, "-f", "null", "-")
+  try {
+    Invoke-Native { ffmpeg @ffArgs } "Joining bumpers"
+    $log = Invoke-Native { ffmpeg @checkArgs 2>&1 } "Checking $OutFile"
+    if (($log -join "`n") -notmatch 'PSNR.* min:(inf|[0-9.]+)') { throw "No quality result for $OutFile." }
+    if ($Matches[1] -ne "inf" -and [double]::Parse($Matches[1], [Globalization.CultureInfo]::InvariantCulture) -lt 30) {
+      throw "$OutFile doesn't match its source (PSNR $($Matches[1]) dB, need 30)."
+    }
+  } catch {
+    if (Test-Path $OutFile) { Remove-Item $OutFile -Force }
+    throw
+  }
 }
 
 if ($PSCmdlet.ParameterSetName -eq "Bumpers") {
