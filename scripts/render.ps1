@@ -62,10 +62,9 @@ function Join-WithBumpers([string]$Intro, [string]$Main, [string]$Outro, [string
   $gpuInputs = @()
   foreach ($f in $inputs) { $gpuInputs += @("-hwaccel", "cuda", "-i", $f) }
   $filters = @()
-  $videoFilters = @()
   $pairs = ""
   for ($i = 0; $i -lt 3; $i++) {
-    $videoFilters += "[${i}:v]fps=30,format=nv12,hwupload,libplacebo=w=1920:h=1080:downscaler=lanczos:format=nv12,hwdownload,format=nv12,setsar=1[v$i]"
+    $filters += "[${i}:v]fps=30,format=nv12,hwupload,libplacebo=w=1920:h=1080:downscaler=lanczos:format=nv12,hwdownload,format=nv12,setsar=1[v$i]"
     if (Test-HasAudio $inputs[$i]) {
       $filters += "[${i}:a]aresample=48000,aformat=channel_layouts=stereo[a$i]"
     } else {
@@ -76,13 +75,14 @@ function Join-WithBumpers([string]$Intro, [string]$Main, [string]$Outro, [string
   }
   # GPU only: NVIDIA decode, libplacebo scale, Vulkan encode.
   $gpuDevice = @("-init_hw_device", "vulkan=vk", "-filter_hw_device", "vk")
-  $joinGraph = ($videoFilters + $filters + "${pairs}concat=n=3:v=1:a=1[joined][a]" + "[joined]hwupload[v]") -join ";"
+  $joined = ($filters + "${pairs}concat=n=3:v=1:a=1[segments][a]" + "[segments]fps=30[joined]") -join ";"
+  $joinGraph = "$joined;[joined]hwupload[v]"
   $ffArgs = @("-hide_banner", "-loglevel", "error", "-y") + $gpuDevice + $gpuInputs +
     @("-filter_complex", $joinGraph, "-map", "[v]", "-map", "[a]",
       "-c:v", "h264_vulkan", "-qp", "16", "-g", "60", "-content", "rendered", "-c:a", "aac", "-b:a", "192k", $OutFile)
   # h264_vulkan can write a broken picture without an error (about 10 dB), so compare every frame.
-  $checkGraph = ($videoFilters + "[v0][v1][v2]concat=n=3:v=1:a=0,format=yuv420p[a]" +
-    "[3:v]format=yuv420p[b]" + "[a][b]psnr=shortest=1") -join ";"
+  # The reference repeats the whole join, audio included: audio that outlasts its video moves the next segment.
+  $checkGraph = "$joined;[a]anullsink;[joined]setpts=N/(30*TB),format=yuv420p[ref];[3:v]setpts=N/(30*TB),format=yuv420p[out];[ref][out]psnr=shortest=1"
   $checkArgs = @("-hide_banner", "-nostats") + $gpuDevice + $gpuInputs +
     @("-hwaccel", "cuda", "-i", $OutFile, "-lavfi", $checkGraph, "-f", "null", "-")
   try {

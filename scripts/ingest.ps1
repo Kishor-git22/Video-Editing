@@ -122,18 +122,19 @@ function Invoke-ConformClip($Item, [string]$Output) {
   $vf = "fps=$Fps,format=nv12,hwupload,libplacebo=w='round(iw*min(1,$MaxClipHeight/ih)/2)*2':h='trunc(min($MaxClipHeight,ih)/2)*2':downscaler=lanczos:format=nv12"
   $gop = [int]($Fps / 2)
   $src = $Item.File.FullName
+  # The projects hard-link $Output, so only a checked clip may replace it.
+  $temp = Join-Path $workDir "$($Item.Id).mp4"
   try {
     Invoke-Native {
       ffmpeg -hide_banner -loglevel error -y -init_hw_device vulkan=vk -filter_hw_device vk -hwaccel cuda `
         -i $src -map 0:v:0 -map "0:a:0?" -vf $vf -fps_mode cfr `
         -c:v h264_vulkan -qp 16 -g $gop -content rendered `
-        -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart $Output
+        -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart $temp
     } "Conforming $($Item.Source)"
-    Assert-ClipMatchesSource $src $Output
-  } catch {
-    # A leftover file would look up to date on the next run.
-    if (Test-Path $Output) { Remove-Item $Output -Force }
-    throw
+    Assert-ClipMatchesSource $src $temp
+    Move-Item $temp $Output -Force
+  } finally {
+    if (Test-Path $temp) { Remove-Item $temp -Force }
   }
 }
 
