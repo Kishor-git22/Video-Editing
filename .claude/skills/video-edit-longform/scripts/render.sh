@@ -262,7 +262,9 @@ if [ "$SRC_SHORT" -gt "$PROXY_SHORT" ]; then
   if [ ! -f "$PROXY_SRC" ] || [ "$VIDEO_PATH" -nt "$PROXY_SRC" ] \
      || ! ffprobe -v error "$PROXY_SRC" >/dev/null 2>&1; then
     echo "==> Pre-downscaling source ${WIDTH}x${HEIGHT} -> ${PROXY_SHORT}p (one-time, cached at $PROXY_SRC)"
-    rm -f "$PROXY_SRC"
+    # Only a checked file gets the cached name, so a stopped or failed run is never reused.
+    PROXY_TMP="${PROXY_SRC%.mp4}.tmp.mp4"
+    rm -f "$PROXY_SRC" "$PROXY_TMP"
     # scale -2 keeps aspect ratio; scale to PROXY_SHORT on the short side.
     SCALE_EXPR="$([ "$WIDTH" -lt "$HEIGHT" ] && echo "${PROXY_SHORT}:-2" || echo "-2:${PROXY_SHORT}")"
     # GPU only: NVIDIA decode and Vulkan scale/encode on the PC, VideoToolbox on a Mac.
@@ -280,17 +282,18 @@ if [ "$SRC_SHORT" -gt "$PROXY_SHORT" ]; then
     ffmpeg -y "${GPU_INPUT[@]}" -i "$VIDEO_PATH" \
       "${GPU_OUTPUT[@]}" \
       -c:a copy \
-      "$PROXY_SRC" 2>&1 | grep -E "frame=|^Output" | tail -1
+      "$PROXY_TMP" 2>&1 | grep -E "frame=|^Output" | tail -1
     # h264_vulkan can write a broken picture without an error (about 10 dB), so
     # compare one frame per second with the source before trusting the proxy.
-    PROXY_PSNR="$(ffmpeg -hide_banner -nostats "${GPU_INPUT[@]}" -i "$VIDEO_PATH" -i "$PROXY_SRC" -lavfi \
+    PROXY_PSNR="$(ffmpeg -hide_banner -nostats "${GPU_INPUT[@]}" -i "$VIDEO_PATH" -i "$PROXY_TMP" -lavfi \
       "[0:v:0]fps=1,scale=${SCALE_EXPR}:flags=lanczos,format=yuv420p[a];[1:v:0]fps=1,format=yuv420p[b];[a][b]psnr=shortest=1" \
       -f null - 2>&1 | sed -n 's/.*PSNR.* min:\([0-9.inf]*\).*/\1/p' || true)"
     if ! awk -v v="$PROXY_PSNR" 'BEGIN { exit !(v == "inf" || v + 0 >= 30) }'; then
-      rm -f "$PROXY_SRC"
+      rm -f "$PROXY_TMP"
       echo "[fail] the downscaled source doesn't match the original (PSNR ${PROXY_PSNR:-unknown} dB, need 30)."
       exit 1
     fi
+    mv -f "$PROXY_TMP" "$PROXY_SRC"
   fi
   EFFECTIVE_VIDEO="$PROXY_SRC"
 fi
