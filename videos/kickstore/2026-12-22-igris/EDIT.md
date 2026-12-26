@@ -67,6 +67,6 @@ Film beats from 0 (b = 0.429 s; the build uses the measured beat times). Clip nu
 ## Final delivery (v9, approved 2026-12-25)
 
 - **4K film:** `SCALE=2 node render.js upscale`, then `SCALE=2 node render.js film 9 <picture.mp4>`, then `SCALE=2 node mix.js 9 <picture.mp4> <out.mp4>` (run in `film/web/`). The captures are 1080p, so the footage is upscaled; text, page and transitions are drawn in 4K.
-- **Thumbnail:** the red car (c10) drives out of a webtoon panel under the door's IGRIS lettering. The car is a hand-traced cutout of one real frame (`stills/cutout.js`); only the background is built. Kishor liked the design and asked for more car poses in it: `thumbnail-2.png` silver from the side (c18), `thumbnail-3.png` gold front (c02), `thumbnail-4.png` red drift from behind (c12, number plate blurred).
+- **Thumbnail:** the red car (c10) drives out of a webtoon panel under the door's IGRIS lettering. The car is a hand-traced cutout of one real frame (`stills/cutout.js`); only the background is built. Kishor liked the design and asked for more car poses in it: `thumbnail-2.png` silver from the side (c18), `thumbnail-3.png` gold front (c02), `thumbnail-4.png` red drift from behind (c12, number plate blurred). On YouTube: `thumbnail-2.png` (https://youtu.be/jUZVrmJmy64).
 - **Pictures:** 1 red front at night (c10), 2 gold side (c02), 3 silver front (c01), 4 purple with the door open (c09). No store name or title added.
 - **Rebuild the stills:** `node cards.js 1,2,3,4,5,6,7,8` in `stills/` (needs the upscaled frames).
