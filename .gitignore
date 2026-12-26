@@ -46,3 +46,6 @@ library/**/*.cube
 # OS clutter
 Thumbs.db
 desktop.ini
+
+# Explainer still images (public domain / CC0, sources in each drop's CREDITS.md)
+videos/**/assets/img/
