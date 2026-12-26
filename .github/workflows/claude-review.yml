@@ -1,8 +1,8 @@
 name: Claude review
 
 # claude[bot] reviews every push to a ready PR for security and architecture. Each finding is a comment on the
-# exact line. On the next push it re-checks its open threads: fixed ones get a reply and are resolved. It approves
-# only when none is open. If it cannot run there is no approval, so the merge rule keeps the PR closed.
+# exact line. On the next push it re-checks its open threads and replies to each. A second job, without AI, resolves
+# the ones it marked fixed. It approves only when none is open. If it cannot run there is no approval, so the merge rule keeps the PR closed.
 # Safety: same-repo PRs only, no comment triggers, and one allowed command, taken from master. The Claude app
 # refuses to run when this file differs from the one on master, so a PR cannot change its own reviewer.
 on:
@@ -68,7 +68,7 @@ jobs:
             THREADS means: node ${{ runner.temp }}/review-threads.js
 
             1. Run `THREADS list` to see your own open threads. For each one, check the current code:
-               - fixed: `THREADS resolve <id>`
+               - fixed: `THREADS fixed <id>`
                - not fixed: `THREADS still-open <id>`
                Never post the same finding again.
             2. Read pr-review/files.txt (every changed file) and pr-review/changes.diff (the diff, without project files
@@ -95,3 +95,25 @@ jobs:
             --permission-mode default
             --allowedTools "Read,Grep,Glob,mcp__github_inline_comment__create_inline_comment,Bash(node ${{ runner.temp }}/review-threads.js:*)"
             --disallowedTools "Edit,Write,NotebookEdit,WebFetch,WebSearch,Agent,Task,Read(./.git/**),Read(//proc/**)"
+
+  # Kept apart from the review so that Claude never holds the write access this needs.
+  resolve:
+    name: Resolve fixed threads
+    needs: review
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # GitHub needs this to resolve a thread; pull-requests: write alone is refused
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: master
+          persist-credentials: false
+
+      - run: node .github/scripts/review-threads.js resolve-fixed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
