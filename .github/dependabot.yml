@@ -31,6 +31,10 @@ updates:
       npm-minor:
         applies-to: version-updates
         update-types: [minor, patch]
+    # Major upgrades are done by hand. Security fixes still come through, whatever their size.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 5
     assignees: ["Kishor-git22"]
     labels: ["type:tooling", "area:pipeline"]
