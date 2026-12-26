@@ -121,7 +121,7 @@ That command:
 3. Runs `align_to_speech.py` for beats with `speech_anchor`
 4. Runs `close_gaps.py` (closes <0.5s gaps; set gap >0.5s if you want a breath)
 5. Lints the plan (`icon` / `chapter_bar` / `notification_toast` exempt from 1.5s floor)
-6. Renders Remotion at 720p → `<input>.preview.mp4` (CRF 26, fast preset, no audio score)
+6. Renders Remotion at 720p → `<input>.preview.mp4` (GPU encode, 4 Mbit/s, no audio score)
 
 **Iterate on this preview file. ~17s per re-render.** Open it in QuickTime, give feedback, tweak the plan, re-run. The pre-downscaled proxy stays cached so subsequent renders skip the ffmpeg pass.
 
@@ -134,7 +134,7 @@ CAPTION_EMPHASIS="<phrase 1>|<phrase 2>|<phrase 3>" \
 ```
 
 Adds:
-7. Renders Remotion at source resolution → `<input>.enhanced.mp4` (CRF 20, medium preset)
+7. Renders Remotion at source resolution → `<input>.enhanced.mp4` (GPU encode, 16 Mbit/s)
 8. Builds the SFX track (hook whoosh on screenshot, card-pops on timeline, pen-scratches on caption emphasis except the closer)
 9. Scores: voice + music (first `bg-feelgood-*.mp3` present, weight 0.30, sidechain-ducked under voice) + SFX
 10. Overwrites `.enhanced.mp4` with the scored final
