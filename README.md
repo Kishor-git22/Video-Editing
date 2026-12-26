@@ -11,7 +11,7 @@
 [![CI](https://github.com/Kishor-git22/Video-Editing/actions/workflows/ci.yml/badge.svg)](https://github.com/Kishor-git22/Video-Editing/actions/workflows/ci.yml) <img src=".github/assets/badge-hyperframes.svg" alt="HyperFrames 0.9.12"> <img src=".github/assets/badge-ffmpeg.svg" alt="FFmpeg 9, GPU only"> <img src=".github/assets/badge-effectcraft.svg" alt="EffectCraft 0.21"> <img src=".github/assets/badge-claude.svg" alt="Claude Code: Opus and Fable">
 
 **An AI video editor that turns raw clips into finished YouTube videos, Shorts and Instagram Reels.**<br>
-You bring the footage and the music. Claude plans the edit beat by beat, builds it, checks every frame and renders it on the GPU.
+You bring the footage and the music. Claude plans the edit beat by beat, builds it, checks every frame and renders it.
 
 [Features](#features) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Tech stack](#tech-stack) · [Docs](docs/PIPELINE.md)
 
@@ -45,8 +45,8 @@ Each brand has its own look; each shot is measured and fixed, so colour stays tr
 </td>
 <td valign="top">
 
-### ⚡ GPU only
-Decode, scale, grade and encode all run on the GPU (CUDA, libplacebo, Vulkan). Every encoded frame is quality-checked.
+### ⚡ GPU first
+Clips are prepared and joined on the GPU (CUDA, libplacebo, Vulkan), and a broken encode is caught and thrown away. HyperFrames renders still encode on the CPU for now.
 
 </td>
 </tr>
@@ -71,11 +71,12 @@ Every round of notes is logged. A shared library keeps the transitions, sounds a
 ```mermaid
 flowchart LR
     A([🎞️ Raw clips<br/>+ music]) --> B[Ingest<br/>60 fps, shot list]
-    B --> C[Study<br/>references]
-    C --> D{{Beat table<br/>you approve}}
+    B --> C[Review footage<br/>+ references]
+    C --> P{{Preview page<br/>you approve}}
+    P --> D{{Beat table<br/>you approve}}
     D --> E[Build<br/>HyperFrames + EffectCraft]
     E --> F[Self-check<br/>every beat]
-    F --> G[Render<br/>on the GPU]
+    F --> G[Render<br/>1080p]
     G --> H[QC]
     H --> I{Your notes}
     I -- next round --> E
@@ -84,10 +85,11 @@ flowchart LR
 
 1. **Brief.** Start a project and describe the product, the platform and the feel.
 2. **Ingest.** Clips are conformed to 60 fps, split into shots and laid out on contact sheets.
-3. **Plan.** Claude measures the reference videos (pacing, colour, effects) and writes a beat table. You approve it.
-4. **Build and check.** Each format is built, then every beat is checked against the references before you see it.
-5. **Render and review.** GPU render, automated QC, then your notes in plain words with timestamps. Repeat until it's right.
-6. **Release.** The approved video is tagged and published as a release; temporary files are cleaned up.
+3. **Review.** Claude studies your footage and the reference videos across five pillars (workflow, cuts, audio, colour, polish), then builds a private preview page with a sample mix and colour stills. You approve it.
+4. **Plan.** Claude writes a beat table. You approve it before anything is built.
+5. **Build and check.** Each format is built, then every beat is checked against the references before you see it.
+6. **Render and review.** A 1080p render, automated QC, then your notes in plain words with timestamps. Repeat until it's right; 4K is rendered only after you approve the final and ask for it.
+7. **Release.** The approved video is tagged and published as a release; temporary files are cleaned up.
 
 ## Quick start
 
@@ -147,8 +149,8 @@ cd videos\<brand>\<date>-my-video\showcase; npm run dev
 
 | | |
 | --- | --- |
-| **Models** | Opus 5.5 edits and codes; Fable advises and runs the planning and review agents |
-| **Skills in this repo** | `video-pipeline`, `video-edit`, `video-edit-longform`, `motion-design-edit`, `make-video`, `reel-script` |
+| **Models** | Opus 5.6 edits and codes; Fable advises and runs the planning and review agents |
+| **Skills in this repo** | `video-pipeline`, `video-edit`, `video-edit-longform`, `motion-design-edit`, `make-video`, `reel-script`, `five-pillar-review` (before every new video), `thumbnail-image-edit`, `video-director`, `release` |
 | **Other skills** | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `remotion-to-hyperframes`, `figma` |
 | **MCP servers** | EffectCraft (compositor control), Freesound and Pexels (sound and stock search; keys from environment variables), Inspo (design references), Obscura (browser checks) |
 
@@ -179,11 +181,11 @@ flowchart LR
 | **Issue** | One per job, labelled `brand:*`, `type:*` and `area:*`, with a milestone, on the project board (Backlog → In progress → In review → Done) |
 | **Pull request** | Follows the PR template (`.github/pull_request_template.md`): what changed, before/after stills, security, checks run; CI must pass; you merge |
 | **CI** | Media and size guard, Gitleaks secret scan, vulnerable-dependency block, workflow and shell lint, JavaScript and PowerShell checks, `hyperframes check` on templates. Script and template checks run only when a PR touches them |
-| **Claude review** | Comments on the exact line (🔒 Security, 🏗️ Architecture), re-checks its findings on every push, and approves when none is open |
+| **Claude review** | Comments on the exact line (🔒 Security, 🏗️ Architecture), re-checks its findings on every push, closes the fixed ones, and approves when none is open. It skips Dependabot PRs, which need your approval, and PRs that change its own workflow, which need your bypass |
 | **Merge rule** | CI gate and CodeQL passed, one approval on the latest commit, every thread resolved, branch up to date |
-| **Security** | CodeQL, secret scanning with push protection, Dependabot updates, and a weekly secret scan of the full history |
+| **Security** | CodeQL, secret scanning with push protection, Dependabot updates, and a weekly secret scan of the full history. Only trusted actions pinned to a commit can run |
 | **Assignee** | New issues and PRs are assigned to the owner automatically |
-| **Release** | A `<brand>/<slug>/vX.Y.Z` tag (`1.0.0` first release, `1.0.1` fix, `1.1.0` re-edit, `2.0.0` new cut) drafts a release; the render is attached from the editing PC and published |
+| **Release** | A `<brand>/<slug>/vX.Y.Z` tag (`1.0.0` first release, `1.0.1` fix, `1.1.0` re-edit, `2.0.0` new cut) drafts a release; the render is attached from the editing PC and published. Tooling releases use `studio/vX.Y.Z` |
 
 Rendering stays on the editing PC: it needs the GPU, EffectCraft and footage, which is not in git.
 
@@ -202,8 +204,12 @@ videos/<brand>/<date>-<slug>/
   EDIT.md             the approved beat table
   <format>/           one HyperFrames project per format
 library/              shared transitions, VFX, colour fixes, presets, sounds (with catalogs)
-scripts/              new-video, ingest, render, qc, cleanup
-docs/                 PIPELINE.md (process and rules), ITERATIONS.md (every round's notes)
+claude-lessons/       Claude's past mistakes, and the checks every version must pass
+scripts/              new-video, ingest, render, qc, cleanup, style-study (measures a reference video)
+tools/higgsfield/     example script: makes one paid Higgsfield video per run
+docs/                 PIPELINE.md (process and rules), ITERATIONS.md (every round's notes),
+                      TRANSITION-PLAYBOOK.md, VOX-EXPLAINER-TOOLS.md
+.claude/skills/       the skills Claude uses in this repo
 .github/              CI, Claude review, security and release workflows
 renders/              output, not in git
 ```
