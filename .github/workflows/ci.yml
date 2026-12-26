@@ -196,9 +196,21 @@ jobs:
         with:
           node-version: 24
 
+      - name: Install chrome-headless-shell (pinned, checksum verified)
+        env:
+          VERSION: 159.0.8154.112
+          SHA256: 698e182d4e1144476a76e1453057a7cd8b4a5532270ff8813942df620b02a802
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -sSfL -o chrome.zip "https://storage.googleapis.com/chrome-for-testing-public/${VERSION}/linux64/chrome-headless-shell-linux64.zip"
+          echo "${SHA256}  chrome.zip" | sha256sum -c -
+          unzip -q chrome.zip
+
+      # The runner's own Chrome makes hyperframes fall back to slow screenshots.
       - name: hyperframes check
         env:
           TEMPLATE: ${{ matrix.template }}
+          HYPERFRAMES_BROWSER_PATH: ${{ runner.temp }}/chrome-headless-shell-linux64/chrome-headless-shell
         run: |
           cd "templates/$TEMPLATE"
           pin=$(grep -oE 'hyperframes@[0-9]+\.[0-9]+\.[0-9]+' package.json | head -1)
