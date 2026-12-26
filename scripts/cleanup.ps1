@@ -74,8 +74,9 @@ if (-not $unique.Count) {
 
 $total = 0L
 foreach ($t in $unique) {
-  $bytes = (Get-ChildItem $t -File -Recurse -Force -ErrorAction Stop | Measure-Object Length -Sum).Sum
-  if (-not $bytes) { $bytes = 0 }
+  # An empty folder gives Measure-Object no input, and its result then has no Sum (an error under strict mode).
+  $files = @(Get-ChildItem $t -File -Recurse -Force -ErrorAction Stop)
+  $bytes = if ($files.Count) { ($files | Measure-Object Length -Sum).Sum } else { 0L }
   $total += $bytes
   Write-Host ("{0,9:N1} MB  {1}" -f ($bytes / 1MB), $t.Substring($RepoRoot.Length + 1))
 }
