@@ -1,0 +1,346 @@
+// KICK STORE "Mercedes-AMG One, Superman edition", v3: 40.6 s, 3840 x 2160, 30 fps. Shot list: ../EDIT.md ("v3").
+// v3: the user's hand-trimmed clips (about 32 s of footage, every frame clean) in v2's edit. The film starts the music
+// 24 beats in (M0 = 12.495 s, a bar line), so the build is shorter and every later hit is unchanged; shot-03 (usable now)
+// replaces the day orbit before the climax; the last orbit is dropped and the end card follows the split.
+// Music: Kevin MacLeod - Strength of the Titans (incompetech.com, CC BY 4.0; credit in the video description).
+// 116 BPM: a beat is 0.5174 s (15.52 frames), first beat at 0.077 s; cuts sit on the track's strongest hits (orchestral,
+// measured, music seconds): 27.91, 32.37, 36.35, 38.44, 40.09, 41.33, 43.37, 47.13, and the bar lines 16.634, 20.774, 24.913.
+// The user's transitions: 1 speed-ramp match cut, 5 slide-in, 8 speed ramps on the beat, 10 kicks, 24 rim reveal (their
+// tutorial, youtube.com/watch?v=raH_d5OBTc8, as THRØNE v5), 28 three-way livery split. Helpers from THRØNE v7 / film.jsx v1.
+// Build: node build.js film-v3.jsx (puts measured.json in as DATA_INLINE: EffectCraft scripts may only read their own folder).
+var DROP = "C:/Users/kisho/Documents/GitHub/Video-Editing/videos/kickstore/2026-12-08-amg-one-superman/";
+var CLIPS = DROP + "media/clips4k/";
+var M0 = 12.495;                                    // music time at film frame 0
+var W = 3840, H = 2160, FPS = 30, END = 1219, BEAT = 30 * 0.5174, BEAT0 = 30 * (0.077 - M0);
+// Times below are seconds in the ORIGINAL long captures (as v2 and measured.json); FILE0 is where each trim starts in its
+// original (frame-matched, EDIT.md "Source clips"), so a clips4k file's time 0 is FILE0. The liveries come from a locked
+// camera (no unique frames to match), so their times are seconds into the trim (FILE0 0). RANGE: the whole trim.
+var FILE0 = { "shot-01": 12.65, "shot-02": 8.733, "shot-03": 11.117, "shot-04": 8.967, "shot-05": 12.867, "shot-06": 8.983,
+  "livery-1": 0, "livery-2": 0, "livery-3": 0 };
+var RANGE = { "shot-01": [12.65, 16.32], "shot-02": [8.733, 13.433], "shot-03": [11.117, 13.787], "shot-04": [8.967, 12.397],
+  "shot-05": [12.867, 16.287], "shot-06": [8.983, 11.683], "livery-1": [0, 4.42], "livery-2": [0, 3.73], "livery-3": [0, 3.42] };
+var WHITE = [0.97, 0.97, 0.98], YEL = [0.961, 0.773, 0.094], KRED = [0.816, 0.063, 0.165], KBG = [0.043, 0.039, 0.039];
+if (typeof DATA_INLINE === "undefined") throw new Error("run through build.js (it supplies the measurements)");
+var DATA = DATA_INLINE;
+function T(sec) { return Math.round((sec - M0) * FPS); }   // film frame at a music time
+function n(b) { return Math.round(b * BEAT); }
+function fr(f) { return f / FPS; }
+function easeIn(p) { return function (u) { return Math.pow(u, p); }; }
+function easeOut(p) { return function (u) { return 1 - Math.pow(1 - u, p); }; }
+function fx(l, match) { return l.property("ADBE Effect Parade").addProperty(match); }
+function tr(l) { return l.property("ADBE Transform Group"); }
+function ramp(prop, f0, f1, v0, v1, curve) {
+  var steps = Math.max(1, f1 - f0);
+  for (var i = 0; i <= steps; i++) {
+    var u = curve(i / steps);
+    prop.setValueAtTime(fr(f0 + i), v0 instanceof Array ? [v0[0] + (v1[0] - v0[0]) * u, v0[1] + (v1[1] - v0[1]) * u] : v0 + (v1 - v0) * u);
+  }
+}
+var film = app.project.items.addComp("Film", W, H, 1, fr(END), FPS);
+var items = {};
+function item(id) {
+  if (!items[id]) items[id] = app.project.importFile(new ImportOptions(new File(CLIPS + id + ".mp4")));
+  return items[id];
+}
+// Plays a clip from raw time t in its own comp; speedAt(i, frames) gives the speed for frame i.
+function holder(name, id, frames, t, speedAt) {
+  var c = app.project.items.addComp(name, W, H, 1, fr(frames), FPS);
+  var l = c.layers.add(item(id));
+  l.timeRemapEnabled = true;
+  l.outPoint = fr(frames);
+  var r = l.property("ADBE Time Remapping");
+  while (r.numKeys > 0) r.removeKey(1);
+  var pos = t;
+  if (pos < RANGE[id][0]) throw new Error(name + " starts before the clean range");
+  for (var i = 0; i <= frames; i++) {
+    r.setValueAtTime(fr(i), pos - FILE0[id]);
+    pos += speedAt(i, frames) / FPS;
+  }
+  if (pos > RANGE[id][1] + 0.02) throw new Error(name + " runs to " + pos.toFixed(2) + ", past " + RANGE[id][1]);
+  tr(l).property("ADBE Position").setValue([W / 2, H / 2]);
+  return c;
+}
+function constant(s) { return function () { return s; }; }
+// 1: fast into the cut (last frames) or out of it (first frames).
+function surge(s, last, first) {
+  return function (i, frames) {
+    var left = frames - i, m = 1;
+    if (last && left < last) m += 3.2 * Math.pow(1 - left / last, 2);
+    if (first && i < first) m += 3.2 * Math.pow(1 - i / first, 2);
+    return s * m;
+  };
+}
+// 8: every beat surges, then the shot eases off to almost still.
+function onTheBeat(fast, slow, f0) {
+  return function (i) {
+    var b = (f0 + i - BEAT0) / BEAT, u = b - Math.floor(b);
+    return slow + (fast - slow) * Math.pow(1 - u, 2);
+  };
+}
+// Two speed curves at once (surge(1, ...) is a multiplier).
+function times(a, b) { return function (i, frames) { return a(i, frames) * b(i, frames); }; }
+function shot(id, f0, f1, t, speedAt, extra) {
+  var c = holder(id + " @" + f0, id, f1 - f0 + (extra || 0), t, speedAt);
+  var l = film.layers.add(c);
+  l.name = id + " @" + f0;
+  l.startTime = fr(f0);
+  l.inPoint = fr(f0);
+  l.outPoint = fr(f1 + (extra || 0));
+  tr(l).property("ADBE Position").setValue([W / 2, H / 2]);
+  return l;
+}
+// 10: a punch on each listed frame (v2 passes T() frames), settling in 7 frames.
+function kicks(l, beats, amount, f0, f1, base) {
+  for (var f = f0; f <= f1; f++) {
+    var s = base || 100;
+    for (var i = 0; i < beats.length; i++) {
+      var d = f - beats[i];
+      if (d >= 0 && d < 7) s += amount * (1 - easeOut(2.5)(d / 7));
+    }
+    tr(l).property("ADBE Scale").setValueAtTime(fr(f), [s, s]);
+  }
+}
+function blurLine(l) {
+  var d = fx(l, "Directional Blur");
+  d.property("Direction").setValue(90);
+  return d.property("Blur Length");
+}
+// 5: the next shot slides over the last in 7 frames and lands with a small shake. Keep the last shot running under it.
+function slideIn(l, f, dir) {
+  ramp(tr(l).property("ADBE Position"), f - 1, f + 6, [W / 2 + dir * 3000, H / 2], [W / 2, H / 2], easeOut(3));
+  ramp(blurLine(l), f - 1, f + 7, 320, 0, easeOut(2));
+  var shake = [[1, -0.6], [-0.8, 0.7], [0.6, 0.5], [-0.4, -0.4], [0.2, 0.2]];
+  for (var k = 0; k < shake.length; k++) tr(l).property("ADBE Position").setValueAtTime(fr(f + 7 + k), [W / 2 + 26 * shake[k][0], H / 2 + 16 * shake[k][1]]);
+  tr(l).property("ADBE Position").setValueAtTime(fr(f + 12), [W / 2, H / 2]);
+}
+function addText(str, font, size, tracking, color, x, y, inF, outF, shadow) {
+  var t = film.layers.addText(str);
+  var dp = t.property("ADBE Text Properties").property("ADBE Text Document");
+  var d = dp.value;
+  d.fontSize = size; d.fillColor = color; d.font = font; d.tracking = tracking;
+  dp.setValue(d);
+  t.inPoint = fr(inF);
+  t.outPoint = fr(outF);
+  tr(t).property("ADBE Position").setValue([x, y]);
+  if (shadow !== false) {
+    var s = fx(t, "ADBE Drop Shadow");
+    s.property("Opacity").setValue(90); s.property("Distance").setValue(3); s.property("Softness").setValue(24); s.property("Shadow Color").setValue([0, 0, 0]);
+  }
+  return t;
+}
+function shapeLayer(comp, name) { var l = comp.layers.addShape(); l.name = name; return l; }
+function group(l) { return l.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group").property("ADBE Vectors Group"); }
+function path(c, pts, closed) { var sh = new Shape(); sh.vertices = pts; sh.closed = closed; c.addProperty("ADBE Vector Shape - Group").property("ADBE Vector Shape").setValue(sh); }
+function fill(c, color) { c.addProperty("ADBE Vector Graphic - Fill").property("ADBE Vector Fill Color").setValue(color); }
+function stroke(c, color, w) { var s = c.addProperty("ADBE Vector Graphic - Stroke"); s.property("ADBE Vector Stroke Width").setValue(w); s.property("ADBE Vector Stroke Color").setValue(color); return s; }
+function solid(color, name, w, h, inF, outF, pos) {
+  var l = film.layers.addSolid(color, name, w, h, 1, fr(END));
+  l.inPoint = fr(inF); l.outPoint = fr(outF);
+  if (pos) tr(l).property("ADBE Position").setValue(pos);
+  return l;
+}
+function fadeIn(l, f0, frames) { ramp(tr(l).property("ADBE Opacity"), f0, f0 + frames, 0, 100, easeOut(2)); }
+
+// ================================================================== the film (times are music seconds; T() gives frames)
+// Each shot plays its whole trim (the user trimmed them to the moves); shot lengths follow the bars and hits.
+// 12.495-16.634 (2 bars): the car in the dark, its stars lit; title.
+var s1 = shot("shot-06", 0, T(16.634), 8.99, constant(0.65));
+ramp(tr(s1).property("ADBE Scale"), 0, T(16.634), [100, 100], [106, 106], easeOut(1.2));
+// 16.634-20.774 (2 bars): the rear wing rising, the whole move; SUPERMAN EDITION on the bar.
+var s2 = shot("shot-04", T(16.634), T(20.774), 8.975, constant(0.74), 13);   // runs on under the slide-in
+kicks(s2, [T(16.634)], 4, T(16.634), T(20.774) + 13);
+// 20.774-24.913 (2 bars): along the open doors, the whole camera move; 5 slide-in.
+var s3 = shot("shot-02", T(20.774), T(24.913), 8.74, surge(0.97, 9));
+slideIn(s3, T(20.774), 1);
+// 24.913-27.91: the front close-up (shot-03, usable now) at 0.74x; 1 speed-ramp match cut in.
+var s4 = shot("shot-03", T(24.913), T(27.91), 11.125, times(constant(0.74), surge(1, 0, 9)));
+// 27.91-32.37: the climax: night-street orbit, 8 speed ramps on the beat, 10 kicks on the hits. The trim is 3.4 s, so the
+// ramps run slower than v2 (0.3x-0.95x) and stop at 15.2 s; shot-05 carries on from there inside the rim hole.
+var s5 = shot("shot-05", T(27.91), T(32.37), 12.875, onTheBeat(0.95, 0.3, T(27.91)));
+kicks(s5, [T(27.91), T(29.2)], 4, T(27.91), T(32.37));
+
+// 24 rim reveal, 32.37-36.35: shot-01's rear wheel side-on at 0.8x; opens 15x deep in the empty rim (shot-05 carries on
+// inside), pulls back, the rim rolls in from the right and seats, holds; hard cut on 36.35. Hub track: measured.json (60 fps).
+var HUB = DATA.hub, HUB_T0 = DATA.hubT0, RIM_SPEED = 0.57;   // v3: the trim ends at 16.32, so 0.57x (v2 0.73x)
+var WHEEL_IN = T(32.37), WHEEL_OUT = T(36.35), WZ = DATA.wheelZoom, WP0 = DATA.wheelPos, RIM_D = DATA.rimD, S0 = 15;
+var PULL_END = WHEEL_IN + 23, ROLL_IN = WHEEL_IN + 16, SEAT = WHEEL_IN + 31, ROLL_X = 1400;
+function hub(f) { return HUB[Math.max(0, Math.min(HUB.length - 1, Math.round((f - WHEEL_IN) * 2 * RIM_SPEED)))]; }
+function cam(f) {
+  var hb = hub(f), fin = [WP0[0] + WZ * (hb[0] - W / 2), WP0[1] + WZ * (hb[1] - H / 2)];
+  var e = f >= PULL_END ? 1 : easeOut(2.2)((f - WHEEL_IN) / (PULL_END - WHEEL_IN));
+  var s = WZ * Math.pow(S0 / WZ, 1 - e);
+  var at = [W / 2 + (fin[0] - W / 2) * e, H / 2 + (fin[1] - H / 2) * e];
+  return { s: s, hub: at, pos: [at[0] - s * (hb[0] - W / 2), at[1] - s * (hb[1] - H / 2)] };
+}
+var underHole = shot("shot-05", WHEEL_IN, SEAT + 2, 15.2, constant(0.95));   // s5 carries on inside the hole
+function circleMatte(name) {
+  var l = shapeLayer(film, name);
+  var c = group(l);
+  c.addProperty("ADBE Vector Shape - Ellipse").property("ADBE Vector Ellipse Size").setValue([RIM_D, RIM_D]);
+  fill(c, [1, 1, 1]);
+  fx(l, "Gaussian Blur").property("Blurriness").setValue(3);
+  l.inPoint = fr(WHEEL_IN); l.outPoint = fr(WHEEL_OUT);
+  return l;
+}
+var WHEEL = shot("shot-01", WHEEL_IN, WHEEL_OUT, HUB_T0, constant(RIM_SPEED));
+var holeM = circleMatte("rim hole");
+var RIM = shot("shot-01", WHEEL_IN, WHEEL_OUT, HUB_T0, constant(RIM_SPEED));
+RIM.name = "rim";
+var rimM = circleMatte("rim matte");
+RIM.inPoint = fr(ROLL_IN);
+rimM.inPoint = fr(ROLL_IN);
+var spin = fx(RIM, "CC Radial Blur");
+spin.property("Type").setValue(4);
+spin.property("Quality").setValue(100);
+RIM.motionBlur = true;
+film.motionBlur = true;
+film.shutterAngle = 180;
+var R_SCREEN = RIM_D / 2 * WZ;
+for (var wf = WHEEL_IN; wf <= WHEEL_OUT; wf++) {
+  var c0 = cam(wf), hb = hub(wf), t = fr(wf);
+  tr(WHEEL).property("ADBE Position").setValueAtTime(t, c0.pos);
+  tr(WHEEL).property("ADBE Scale").setValueAtTime(t, [100 * c0.s, 100 * c0.s]);
+  tr(holeM).property("ADBE Position").setValueAtTime(t, c0.hub);
+  tr(holeM).property("ADBE Scale").setValueAtTime(t, [100 * c0.s, 100 * c0.s]);
+  var u = wf <= ROLL_IN ? 0 : wf >= SEAT ? 1 : (wf - ROLL_IN) / (SEAT - ROLL_IN);
+  var off = ROLL_X * (1 - easeOut(2.5)(u));
+  tr(RIM).property("ADBE Anchor Point").setValueAtTime(t, hb);
+  tr(RIM).property("ADBE Position").setValueAtTime(t, [c0.hub[0] + off, c0.hub[1]]);
+  tr(RIM).property("ADBE Scale").setValueAtTime(t, [100 * c0.s, 100 * c0.s]);
+  tr(RIM).property("ADBE Rotate Z").setValueAtTime(t, off / R_SCREEN * 180 / Math.PI);
+  tr(rimM).property("ADBE Position").setValueAtTime(t, [c0.hub[0] + off, c0.hub[1]]);
+  tr(rimM).property("ADBE Scale").setValueAtTime(t, [100 * c0.s, 100 * c0.s]);
+  spin.property("Center").setValueAtTime(t, hb);
+}
+ramp(spin.property("Amount"), ROLL_IN, SEAT, 45, 0, easeOut(2));
+WHEEL.setTrackMatte(holeM, TrackMatteType.ALPHA_INVERTED);
+holeM.enabled = false;
+holeM.moveBefore(WHEEL);
+RIM.setTrackMatte(rimM, TrackMatteType.ALPHA);
+rimM.enabled = false;
+rimM.moveBefore(RIM);
+
+// 36.35-47.13: the liveries. One locked camera, the car in the same spot: hard cuts on the hits, then all three (28).
+var LIV = [["livery-1", 0.05, "CHROME STARS"], ["livery-2", 0.05, "SUPERMAN GOLD"], ["livery-3", 0.05, "RED-BLUE FADE"]];
+var LIV_AT = [T(36.35), T(38.44), T(40.09), T(41.33)];
+function strip(f0, f1) {
+  var s = solid([0, 0, 0], "label strip", W, 300, f0, f1, [W / 2, H - 150]);
+  ramp(tr(s).property("ADBE Opacity"), f0, f0 + 6, 0, 62, easeOut(2));
+}
+for (var li = 0; li < 3; li++) {
+  shot(LIV[li][0], LIV_AT[li], LIV_AT[li + 1], LIV[li][1], constant(1));
+  strip(LIV_AT[li], LIV_AT[li + 1]);
+  addText("LIVERY " + (li + 1), "Inter Bold", 54, 420, YEL, W / 2, H - 190, LIV_AT[li], LIV_AT[li + 1], false);
+  addText(LIV[li][2], "Inter Bold", 82, 260, WHITE, W / 2, H - 92, LIV_AT[li], LIV_AT[li + 1], false);
+}
+var CAR = DATA.liveryCar;
+var SPLIT_T = [0.05, 0.05, 0.05];   // v3: each trim from its start at 0.54x (livery-3's trim is 3.42 s)
+var SPLIT0 = T(41.33), SPLIT1 = T(47.13), SPLIT_END = SPLIT1,   // v3: the end card follows the split directly
+    PANEL = W / 3, ARRIVE = [T(41.33), T(41.98), T(43.37)];
+solid(KBG, "split base", W, H, SPLIT0, SPLIT_END);
+for (var pi = 0; pi < 3; pi++) {
+  var pl = shot(LIV[pi][0], SPLIT0, SPLIT_END, SPLIT_T[pi], constant(0.54));
+  var px = PANEL * pi + PANEL / 2, target = [W / 2 + (px - CAR[0]), H / 2 + (H / 2 - 160 - CAR[1])];
+  var arriveF = ARRIVE[pi];
+  pl.inPoint = fr(arriveF);
+  // the ramps start 2 frames early so the panel is already on screen on its hit
+  ramp(tr(pl).property("ADBE Position"), arriveF - 2, arriveF + 7, [target[0], target[1] + 900], target, easeOut(3));
+  ramp(tr(pl).property("ADBE Opacity"), arriveF - 2, arriveF + 3, 0, 100, easeOut(2));
+  var pm = solid([1, 1, 1], "panel matte " + pi, PANEL - 12, H, arriveF, SPLIT_END, [px, H / 2]);
+  pl.setTrackMatte(pm, TrackMatteType.ALPHA);
+  pm.enabled = false;
+  pm.moveBefore(pl);
+  var lab = addText(LIV[pi][2], "Inter Bold", 60, 220, WHITE, px, H - 150, arriveF, SPLIT_END, true);
+  fadeIn(lab, arriveF + 3, 8);
+  var num = addText("LIVERY " + (pi + 1), "Inter Bold", 42, 380, YEL, px, H - 240, arriveF, SPLIT_END, true);
+  fadeIn(num, arriveF + 3, 8);
+}
+for (var di = 1; di < 3; di++) {
+  var dv = solid(YEL, "split divider", 8, H, ARRIVE[di], SPLIT_END, [PANEL * di, H / 2]);
+  ramp(tr(dv).property("ADBE Scale"), ARRIVE[di], ARRIVE[di] + 8, [100, 0], [100, 100], easeOut(3));
+}
+// v3: no last orbit (its footage, shot-06 10.85-15.6, is not in the trim); the end card follows the split on 47.13.
+
+// ================================================================== titles
+var T1 = addText("MERCEDES-AMG ONE", "Inter Bold", 150, 380, WHITE, W / 2, H - 300, T(13.2), T(16.3), true);
+fadeIn(T1, T(13.2), 12);
+ramp(tr(T1).property("ADBE Opacity"), T(16.3) - 8, T(16.3), 100, 0, easeIn(2));
+var T2 = addText("SUPERMAN EDITION", "Inter Bold", 230, 300, YEL, W / 2, H / 2 + 80, T(16.634), T(20.0), true);
+ramp(tr(T2).property("ADBE Scale"), T(16.634), T(16.634) + 14, [106, 106], [100, 100], easeOut(2));
+ramp(tr(T2).property("ADBE Opacity"), T(20.0) - 10, T(20.0), 100, 0, easeIn(2));
+addText("KICK STORE", "Inter Bold", 54, 280, WHITE, 340, 120, T(16.634), T(47.13), true);
+
+// ================================================================== end card (THRØNE v7 design), 47.13-53.13 music s
+var ES = T(47.13);
+solid(KBG, "end base", W, H, ES, END);
+var endCar = shot("shot-06", ES, END, 8.99, constant(0.44));
+var endGrade = fx(endCar, "Lumetri Color");
+endGrade.property("Exposure").setValue(-0.6);
+fx(endCar, "Gaussian Blur").property("Blurriness").setValue(14);
+ramp(tr(endCar).property("ADBE Scale"), ES, END, [108, 108], [118, 118], easeOut(1.4));
+tr(endCar).property("ADBE Position").setValue([W / 2 + 260, H / 2]);
+ramp(tr(endCar).property("ADBE Opacity"), ES, ES + 18, 0, 70, easeOut(2));
+function softShade(name, w, h, pos, blur, opacity) {
+  var l = solid([0, 0, 0], name, w, h, ES, END, pos);
+  fx(l, "Gaussian Blur").property("Blurriness").setValue(blur);
+  tr(l).property("ADBE Opacity").setValue(opacity);
+  return l;
+}
+softShade("end shade left", 2600, 3000, [500, H / 2], 520, 88);
+softShade("end shade bottom", 4600, 1100, [W / 2, H + 260], 380, 70);
+function arrive(t, pos, delay, dx, dy) {
+  ramp(tr(t).property("ADBE Position"), ES + delay, ES + delay + 14, [pos[0] + (dx || 0), pos[1] + (dy === undefined ? 40 : dy)], pos, easeOut(3));
+  ramp(tr(t).property("ADBE Opacity"), ES + delay, ES + delay + 12, 0, 100, easeOut(2));
+}
+var LX = 1150;
+arrive(addText("AMG ONE · SUPERMAN EDITION", "Inter Bold", 50, 420, YEL, LX, 930, ES, END, false), [LX, 930], 6);
+var word = addText("KICK STORE", "Inter Bold", 236, 130, WHITE, LX, 1160, ES, END, false);
+arrive(word, [LX, 1160], 10);
+var rule = solid(YEL, "end rule", 560, 10, ES, END, [LX, 1270]);
+ramp(tr(rule).property("ADBE Scale"), ES + 18, ES + 34, [0, 100], [100, 100], easeOut(3));
+function sweep(f0) {
+  var m = addText("KICK STORE", "Inter Bold", 236, 130, WHITE, LX, 1160, f0, f0 + 24, false);
+  var b = solid([1, 0.97, 0.85], "end sweep", 240, 1400, f0, f0 + 24);
+  fx(b, "Gaussian Blur").property("Blurriness").setValue(70);
+  tr(b).property("ADBE Rotate Z").setValue(18);
+  tr(b).property("ADBE Opacity").setValue(90);
+  ramp(tr(b).property("ADBE Position"), f0, f0 + 24, [LX - 900, 1160], [LX + 900, 1160], easeIn(1.3));
+  b.setTrackMatte(m, TrackMatteType.ALPHA);
+  m.enabled = false;
+  m.moveBefore(b);
+}
+var RX = 2920;
+arrive(addText("WATCH NEXT", "Inter Bold", 50, 560, WHITE, RX + 20, 330, ES, END, false), [RX + 20, 330], 14, 120, 0);
+var dot = shapeLayer(film, "watch dot");
+var dg = group(dot);
+dg.addProperty("ADBE Vector Shape - Ellipse").property("ADBE Vector Ellipse Size").setValue([20, 20]);
+fill(dg, KRED);
+dot.inPoint = fr(ES); dot.outPoint = fr(END);
+arrive(dot, [RX - 340, 312], 14, 120, 0);
+function slot(cy, delay) {
+  var l = shapeLayer(film, "video slot");
+  var c = group(l);
+  var r = c.addProperty("ADBE Vector Shape - Rect");
+  r.property("ADBE Vector Rect Size").setValue([1280, 720]);
+  r.property("ADBE Vector Rect Roundness").setValue(18);
+  var f = c.addProperty("ADBE Vector Graphic - Fill"); f.property("ADBE Vector Fill Color").setValue([0, 0, 0]); f.property("ADBE Vector Fill Opacity").setValue(72);
+  var s = c.addProperty("ADBE Vector Graphic - Stroke"); s.property("ADBE Vector Stroke Width").setValue(3); s.property("ADBE Vector Stroke Color").setValue([1, 1, 1]); s.property("ADBE Vector Stroke Opacity").setValue(28);
+  var k = group(l), L = 96, hx = 640, hy = 360;
+  var corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+  for (var q = 0; q < corners.length; q++) {
+    var cx = corners[q][0] * hx, cy2 = corners[q][1] * hy;
+    path(k, [[cx, cy2 - corners[q][1] * L], [cx, cy2], [cx - corners[q][0] * L, cy2]], false);
+  }
+  stroke(k, YEL, 7);
+  l.inPoint = fr(ES); l.outPoint = fr(END);
+  arrive(l, [RX, cy], delay, 160, 0);
+  return l;
+}
+slot(800, 16);
+slot(1600, 22);
+sweep(ES + 40);
+sweep(ES + 160);
+var endFade = solid([0, 0, 0], "end fade", W, H, END - 15, END);
+ramp(tr(endFade).property("ADBE Opacity"), END - 15, END, 0, 100, easeIn(1.5));
+
+writeLn("film built: " + film.numLayers + " layers");

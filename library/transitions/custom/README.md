@@ -27,6 +27,17 @@ Code: [`effectcraft/transitions.jsx`](effectcraft/transitions.jsx) (`lib.*` belo
 | --- | --- | --- | --- | --- |
 | `world-swap-hold` | The car holds as a cut-out while the world behind it cuts on three beats with 30 % white flashes, then the car leaves the frame. | SAM 2 box matte of the car (Matte Choker 2 / 10 / 40), worlds placed under it on consecutive beats. Choose worlds whose own car sits fully behind the cut-out (check by blending a frame of each over the cut-out frame) or that are empty; a cut-out with smoke or anything covering its edge fails. Exit in the direction the car runs off the frame, so no straight frame edge shows; add a Directional Blur along the move. | Geisha v8-v11 0:23 (`film-v11/effectcraft/film11.jsx`, "4 World swap"); THRØNE v3 beats 52-56 (`film-v3.jsx`) | own |
 
+## AMG One v11: advanced picks from the atlas
+
+Picked by the user from the atlas's advanced and trending entries (`.claude/skills/five-pillar-review/reference/atlas.md`). Code in `videos/kickstore/2026-12-08-amg-one-superman/film/film-v11.jsx`. Status: **not yet approved** (waiting on AMG One v11 notes).
+
+| Name | Looks like | How to use | First used in | Source / licence |
+| --- | --- | --- | --- | --- |
+| `one-take-tilt` | The camera tilts down out of one shot and the next shot tilts in from above, so the opening reads as one move. | `tiltOut(l, f)` (5 frames, easeIn) and `tiltIn(l, f)` (7 frames, easeOut): a vertical drift of 420 px with scale overscan k = 1 + 0.4 x abs(u) so no edge shows, plus layer motion blur. Never a mirrored Motion Tile (it shows an upside-down car); Directional Blur left streaks. | AMG One v11 0:00-0:08 | own |
+| `star-disintegration` | The star livery breaks into glowing particles that blow across the cut into the next shot. | A copy of the star shot: Extract (Black Point 150, softness 50) keeps only the stars, CC Scatterize 0 to 70 into the hit then 70 to 320, Glow, a drift (+900, -420) and a fade; the outgoing shot fades over its last 10 frames over a held frame of the next. Needs bright points on a dark shot. | AMG One v11 0:15 | own |
+| `dolly-zoom` | The background stretches away while the car stays the same size. | Transform effect Scale Height 100 to 86 on the plate, a 118 % blurred copy under it, a soft-edge solid (blur 130) as an Alpha matte that draws in to 80 % of the plate in 5 frames, so the whole fade sits inside the plate (a fade centred on the plate edge still shows its hard edge), and a SAM 2 cut-out of the car on top at 100 %. Check that the matte keeps the wheels on every frame. | AMG One v11 0:19.5 | own |
+| `liquid-chrome-warp` | The shot melts like liquid metal and the next shots settle out of the same ripple. | Turbulent Displace (Size 240, Complexity 2): Amount 0 to 320 and Evolution 0 to 120 over the last 8 frames out, 320 to 0 over the first 10 frames in. Start the incoming layer at full opacity, or its first frame is black. | AMG One v11 0:24 (into the liveries) | own |
+
 ### Status
 
 See `library/README.md` "Status". From the user's notes on Geisha and THRØNE:
@@ -40,6 +51,8 @@ See `library/README.md` "Status". From the user's notes on Geisha and THRØNE:
 | `world-swap-hold` | approved (THRØNE form only) | The user asked for it in THRØNE v3 (0:21-0:23) and did not flag it in any later round. The Geisha variants (two-car swap, reconstructed plates, lighting swap) stay rejected; see the Rejected list |
 
 The accepted rim reveal and zoom-through live in `videos/kickstore/2026-11-09-throne/film/effectcraft/film-v5.jsx` and `film-v6.jsx`; add them here as recipes when they are next reused.
+
+Rim reveal, AMG One v3 note (2026-12-10): with a circle for the hole it "does not align with the wheel's outer part", and its layers left "an outer ring above the wheel" after the seat. The working form (AMG One v4, `videos/kickstore/2026-12-08-amg-one-superman/film/film-v4.jsx` and `measure-rim.js`): the hole and the rolling rim are the rim's real ellipse, fitted on every frame of the clip in use (outermost rim-lip edge, drawn over the frames to check), on the smooth hub track; two frames after the seat a clean copy of the shot takes over. Status: not perfect until the user approves v4.
 
 ### Rules that came with them
 

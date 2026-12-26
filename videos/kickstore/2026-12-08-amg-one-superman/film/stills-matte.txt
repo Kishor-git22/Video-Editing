@@ -1,0 +1,10 @@
+roto.model.select
+{"id":"sam2.1-hiera-tiny","wait":true}
+comp.open
+{"comp":"thumb matte"}
+objectMatte.apply
+{"layer":"#1","point":[1700,1150],"box":[60,250,2900,2050],"frame":59,"before":1,"after":1}
+objectMatte.propagate
+{"layer":"#1","wait":true}
+objectMatte.freeze
+{"layer":"#1","wait":true}

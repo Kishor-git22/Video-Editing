@@ -85,7 +85,7 @@ Closes #<issue>  <!-- or: Part of #<issue> -->
 
 ## Release & Rollback
 
-<!-- Release: tag <brand>/<slug>/v<N> on approval, attach the 1080p render, publish.
+<!-- Release: tag <brand>/<slug>/vX.Y.Z on approval (1.0.0 first release, 1.0.1 fix, 1.1.0 re-edit, 2.0.0 new cut), attach the 1080p render, publish.
      Rollback: the previous iteration's release and project folder. -->
 
 ## Out of Scope / Known Limitations

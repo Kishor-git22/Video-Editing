@@ -6,6 +6,7 @@ $script:SlugPattern = '^[a-z0-9]+(-[a-z0-9]+)*$'
 $script:TemplateMap = [ordered]@{
   showcase  = "showcase-16x9"
   short     = "short-9x16"
+  explainer = "explainer-vox-9x16"
   thumbnail = "thumbnail"
   intro     = "intro-bumper"
   outro     = "outro-bumper"

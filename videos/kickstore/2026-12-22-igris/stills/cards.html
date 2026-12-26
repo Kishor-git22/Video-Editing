@@ -1,0 +1,70 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Barlow;src:url(/fonts/barlowcondensed.ttf);font-weight:600}
+:root{--ink:#0b0a0c;--crimson:#9b1c22;--maroon:#4a090c;--paper:#e9e4da;--white:#f4f4f6}
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#08070a}
+.abs{position:absolute}
+.pic{position:absolute;overflow:hidden;border:9px solid var(--ink);background-repeat:no-repeat;background-color:#111;background-origin:border-box}
+.tag{position:absolute;background:var(--ink);color:var(--white);font:600 60px/1.3 Barlow;letter-spacing:.1em;padding:4px 18px 6px 26px;white-space:nowrap}
+</style><body><script src="/cutout.js"></script><script>
+// The YouTube thumbnail in four car poses (n=5 red front, 6 silver side, 7 gold front, 8 red drift from behind) and the four pictures (n=1..4) of the IGRIS drop, in the film's own look: the webtoon page,
+// the livery's crimson slashes and the IGRIS lettering of the door. Photos are the film's own graded frames, only cropped.
+const n = new URLSearchParams(location.search).get("n"), $ = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); document.body.append(t.content); };
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+// photo: the region from sx, sy with width sw (pixels of the 3840 x 2160 frame) in a box
+const bg = (src, w, [sx, sy, sw]) => { const k = w / sw; return `background-image:url(/f/${src}.jpg);background-size:${3840 * k}px ${2160 * k}px;background-position:${-sx * k}px ${-sy * k}px;`; };
+const pic = (src, [x, y, w, h], crop, css = "") => `<div class="pic" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${bg(src, w, crop)}${css}"><div class="abs" style="inset:0;box-shadow:inset 0 0 70px rgba(0,0,0,.5)"></div></div>`;
+// the slashes of the film's captions, as in v9.js
+function slashes(x, y, w, h, s, ang) {
+  seed = s; let out = "";
+  for (const [col, count, k] of [["#0b0a0c", 5, 1.08], ["#a81e25", 5, 1], ["#5a0b0f", 3, .7]]) for (let i = 0; i < count; i++) {
+    const L = w * (.55 + rnd() * .5) * k, T = h * (.2 + rnd() * .3) * k, sx = (rnd() - .5) * w * .3, sy = (rnd() - .5) * h * .85;
+    out += `<polygon fill="${col}" points="${[[-.5, .3], [-.18, -.5], [-.14, -.28], [.2, -.55], [.5, -.35], [.24, .1], [.27, .3], [-.1, .5], [-.13, .32]].map(([u, v]) => `${sx + L * u},${sy + T * v}`).join(" ")}"/>`;
+  }
+  return `<svg class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:visible;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55))"><g transform="translate(${w / 2} ${h / 2}) rotate(${ang})">${out}</g></svg>`;
+}
+const street = () => { $(`<div class="abs" style="inset:-60px;filter:blur(9px) brightness(.8) saturate(1.2);${bg("c10/0030", 2040, [0, 0, 3840])}"></div>`); $(`<div class="abs" style="inset:0;background:radial-gradient(circle at 50% 50%,rgba(155,28,34,.6),rgba(60,10,20,.5) 50%,rgba(8,7,10,.85) 100%)"></div>`); };
+// real tyre smoke of the burnout clip, laid over with screen
+const smoke = (x, y, w, h, o, flip = "") => $(`<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden;mix-blend-mode:screen;opacity:${o};transform:${flip};-webkit-mask-image:radial-gradient(closest-side,#000 20%,transparent)"><div style="width:100%;height:100%;filter:grayscale(1) contrast(1.5) brightness(.85);${bg("c13/0288", w, [60, 850, 900])}"></div></div>`);
+const sparks = (count, clear) => { seed = 77; for (let k = 0; k < count; k++) { const x = rnd() * 1920, y = rnd() * 1080, r = 1.5 + rnd() ** 3 * 7, o = .35 + rnd() * .65; if (clear(x, y) && r > 2.4) continue; $(`<div class="abs" style="left:${x}px;top:${y}px;width:${r * (1 + rnd() * 2.2)}px;height:${r}px;border-radius:50%;transform:rotate(${-55 + rnd() * 40}deg);background:#ffd2c4;opacity:${o};box-shadow:0 0 ${r * 3}px ${r}px rgba(214,30,36,.8)"></div>`); } };
+const vignette = () => $(`<div class="abs" style="inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 62%,rgba(0,0,0,.6) 100%)"></div>`);
+const page = (css, inner) => $(`<div class="abs" style="${css};background:var(--paper);box-shadow:0 26px 60px 8px rgba(0,0,0,.85),inset 0 0 60px rgba(120,96,60,.35)">${inner}</div>`);
+// the panel behind the car: the livery's navy and violet, so the red car and the red slashes stand out
+const rays = ([x, y, w, h], cx, cy) => `<div class="pic" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:radial-gradient(circle at ${cx}% ${cy}%,rgba(226,220,255,.95),rgba(112,84,255,.6) 24%,rgba(0,0,0,0) 56%),repeating-conic-gradient(from 2deg at ${cx}% ${cy}%,#2a2a9c 0 4deg,#0d0b33 4deg 7deg,#1b1a6b 7deg 10deg)">
+  <div class="abs" style="inset:0;background:radial-gradient(circle,#05041a 32%,transparent 36%) 0 0/16px 16px;-webkit-mask-image:radial-gradient(circle at ${cx}% ${cy}%,transparent 38%,#000 95%);opacity:.7"></div><div class="abs" style="inset:0;box-shadow:inset 0 0 130px 20px rgba(4,2,20,.8)"></div></div>`;
+// light added over the car's own lamps (4K pixels of the photo -> page)
+const glow = (x, y, r, col, o) => $(`<div class="abs" style="left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px;mix-blend-mode:screen;opacity:${o};background:radial-gradient(closest-side,${col},transparent)"></div>`);
+const build = {
+  // one big photo on a webtoon page, the livery's slashes showing at two corners; no store name and no title
+  photo(src, crop, tilt) {
+    $(`<div class="abs" style="inset:-60px;filter:blur(16px) brightness(.42) saturate(1.2);${bg(src, 2040, [0, 0, 3840])}"></div>`);
+    $(`<div class="abs" style="inset:0;background:radial-gradient(circle at 50% 50%,rgba(155,28,34,.35),rgba(8,7,10,.75) 100%)"></div>`);
+    $(slashes(-160, tilt < 0 ? 700 : 40, 900, 330, 23, tilt < 0 ? -24 : 20)); $(slashes(1200, tilt < 0 ? 20 : 720, 900, 330, 41, tilt < 0 ? -24 : 20));
+    page(`left:118px;top:50px;width:1684px;height:980px;transform:rotate(${tilt}deg)`, pic(src, [40, 40, 1604, 900], crop));
+    sparks(46, (x, y) => Math.abs(x - 960) < 760 && Math.abs(y - 540) < 420); vignette();
+  },
+  1() { this.photo("c10/0050", [0, 0, 3840], -2); },
+  2() { this.photo("c02/0215", [0, 0, 3840], 1.8); },
+  3() { this.photo("c01/0010", [130, 130, 3500], -1.8); },
+  4() { this.photo("c09/0035", [0, 0, 3840], 2); },
+  5() { this.thumb(FRONT_POSE, .86, 252, 262, "contrast(1.07) saturate(1.12) brightness(1.22)", [[1330, 1235], [2795, 1195]], 1, 640, "left:330px;top:890px;width:1300px;height:200px;--core:0%"); },
+  6() { this.thumb(SIDE_POSE, .93, 105, 175, "contrast(1.08) saturate(1.18) brightness(1.02)", [[165, 1185], [775, 1300]], .45, 860, "left:120px;top:800px;width:1720px;height:270px;--core:45%;transform:rotate(-8deg)"); },
+  7() { this.thumb(GOLD_POSE, 1.36, -378, -36, "contrast(1.08) saturate(1.2) brightness(1.12)", [[830, 1025], [1160, 1115]], .3, 860, "left:120px;top:800px;width:1720px;height:270px;--core:45%;transform:rotate(-8deg)"); },
+  8() { this.thumb(DRIFT_POSE, 1.7, -483, -135, "contrast(1.1) saturate(1.15) brightness(1)", [], 0, 860, "left:120px;top:860px;width:1700px;height:220px;--core:45%");
+    smoke(800, 700, 820, 520, .85); smoke(1130, 640, 820, 480, .75, "scaleX(-1)"); smoke(1430, 660, 640, 420, .6); },
+  // the car drives out of a webtoon panel under the door lettering; lamps get a light glow (4K pixels of the photo)
+  thumb(pose, S, X, Y, grade, lamps, power, clearX, shadow) {
+    const at = (x, y) => [X + x / 2 * S, Y + y / 2 * S];
+    street(); smoke(-420, 380, 1000, 760, .45, "scaleX(-1)"); smoke(1320, 330, 940, 720, .45);
+    page("left:215px;top:-150px;width:1490px;height:1400px;transform:rotate(-4deg)", pic("c13/0452", [46, -300, 1398, 420], [0, 500, 3840], "filter:grayscale(.75) contrast(1.35) brightness(.8)") + rays([46, 160, 1398, 960], 53, 50) + pic("c08/0180", [46, 1160, 1398, 420], [0, 400, 3840], "filter:grayscale(.75) contrast(1.35) brightness(.8)"));
+    $(slashes(300, -40, 1330, 440, 23, -8));
+    $(`<img class="abs" src="/igris-wordmark.png" style="left:455px;top:-62px;width:1000px;transform:rotate(-4deg);filter:drop-shadow(0 12px 14px rgba(0,0,0,.6))">`);
+    $(`<div class="abs" style="${shadow};background:radial-gradient(closest-side,rgba(4,2,8,.95) var(--core),rgba(4,2,8,0));filter:blur(12px)"></div>`);
+    $(carSvg(pose, `transform-origin:0 0;transform:translate(${X}px,${Y}px) scale(${S});filter:drop-shadow(0 0 30px rgba(0,0,0,.8)) ${grade}`));
+    for (const [x, y] of lamps) { glow(...at(x, y), 190, "rgba(150,170,255,.9)", .55 * power); glow(...at(x, y), 70, "rgba(235,240,255,1)", .5 * power); }
+    smoke(-190, 720, 760, 520, .5, "scaleX(-1)"); smoke(1400, 660, 760, 520, .5); sparks(80, (x, y) => Math.abs(x - 960) < clearX && y < 1000); vignette();
+  },
+};
+document.fonts.load("600 20px Barlow").then(() => build[n]());
+</script>
