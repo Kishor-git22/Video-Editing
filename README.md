@@ -166,9 +166,9 @@ flowchart LR
     I[📋 Issue on the board] --> B[🌿 Branch from master]
     B --> C[💾 Commit per round]
     C --> P[🔀 Draft PR]
-    P --> CI{✅ CI}
-    CI -- fails --> C
-    CI -- passes --> M[You merge]
+    P --> CI{✅ CI + Claude review}
+    CI -- fix needed --> C
+    CI -- approved --> M[You merge]
     M --> T[🏷️ Tag]
     T --> R([📦 Release + render])
 ```
@@ -178,8 +178,9 @@ flowchart LR
 | **Branch** | One per job, from `master`: `video/<brand>-<slug>`, `tooling/<name>`, `fix/<name>` |
 | **Issue** | One per job, labelled `brand:*`, `type:*` and `area:*`, with a milestone, on the project board (Backlog → In progress → In review → Done) |
 | **Pull request** | Follows the PR template (`.github/pull_request_template.md`): what changed, before/after stills, security, checks run; CI must pass; you merge |
-| **CI** | Media and size guard, Gitleaks secret scan, vulnerable-dependency block, workflow and shell lint, JavaScript and PowerShell checks, `hyperframes check` on every template |
-| **Claude review** | A security reviewer (critical and high findings block the merge) and an architecture reviewer comment on every ready PR |
+| **CI** | Media and size guard, Gitleaks secret scan, vulnerable-dependency block, workflow and shell lint, JavaScript and PowerShell checks, `hyperframes check` on templates. Script and template checks run only when a PR touches them |
+| **Claude review** | Comments on the exact line (🔒 Security, 🏗️ Architecture), re-checks its findings on every push, and approves when none is open |
+| **Merge rule** | CI gate and CodeQL passed, one approval on the latest commit, every thread resolved, branch up to date |
 | **Security** | CodeQL, secret scanning with push protection, Dependabot updates, and a weekly secret scan of the full history |
 | **Assignee** | New issues and PRs are assigned to the owner automatically |
 | **Release** | A `<brand>/<slug>/vX.Y.Z` tag (`1.0.0` first release, `1.0.1` fix, `1.1.0` re-edit, `2.0.0` new cut) drafts a release; the render is attached from the editing PC and published |
