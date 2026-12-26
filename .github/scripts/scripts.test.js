@@ -34,9 +34,12 @@ test("--full checks everything", () => assert.deepEqual(decide([], all, true), e
 
 // Claude's review threads
 const context = { repo: "o/r", pr: "7", sha: "a".repeat(40) };
-const thread = (id, { login = "claude", type = "Bot", resolved = false } = {}) => ({
-  id, isResolved: resolved, path: "a.js", line: 1, comments: { nodes: [{ body: "b", author: { login, __typename: type } }] },
+const thread = (id, { login = "claude", type = "Bot", resolved = false, latest = { body: "b" } } = {}) => ({
+  id, isResolved: resolved, path: "a.js", line: 1,
+  comments: { nodes: [{ body: "b", author: { login, __typename: type } }] },
+  latest: { nodes: [{ body: latest.body, author: { login: latest.login ?? login, __typename: latest.type ?? type } }] },
 });
+const FIXED = "✅ Fixed in aaaaaaa.";
 function github(...pages) {
   const calls = [];
   const request = async (path, body) => {
@@ -54,11 +57,37 @@ test("lists only Claude's open threads, across pages", async () => {
   const listed = JSON.parse(await run(["list"], context, github(others, [thread("PRRT_mine1")]).request));
   assert.deepEqual(listed.map((t) => t.id), ["PRRT_mine1"]);
 });
-test("resolve replies with the commit, then resolves", async () => {
+test("fixed replies with the commit and leaves resolving to the other job", async () => {
   const api = github([thread("PRRT_mine1")]);
-  assert.equal(await run(["resolve", "PRRT_mine1"], context, api.request), "resolved");
-  assert.equal(api.writes().length, 2);
-  assert.equal(api.writes()[0].body.variables.body, "✅ Fixed in aaaaaaa.");
+  assert.equal(await run(["fixed", "PRRT_mine1"], context, api.request), "replied");
+  assert.deepEqual(api.writes().map((c) => c.body.variables.body), [FIXED]);
+});
+test("a thread marked fixed on this commit no longer counts as open", async () => {
+  const marked = [thread("PRRT_mine1", { latest: { body: FIXED } })];
+  assert.equal(await run(["list"], context, github(marked).request), "[]");
+  assert.equal(await run(["approve"], context, github(marked).request), "approved");
+});
+const notFixed = {
+  "marked on an older commit": { body: "✅ Fixed in bbbbbbb." },
+  "still open": { body: "⏳ Still open as of aaaaaaa." },
+  "answered by someone else after": { body: "not fixed", login: "owner", type: "User" },
+  "marked by a person": { body: FIXED, login: "owner", type: "User" },
+  "marked by a person named claude": { body: FIXED, type: "User" },
+};
+for (const [name, latest] of Object.entries(notFixed)) {
+  test(`a thread ${name} stays open`, async () => {
+    const pages = [thread("PRRT_mine1", { latest })];
+    await assert.rejects(run(["approve"], context, github(pages).request), /Refused: 1/);
+    const api = github(pages);
+    assert.equal(await run(["resolve-fixed"], context, api.request), "resolved 0");
+    assert.equal(api.writes().length, 0);
+  });
+}
+test("resolve-fixed resolves only Claude's threads marked fixed on this commit", async () => {
+  const human = thread("PRRT_human", { login: "owner", type: "User", latest: { body: FIXED, login: "claude", type: "Bot" } });
+  const api = github([...others.slice(1), human, thread("PRRT_mine1")], [thread("PRRT_mine2", { latest: { body: FIXED } })]);
+  assert.equal(await run(["resolve-fixed"], context, api.request), "resolved 1");
+  assert.deepEqual(api.writes().map((c) => c.body.variables), [{ thread: "PRRT_mine2" }]);
 });
 test("still-open replies and leaves the thread open", async () => {
   const api = github([thread("PRRT_mine1")]);
@@ -76,12 +105,12 @@ test("approves the reviewed commit only when no Claude thread is open", async ()
 for (const id of ["PRRT_human", "PRRT_fake1", "PRRT_done1", "PRRT_other", "$TOKEN", ""]) {
   test(`refuses to touch thread "${id}"`, async () => {
     const api = github(others);
-    await assert.rejects(run(["resolve", id], context, api.request), /Refused/);
+    await assert.rejects(run(["fixed", id], context, api.request), /Refused/);
     assert.equal(api.writes().length, 0);
   });
 }
 test("refuses unknown commands, extra arguments and a bad context", async () => {
-  for (const args of [[], ["merge"], ["approve", "x"], ["list", "x"], ["resolve"], ["still-open", "PRRT_mine1", "text"]]) {
+  for (const args of [[], ["merge"], ["approve", "x"], ["list", "x"], ["resolve", "PRRT_mine1"], ["fixed"], ["resolve-fixed", "x"], ["still-open", "PRRT_mine1", "text"]]) {
     await assert.rejects(run(args, context, github([]).request), /Usage/);
   }
   for (const bad of [{ repo: "o" }, { pr: "7/merge" }, { sha: "main" }]) {

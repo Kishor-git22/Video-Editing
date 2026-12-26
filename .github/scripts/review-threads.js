@@ -1,12 +1,15 @@
 // The only command Claude may run in the "Claude review" workflow: follow up on its own review threads and approve.
-// Usage: node review-threads.js list | resolve <thread-id> | still-open <thread-id> | approve
+// Usage: node review-threads.js list | fixed <thread-id> | still-open <thread-id> | approve | resolve-fixed
+// Claude's token can reply but not resolve. A separate job without AI runs resolve-fixed on the threads Claude marked fixed.
 // REPO, PR and SHA come from the workflow. Replies are fixed text, so nothing Claude read can be posted through here.
 const THREAD_ID = /^PRRT_[A-Za-z0-9_-]{4,80}$/;
 
 const THREADS = `query($owner: String!, $name: String!, $pr: Int!, $after: String) {
   repository(owner: $owner, name: $name) { pullRequest(number: $pr) { reviewThreads(first: 100, after: $after) {
     pageInfo { hasNextPage endCursor }
-    nodes { id isResolved path line comments(first: 1) { nodes { body author { login __typename } } } }
+    nodes { id isResolved path line
+      comments(first: 1) { nodes { body author { login __typename } } }
+      latest: comments(last: 1) { nodes { body author { login __typename } } } }
   } } }
 }`;
 const REPLY = `mutation($thread: ID!, $body: String!) {
@@ -15,18 +18,22 @@ const REPLY = `mutation($thread: ID!, $body: String!) {
 const RESOLVE = `mutation($thread: ID!) { resolveReviewThread(input: { threadId: $thread }) { thread { isResolved } } }`;
 
 const isClaude = (author) => author?.login === "claude" && author.__typename === "Bot";
+const fixedReply = (sha) => `✅ Fixed in ${sha.slice(0, 7)}.`;
 
-function openClaudeThreads(nodes) {
-  return nodes
-    .filter((node) => !node.isResolved && isClaude(node.comments.nodes[0]?.author))
-    .map((node) => ({ id: node.id, path: node.path, line: node.line, finding: node.comments.nodes[0].body }));
+function isMarkedFixed(node, sha) {
+  const latest = node.latest.nodes[0];
+  return isClaude(latest?.author) && latest.body === fixedReply(sha);
+}
+
+function unresolvedClaudeThreads(nodes) {
+  return nodes.filter((node) => !node.isResolved && isClaude(node.comments.nodes[0]?.author));
 }
 
 async function run([command, id, ...rest], { repo, pr, sha }, request) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !/^[1-9]\d*$/.test(pr) || !/^[0-9a-f]{40}$/.test(sha)) throw new Error("Unexpected REPO, PR or SHA");
-  const needsId = command === "resolve" || command === "still-open";
-  if (!["list", "approve", "resolve", "still-open"].includes(command) || rest.length || needsId !== (id !== undefined)) {
-    throw new Error("Usage: review-threads.js list | resolve <thread-id> | still-open <thread-id> | approve");
+  const needsId = command === "fixed" || command === "still-open";
+  if (!["list", "approve", "resolve-fixed", "fixed", "still-open"].includes(command) || rest.length || needsId !== (id !== undefined)) {
+    throw new Error("Usage: review-threads.js list | fixed <thread-id> | still-open <thread-id> | approve | resolve-fixed");
   }
   if (needsId && !THREAD_ID.test(id)) throw new Error("Refused: not a review thread id");
 
@@ -43,9 +50,17 @@ async function run([command, id, ...rest], { repo, pr, sha }, request) {
     more = page.pageInfo.hasNextPage;
     after = page.pageInfo.endCursor;
   }
-  const open = openClaudeThreads(nodes);
+  const unresolved = unresolvedClaudeThreads(nodes);
+  const open = unresolved.filter((node) => !isMarkedFixed(node, sha));
 
-  if (command === "list") return JSON.stringify(open, null, 1);
+  if (command === "list") {
+    return JSON.stringify(open.map((node) => ({ id: node.id, path: node.path, line: node.line, finding: node.comments.nodes[0].body })), null, 1);
+  }
+  if (command === "resolve-fixed") {
+    const fixed = unresolved.filter((node) => isMarkedFixed(node, sha));
+    for (const node of fixed) await graphql(RESOLVE, { thread: node.id });
+    return `resolved ${fixed.length}`;
+  }
   if (command === "approve") {
     if (open.length) throw new Error(`Refused: ${open.length} of your threads are still open`);
     const body = "✅ Security and architecture review passed: no open findings.";
@@ -53,10 +68,8 @@ async function run([command, id, ...rest], { repo, pr, sha }, request) {
     return "approved";
   }
   if (!open.some((thread) => thread.id === id)) throw new Error("Refused: not one of your open threads on this pull request");
-  const fixed = command === "resolve";
-  await graphql(REPLY, { thread: id, body: fixed ? `✅ Fixed in ${sha.slice(0, 7)}.` : `⏳ Still open as of ${sha.slice(0, 7)}.` });
-  if (fixed) await graphql(RESOLVE, { thread: id });
-  return fixed ? "resolved" : "replied";
+  await graphql(REPLY, { thread: id, body: command === "fixed" ? fixedReply(sha) : `⏳ Still open as of ${sha.slice(0, 7)}.` });
+  return "replied";
 }
 
 async function githubRequest(path, body) {
