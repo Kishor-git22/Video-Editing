@@ -102,7 +102,8 @@ jobs:
         run: |
           shellcheck="$RUNNER_TEMP/lint/shellcheck-v0.12.0/shellcheck"
           "$shellcheck" --severity=warning .github/scripts/*.sh
-          git ls-files -z '*.sh' | xargs -0 -r "$shellcheck" --severity=error
+          # SC1087 flags "$vol[s1]", which bash expands correctly and the ffmpeg filter strings in videos/ rely on.
+          git ls-files -z '*.sh' | xargs -0 -r "$shellcheck" --severity=error --exclude=SC1087
 
   scripts:
     name: Scripts
