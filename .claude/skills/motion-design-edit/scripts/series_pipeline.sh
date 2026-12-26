@@ -71,10 +71,18 @@ if [ "$CMD" = "build" ]; then
   echo "[pipeline] VO duration: ${DURATION}s"
 
   BASE_MP4="$WORKING/base.mp4"
-  ffmpeg -y \
+  # GPU only: Vulkan on the PC, VideoToolbox on a Mac.
+  if [ "$(uname -s)" = "Darwin" ]; then
+    GPU_DEVICE=()
+    GPU_ENCODE=(-c:v h264_videotoolbox -pix_fmt yuv420p)
+  else
+    GPU_DEVICE=(-init_hw_device vulkan=vk -filter_hw_device vk)
+    GPU_ENCODE=(-vf "format=nv12,hwupload" -c:v h264_vulkan -qp 25)
+  fi
+  ffmpeg -y ${GPU_DEVICE[@]+"${GPU_DEVICE[@]}"} \
     -f lavfi -i "color=c=black:s=1080x1920:r=30:d=$DURATION" \
     -i "$VO_ABS" \
-    -c:v libx264 -pix_fmt yuv420p \
+    "${GPU_ENCODE[@]}" \
     -c:a aac -b:a 192k \
     -t "$DURATION" \
     "$BASE_MP4"
